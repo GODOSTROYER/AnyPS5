@@ -732,11 +732,6 @@ int APS5_VABI sceIcuLegacyUnknown_38A9UlubjGw_nid_no_patch() {
 }
 APS5_EXPORT("38A9UlubjGw", sceIcuLegacyUnknown_38A9UlubjGw_nid_no_patch);
 
-int APS5_VABI sceIcuLegacyUnknown_39DeDVjJXQ8_nid_no_patch() {
-    NotImplemented_nid_no_patch(__func__);
-}
-APS5_EXPORT("39DeDVjJXQ8", sceIcuLegacyUnknown_39DeDVjJXQ8_nid_no_patch);
-
 int APS5_VABI sceIcuLegacyUnknown_3DhL2Ls0eLg_nid_no_patch() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -5181,11 +5176,6 @@ int APS5_VABI _ZNK6icu_6814ResourceBundle16getVersionNumberEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI sceIcuLegacyUnknown_XW3wEZX81lU_nid_no_patch() {
-    NotImplemented_nid_no_patch(__func__);
-}
-APS5_EXPORT("XW3wEZX81lU", sceIcuLegacyUnknown_XW3wEZX81lU_nid_no_patch);
-
 int APS5_VABI sceIcuLegacyUnknown_XWCVSiFPVtI_nid_no_patch() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -5511,11 +5501,6 @@ int APS5_VABI _ZN6icu_6813UnicodeString8allocateEi_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI sceIcuLegacyUnknown_aIzYHS_minus_alR0_nid_no_patch() {
-    NotImplemented_nid_no_patch(__func__);
-}
-APS5_EXPORT("aIzYHS-alR0", sceIcuLegacyUnknown_aIzYHS_minus_alR0_nid_no_patch);
-
 int APS5_VABI _ZN6icu_6813UnicodeStringC1EPKcS2__nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -5529,11 +5514,6 @@ int APS5_VABI _ZNK6icu_6822UCharCharacterIterator8hashCodeEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI sceIcuLegacyUnknown_aOCdDIgiKPs_nid_no_patch() {
-    NotImplemented_nid_no_patch(__func__);
-}
-APS5_EXPORT("aOCdDIgiKPs", sceIcuLegacyUnknown_aOCdDIgiKPs_nid_no_patch);
-
 int APS5_VABI _ZN6icu_6813LocaleBuilder9setRegionENS_11StringPieceE_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -5542,11 +5522,6 @@ int APS5_VABI sceIcuLegacyUnknown_aRlIwBiVVwk_nid_no_patch() {
     NotImplemented_nid_no_patch(__func__);
 }
 APS5_EXPORT("aRlIwBiVVwk", sceIcuLegacyUnknown_aRlIwBiVVwk_nid_no_patch);
-
-int APS5_VABI sceIcuLegacyUnknown_aRnEag4dBFs_nid_no_patch() {
-    NotImplemented_nid_no_patch(__func__);
-}
-APS5_EXPORT("aRnEag4dBFs", sceIcuLegacyUnknown_aRnEag4dBFs_nid_no_patch);
 
 int APS5_VABI sceIcuLegacyUnknown_aSMFZAc0k2o_nid_no_patch() {
     NotImplemented_nid_no_patch(__func__);
