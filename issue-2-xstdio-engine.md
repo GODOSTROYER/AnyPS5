@@ -8,7 +8,7 @@ They take guest-owned print and scan state structs (`_Pft`, `_Sft`, and the wide
 ## What was checked
 - The cited [xtos `Crt/stl`](https://github.com/dorpxtos/xtos/tree/8a9c9ff53a9cff0223fa4ef437236ad72f9482ff/Crt/stl) tree (135 files) has MSVC STL support code only; there is no `xstdio.h`, `xprintf.c` or `xscanf.c`.
 - The cited [crt.vc12](https://github.com/ganboing/crt.vc12/tree/f1d47126bf13d1c9dccaa6c53b72217fd0474968/src) has Dinkumware's math and conversion files but none of these.
-- Public copies exist: [vocho/openqnx `xstdio.h`](https://github.com/vocho/openqnx/blob/master/trunk/lib/c/inc/xstdio.h) with [`xprintf.c`](https://github.com/vocho/openqnx/blob/master/trunk/lib/c/stdio/xprintf.c), and the 1992 book code in [wuzhouhui/c_standard_lib `XSTDIO.H`](https://github.com/wuzhouhui/c_standard_lib/blob/master/_HEADERS/XSTDIO.H). They disagree on the `_Pft` members and on `_Putfld`'s return type (`int` vs `void`), and nothing ties Sony's module to either one.
+- Public copies exist: [vocho/openqnx `xstdio.h`](https://github.com/vocho/openqnx/blob/cc95df3543a1c481d4f8ad387e29f0d1ff0c87fe/trunk/lib/c/inc/xstdio.h) with [`xprintf.c`](https://github.com/vocho/openqnx/blob/cc95df3543a1c481d4f8ad387e29f0d1ff0c87fe/trunk/lib/c/stdio/xprintf.c), and the 1992 book code in [wuzhouhui/c_standard_lib `XSTDIO.H`](https://github.com/wuzhouhui/c_standard_lib/blob/e11548ad943686d303f0029d71ac2526d8b39cc5/_HEADERS/XSTDIO.H). They disagree on the `_Pft` members and on `_Putfld`'s return type (`int` vs `void`), and nothing ties Sony's module to either one.
 
 ## What would settle it
 A static reading of `libSceLibcInternal.sprx`, or of a title-bundled `libc.prx`, for:
