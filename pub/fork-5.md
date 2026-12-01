@@ -8,7 +8,7 @@ Implements nine libSceJsc WTF exports, across five new implementation files unde
 
 The PS5 WebKit 11.x tree (80f77e94) lacks most of these signatures, so the code follows WebKit c55364d53f97, which existing libSceJsc code already cites; 11.x is used only for PlayStation configuration.
 
-Still throwing, with reasons in the debt fragments:
+Still throwing:
 - `AtomString::init` and `PrivateSymbolImpl::createNullSymbol`: they need the static atom and `s_emptyAtomString` data objects, which the project does not provide.
 - The empty-string path of the three atom exports: it needs the same static data. For this reason `tools/progress.py` still counts the three atom exports as todo.
 - `acquireLineBreakIterator`, `releaseLineBreakIterator`, `LineBreakIteratorPool::sharedPool` and both `TextBreakIterator` constructors: they are absent from 11.x, the pool layout cannot be pinned, and every libSceIcu `ubrk_*` throws.

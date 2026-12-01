@@ -24,12 +24,6 @@ Rules for every PR:
 | `upstream/jsc-exports` | `4233a172d2` | `fork-3.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
 | `upstream/opusdec-multistream` | `186bf0fdaf` | `fork-6.md` | `feat(libSceOpusDec): name multistream exports and initialize contexts` |
 | `upstream/audiodec-native-priority` | `82c03066f0` | `fork-7.md` | `feat(libSceAudiodec.native): decode with priority and terminate contexts` |
-
-## Wave 1b: no dependencies, file only after I confirm their review
-The reviewer is still checking this one. Don't file it until I say it's cleared.
-
-| Branch | SHA prefix | Body file | Title |
-|---|---|---|---|
 | `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
 
 ## Wave 2: stacked, after their parent exists upstream
