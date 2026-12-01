@@ -1,4 +1,5 @@
 #include "prx/libSceAudiodec.native/include/Api.hpp"
+#include "prx/libSceAudiodec/include/Api.hpp"
 #include "SceTypes.hpp"
 #include "prx/libSceAjm.native/include/Api.hpp"
 #include "prx/libSceAjmi/include/InventoryExports.hpp"
@@ -35,11 +36,66 @@ constexpr int ErrorInvalidAuSize = static_cast<int>(0x807F0011u);
 constexpr int ErrorInvalidPcmSize = static_cast<int>(0x807F0012u);
 constexpr int ErrorInvalidPriority = static_cast<int>(0x807FF000u);
 constexpr int ErrorAlreadyRegistered = static_cast<int>(0x80930009u);
+constexpr int ErrorInvalidHandle = static_cast<int>(0x807F000Fu);
 
 void Require(bool condition, const char* message) {
     if (condition) return;
     std::fprintf(stderr, "GuestAudiodecNative: %s\n", message);
     std::abort();
+}
+
+const std::uint8_t Mp3Mono[] = {
+    0xFF, 0xFB, 0x14, 0xC4, 0x00, 0x00, 0x03, 0xB0, 0x21, 0x5E, 0xF4, 0x30, 0x80, 0x30, 0x98, 0x88, 0xA9, 0x83, 0x34, 0x70, 0x00, 0x18, 0x89, 0xCB,
+    0x20, 0x00, 0x3B, 0xBB, 0xB9, 0x9F, 0xD7, 0x0E, 0x06, 0x06, 0x06, 0x2C, 0x3E, 0xEF, 0x83, 0xE7, 0xF1, 0x00, 0x63, 0x83, 0xFD, 0x4E, 0xFC, 0xFF,
+    0x29, 0xE1, 0xF7, 0xD9, 0x87, 0x7E, 0xFF, 0x65, 0x9E, 0x21, 0xAF, 0x46, 0x58, 0xBB, 0x46, 0x58, 0xBA, 0x64, 0x40, 0x21, 0xB2, 0x6C, 0xFA, 0x6C,
+    0xF8, 0x42, 0x0E, 0x7C, 0x1E, 0x8F, 0x0D, 0xBF, 0x1B, 0x02, 0xBC, 0x24, 0x0D, 0x37, 0xCA, 0x9D, 0x52, 0xFD, 0x77, 0xE0, 0x16, 0xBA, 0x02, 0x04,
+    0xFF, 0xFB, 0x14, 0xC4, 0x03, 0x83, 0xC4, 0xE0, 0x2B, 0x28, 0x1D, 0xE4, 0x80, 0x20, 0x5D, 0x95, 0x60, 0x41, 0x70, 0x16, 0xC8, 0xD3, 0x02, 0x00,
+    0x2F, 0x12, 0x02, 0xD0, 0x40, 0x1D, 0x98, 0x4D, 0x06, 0x99, 0x84, 0xF2, 0x68, 0x98, 0xBF, 0x86, 0xD1, 0x84, 0xC8, 0x18, 0x2A, 0xA9, 0x79, 0x50,
+    0x85, 0xDE, 0x14, 0x88, 0x9A, 0xF8, 0x44, 0x02, 0xB0, 0x60, 0x62, 0x5E, 0x11, 0xE9, 0xDC, 0x18, 0x65, 0x8F, 0xFF, 0x7F, 0xFC, 0xB3, 0xF8, 0x58,
+    0xEF, 0xFF, 0xFF, 0xE1, 0x95, 0xF8, 0x44, 0x02, 0xB0, 0x60, 0x62, 0x5E, 0x11, 0xE9, 0xDC, 0x18, 0x65, 0x8F, 0xFF, 0x7F, 0xFC, 0xB3, 0xF8, 0x58,
+};
+
+void CheckDecodeWithPriorityMatchesDecode() {
+    Require(sceAudiodecInitLibrary(2) == 0, "InitLibrary MP3");
+    AudiodecParamMp3 param{sizeof(param), 1};
+    AudiodecMp3Info referenceInfo{};
+    referenceInfo.ui_size = sizeof(referenceInfo);
+    AudiodecMp3Info priorityInfo = referenceInfo;
+    AudiodecCtrl referenceCtrl{&param, &referenceInfo, nullptr, nullptr};
+    AudiodecCtrl priorityCtrl{&param, &priorityInfo, nullptr, nullptr};
+    const std::int32_t reference = sceAudiodecCreateDecoder(&referenceCtrl, 2);
+    const std::int32_t priority = sceAudiodecCreateDecoder(&priorityCtrl, 2);
+    Require(reference > 0 && priority > 0 && reference != priority, "two MP3 decoders");
+    std::size_t offset = 0;
+    int frames = 0;
+    while (offset < sizeof(Mp3Mono)) {
+        std::array<std::uint8_t, 4608> referencePcm{};
+        std::array<std::uint8_t, 4608> priorityPcm{};
+        AudiodecAuInfo referenceAu{sizeof(AudiodecAuInfo), const_cast<std::uint8_t*>(Mp3Mono + offset), static_cast<std::uint32_t>(sizeof(Mp3Mono) - offset)};
+        AudiodecAuInfo priorityAu = referenceAu;
+        AudiodecPcmItem referenceItem{sizeof(AudiodecPcmItem), referencePcm.data(), static_cast<std::uint32_t>(referencePcm.size())};
+        AudiodecPcmItem priorityItem{sizeof(AudiodecPcmItem), priorityPcm.data(), static_cast<std::uint32_t>(priorityPcm.size())};
+        referenceCtrl.pAuInfo = &referenceAu;
+        referenceCtrl.pPcmItem = &referenceItem;
+        priorityCtrl.pAuInfo = &priorityAu;
+        priorityCtrl.pPcmItem = &priorityItem;
+        const int referenceResult = sceAudiodecDecode(reference, &referenceCtrl);
+        for (const std::int32_t level : {19, 101}) {
+            Require(sceAudiodecDecodeWithPriority(static_cast<std::uint32_t>(priority), &priorityCtrl, level) == ErrorInvalidPriority,
+                    "DecodeWithPriority checks the priority before decoding");
+        }
+        const int priorityResult = sceAudiodecDecodeWithPriority(static_cast<std::uint32_t>(priority), &priorityCtrl, 20 + frames * 80);
+        Require(referenceResult == 0 && priorityResult == 0, "both decodes succeed");
+        Require(referenceAu.ui_au_size == priorityAu.ui_au_size && referenceAu.ui_au_size != 0, "same consumed bytes");
+        Require(referenceItem.ui_pcm_size == priorityItem.ui_pcm_size && referenceItem.ui_pcm_size == 1152 * 2, "same PCM size");
+        Require(referencePcm == priorityPcm, "same PCM");
+        Require(std::memcmp(&referenceInfo, &priorityInfo, sizeof(referenceInfo)) == 0, "same stream info");
+        offset += referenceAu.ui_au_size;
+        ++frames;
+    }
+    Require(offset == sizeof(Mp3Mono) && frames == 2, "both frames decoded");
+    Require(sceAudiodecDeleteDecoder(reference) == 0 && sceAudiodecDeleteDecoder(priority) == 0, "delete MP3 decoders");
+    Require(sceAudiodecTermLibrary(2) == 0, "TermLibrary MP3");
 }
 
 void CheckDecoderRelease(void* context, std::uint32_t ajmi, std::uint32_t ajm) {
@@ -142,8 +198,13 @@ int main(int argc, char** argv) {
             "Initialize creates the lock");
     Require(std::all_of(freshLock + 8, freshLock + 16, [](auto b) { return b == 0; }), "Initialize clears both codec flags");
     Require(std::all_of(freshLock + 16, fresh + sizeof(fresh), [](auto b) { return b == 0xa5; }), "Initialize writes nothing past the flags");
-    Require(scePthreadRwlockDestroy(&freshRwlock) == 0 && sceAjmiFinalize(freshAjmi) == 0 && sceAjmFinalize(freshAjm) == 0,
-            "release the caller context");
+    std::array<unsigned char, sizeof(fresh)> beforeTerminate{};
+    std::memcpy(beforeTerminate.data(), fresh, sizeof(fresh));
+    Require(sceAudiodecTerminate(fresh) == 0, "Terminate caller context");
+    Require(scePthreadRwlockDestroy(reinterpret_cast<PthreadRwlock*>(freshLock)) != 0, "Terminate destroys the lock");
+    Require(std::memcmp(beforeTerminate.data(), fresh, reinterpret_cast<std::uintptr_t>(freshLock) - reinterpret_cast<std::uintptr_t>(fresh)) == 0 &&
+            std::memcmp(beforeTerminate.data() + (freshLock + 8 - fresh), freshLock + 8, static_cast<std::size_t>(fresh + sizeof(fresh) - freshLock - 8)) == 0,
+            "Terminate writes nothing outside the lock");
     Require(sceAudiodecInitialize(reinterpret_cast<void*>(0x10)) == static_cast<int>(0x80930005u), "Initialize unwritable context");
 
     bool termNullCaught = false;
@@ -153,6 +214,7 @@ int main(int argc, char** argv) {
         termNullCaught = true;
     }
     Require(!termNullCaught, "Terminate null context returns before service");
+    Require(sceAudiodecTerminate(reinterpret_cast<void*>(0x10)) == ErrorArgument, "Terminate unreadable context");
 
     Require(sceAudiodecRegisterCodec(nullptr, 1) == ErrorArgument, "RegisterCodec null context");
     for (std::uint32_t invalidType : {0u, 5u, 7u, 8u, 9u, 13u, 100u}) {
@@ -217,7 +279,7 @@ int main(int argc, char** argv) {
     Require(sceAudiodecDeleteDecoderEx(nullptr, 1) == ErrorArgument, "DeleteDecoderEx null context");
     Require(sceAudiodecClearContextEx(nullptr, 1) == ErrorArgument, "ClearContextEx null context");
 
-    auto testDecodeChecks = [&](auto decodeFn, auto isExTag, auto hasPriorityTag) {
+    auto testDecodeChecks = [&](auto decodeFn, auto isExTag, auto hasPriorityTag, auto decodesOnHostTag) {
         constexpr bool isEx = decltype(isExTag)::value;
         constexpr bool hasPriority = decltype(hasPriorityTag)::value;
 
@@ -290,30 +352,26 @@ int main(int argc, char** argv) {
             Require(call(&c, -1) == ErrorInvalidPriority, "Decode priority -1");
         }
 
-        bool caught = false;
-        try {
-            call(&c);
-        } catch (const std::runtime_error&) {
-            caught = true;
+        if constexpr (decltype(decodesOnHostTag)::value) {
+            Require(call(&c) == ErrorInvalidHandle, "Decode unknown handle");
+        } else {
+            bool caught = false;
+            try {
+                call(&c);
+            } catch (const std::runtime_error&) {
+                caught = true;
+            }
+            Require(caught, "Decode reached unimplemented Ajm service");
         }
-        Require(caught, "Decode reached unimplemented Ajm service");
     };
 
-    testDecodeChecks(sceAudiodecDecode2, std::false_type{}, std::false_type{});
-    testDecodeChecks(sceAudiodecDecode2Ex, std::true_type{}, std::false_type{});
-    testDecodeChecks(sceAudiodecDecode2WithPriority, std::false_type{}, std::true_type{});
-    testDecodeChecks(sceAudiodecDecode2WithPriorityEx, std::true_type{}, std::true_type{});
-    testDecodeChecks(sceAudiodecDecodeEx, std::true_type{}, std::false_type{});
-    testDecodeChecks(sceAudiodecDecodeWithPriority, std::false_type{}, std::true_type{});
-    testDecodeChecks(sceAudiodecDecodeWithPriorityEx, std::true_type{}, std::true_type{});
-
-    bool termCaught = false;
-    try {
-        sceAudiodecTerminate(context);
-    } catch (const std::runtime_error&) {
-        termCaught = true;
-    }
-    Require(termCaught, "Terminate reaches service");
+    testDecodeChecks(sceAudiodecDecode2, std::false_type{}, std::false_type{}, std::false_type{});
+    testDecodeChecks(sceAudiodecDecode2Ex, std::true_type{}, std::false_type{}, std::false_type{});
+    testDecodeChecks(sceAudiodecDecode2WithPriority, std::false_type{}, std::true_type{}, std::false_type{});
+    testDecodeChecks(sceAudiodecDecode2WithPriorityEx, std::true_type{}, std::true_type{}, std::false_type{});
+    testDecodeChecks(sceAudiodecDecodeEx, std::true_type{}, std::false_type{}, std::false_type{});
+    testDecodeChecks(sceAudiodecDecodeWithPriority, std::false_type{}, std::true_type{}, std::true_type{});
+    testDecodeChecks(sceAudiodecDecodeWithPriorityEx, std::true_type{}, std::true_type{}, std::false_type{});
 
     bool clearCaught = false;
     try {
@@ -339,6 +397,8 @@ int main(int argc, char** argv) {
     std::memset(lock, 0, 16);
     Require(sceAudiodecRegisterCodec(context, 1) == 0, "RegisterCodec succeeds");
     Require(sceAudiodecUnregisterCodec(context, 1) == 0, "UnregisterCodec succeeds");
+
+    CheckDecodeWithPriorityMatchesDecode();
 
     std::puts("libSceAudiodec.native tests passed");
     return 0;

@@ -1,4 +1,5 @@
 #include "prx/libSceAudiodec.native/include/Api.hpp"
+#include "prx/libSceAudiodec/include/Api.hpp"
 #include <array>
 #include <cerrno>
 #include <cstdint>
@@ -117,7 +118,7 @@ bool WritableGuest(void* destination, std::size_t size) {
     return writable;
 }
 
-int DecodeInternal(const void* context, std::uint32_t handle, AudiodecCtrl* ctrl, std::int32_t priority, std::uint32_t decode2) {
+int CheckDecode(const void* context, AudiodecCtrl* ctrl, std::int32_t priority) {
     if (context == nullptr) return AudiodecErrorArgument;
     if (ctrl == nullptr) return AudiodecErrorInvalidCtrlPointer;
     AudiodecCtrl localCtrl{};
@@ -137,6 +138,11 @@ int DecodeInternal(const void* context, std::uint32_t handle, AudiodecCtrl* ctrl
     if (auInfo.ui_size != 0x18) return AudiodecErrorInvalidAuInfoSize;
     if (pcmItem.ui_size != 0x18) return AudiodecErrorInvalidPcmItemSize;
     if (static_cast<std::uint32_t>(priority - 20) > 80u) return AudiodecErrorInvalidPriority;
+    return 0;
+}
+
+int DecodeInternal(const void* context, std::uint32_t handle, AudiodecCtrl* ctrl, std::int32_t priority, std::uint32_t decode2) {
+    if (const int result = CheckDecode(context, ctrl, priority)) return result;
     static_cast<void>(handle);
     static_cast<void>(decode2);
     NotImplemented_nid_no_patch(__func__);
@@ -262,7 +268,10 @@ int APS5_VABI sceAudiodecDecodeEx(void* context, std::uint32_t handle, AudiodecC
 }
 
 int APS5_VABI sceAudiodecDecodeWithPriority(std::uint32_t handle, AudiodecCtrl* ctrl, std::int32_t priority) {
-    return DecodeOnModule(handle, ctrl, priority, 0);
+    auto& module = Module();
+    if (module.status < 0) return module.status;
+    if (const int result = CheckDecode(module.data(), ctrl, priority)) return result;
+    return sceAudiodecDecode(static_cast<std::int32_t>(handle), ctrl);
 }
 
 int APS5_VABI sceAudiodecDecodeWithPriorityEx(void* context, std::uint32_t handle, AudiodecCtrl* ctrl, std::int32_t priority) {
@@ -364,8 +373,16 @@ int APS5_VABI sceAudiodecRegisterCodec(void* context, std::uint32_t codecType) {
 
 int APS5_VABI sceAudiodecTerminate(void* context) {
     if (context == nullptr) return 0;
-    NotImplemented_nid_no_patch(__func__);
-    return 0;
+    const auto address = reinterpret_cast<std::uintptr_t>(context);
+    if (address > UINTPTR_MAX - 0x1Fu) return AudiodecErrorArgument;
+    ContextIds ids{};
+    if (!ReadGuest(ids, static_cast<const ContextIds*>(context))) return AudiodecErrorArgument;
+    auto* const lock = reinterpret_cast<PthreadRwlock*>((address + 0xFu) & ~static_cast<std::uintptr_t>(7u));
+    if (!WritableGuest(lock, sizeof(*lock))) return AudiodecErrorArgument;
+    scePthreadRwlockDestroy(lock);
+    const int ajmiStatus = RetryService([&] { return sceAjmiFinalize(ids[0]); });
+    if (ajmiStatus < 0) return ajmiStatus;
+    return RetryService([&] { return sceAjmFinalize(ids[1]); });
 }
 
 int APS5_VABI sceAudiodecUnregisterCodec(const void* context, std::uint32_t codecType) {
