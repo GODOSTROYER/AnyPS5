@@ -55,9 +55,7 @@ These are in order of value. Stop at the 20-PR limit.
 
 | Fork PR | Branch | SHA prefix | Title |
 |---|---|---|---|
-| 21 | `feat/nkwebkit-k2-webcore-values` | `b313152eba` | `feat(libSceNKWebKit): implement Gradient, Pattern, hit-test, layer-transform, animation and pasteboard value exports` |
 | 20 | `feat/libcinternal-locale-leftovers` | `99add7035f` | `feat(libSceLibcInternal): implement locale and facet leftovers` |
-| 28 | `feat/libkernel-sys-dynlib-info` | `d6ca313812` | `feat(libkernel_sys): implement the dynlib query, load and unload syscalls` |
 | 18 | `feat/nkwebkit-jsc-cachepayload` | `619b7d6d9e` | `feat(libSceNKWebKit): implement JSC::CachePayload` |
 | 29 | `feat/kernel-sys-posix` | `311f6710b5` | `feat(kernel): implement named ksem and rtld_printf from FreeBSD 11.4` |
 | 26 | `chore/nkwebkit-name-unknown-exports` | `36050540b3` | `chore(nkwebkit): name 78 unknown exports from their NIDs` |
@@ -66,9 +64,10 @@ These are in order of value. Stop at the 20-PR limit.
 | 19 | `feat/nkwebkit-complete-partials` | `c9e3a20ff5` | `feat(libSceNKWebKit): complete origin file paths and color-function text dumps` |
 | 31 | `chore/icu-name-placeholders-sce-v2` | `88a7c9bd32` | `chore(libSceIcu): name 59 more placeholder exports` (Depends on: the upstream number of `chore/icu-name-placeholders`) |
 
-For #28, add one sentence to the body: open #18112 adds parameterless forwarders for `dynlib_get_obj_member` and `__sys_dynlib_*` that won't compile against these signatures, so whichever merges second needs a small fix.
 
 Don't file these:
+- #21 (NKWebKit value objects): on hold until the reviewer's licence fixes land. Three multi-source files need extra upstream notices: `DisplayListPutImageData.cpp`, `PasteboardImage.cpp` and `WtfStringHashSet.cpp`.
+- #28 (dynlib info): on hold until it's rebased without its merge commit, after #29, and its CMakeLists conflict is resolved.
 - #2: it mirrors upstream #28525, which is already filed.
 - #25: it only records debt notes.
 - #30: the CFI Windows path. It has never run on Windows, so file it only after the optional Windows test below passes.
