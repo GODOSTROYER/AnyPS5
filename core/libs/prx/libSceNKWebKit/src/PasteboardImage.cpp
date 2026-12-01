@@ -104,6 +104,7 @@
 #include <atomic>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 namespace {
 
@@ -152,13 +153,29 @@ ImageDeletingDestructor CheckImage(const LegacyImage* image) {
     return reinterpret_cast<ImageDeletingDestructor>(const_cast<void*>(entry));
 }
 
-void DerefSharedBuffer(LegacySharedBuffer* buffer) {
+void ReleaseSharedBuffer(LegacyPasteboardImage& image, LegacySharedBuffer* buffer) {
     if (!buffer) return;
+    const unsigned releases = Occurrences(image, buffer);
     std::atomic_ref<unsigned> refCount(buffer->refCount);
     unsigned expected = refCount.load();
     do {
-        if (expected <= 1) NotImplemented_nid_no_patch("WebCore::SharedBuffer::~SharedBuffer");
-    } while (!refCount.compare_exchange_weak(expected, expected - 1));
+        if (expected <= releases) NotImplemented_nid_no_patch("WebCore::SharedBuffer::~SharedBuffer");
+    } while (!refCount.compare_exchange_weak(expected, expected - releases));
+    if (image.resourceData == buffer) image.resourceData = nullptr;
+    for (unsigned i = 0; i < image.clientData.size; ++i) {
+        if (image.clientData.buffer[i] == buffer) image.clientData.buffer[i] = nullptr;
+    }
+}
+
+void ReleaseSharedBuffers(LegacyPasteboardImage& image) {
+    ReleaseSharedBuffer(image, image.resourceData);
+    for (unsigned i = 0; i < image.clientData.size; ++i) ReleaseSharedBuffer(image, image.clientData.buffer[i]);
+}
+
+std::vector<StringImpl*> Strings(const LegacyPasteboardImage& image) {
+    std::vector<StringImpl*> strings{image.suggestedName, image.resourceMIMEType, image.url.title, image.url.url.impl};
+    strings.insert(strings.end(), image.clientTypes.buffer, image.clientTypes.buffer + image.clientTypes.size);
+    return strings;
 }
 
 void Construct(LegacyPasteboardImage* self) {
@@ -182,14 +199,15 @@ void Destroy(LegacyPasteboardImage* self) {
     CheckSharedBuffer(image, image.resourceData);
     for (unsigned i = 0; i < image.clientData.size; ++i) CheckSharedBuffer(image, image.clientData.buffer[i]);
     const ImageDeletingDestructor deleteImage = CheckImage(image.image);
+    if (!NKWebKit::WtfAbi::ReleasesAreModelled(Strings(image), "WebCore::PasteboardImage::~PasteboardImage"))
+        NotImplemented_nid_no_patch("WTF::StringImpl::~StringImpl");
 
+    ReleaseSharedBuffers(image);
     NKWebKit::WtfAbi::Release(image.suggestedName);
-    for (unsigned i = 0; i < image.clientData.size; ++i) DerefSharedBuffer(image.clientData.buffer[i]);
     if (image.clientData.buffer) _ZN3WTF8fastFreeEPv(image.clientData.buffer);
     for (unsigned i = 0; i < image.clientTypes.size; ++i) NKWebKit::WtfAbi::Release(image.clientTypes.buffer[i]);
     if (image.clientTypes.buffer) _ZN3WTF8fastFreeEPv(image.clientTypes.buffer);
     NKWebKit::WtfAbi::Release(image.resourceMIMEType);
-    DerefSharedBuffer(image.resourceData);
     NKWebKit::WtfAbi::Release(image.url.title);
     NKWebKit::WtfAbi::Release(image.url.url.impl);
     if (deleteImage)

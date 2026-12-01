@@ -83,6 +83,7 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 
 #include "WtfStringAbi.hpp"
 
@@ -255,6 +256,26 @@ void Release(StringImpl* impl) {
         break;
     }
     Deallocate(impl);
+}
+
+bool ReleasesAreModelled(std::span<StringImpl* const> impls, const char* caller) {
+    std::unordered_map<const StringImpl*, unsigned> refCounts;
+    std::vector<StringImpl*> pending(impls.begin(), impls.end());
+    while (!pending.empty()) {
+        StringImpl* impl = pending.back();
+        pending.pop_back();
+        if (!impl) continue;
+        unsigned& refCount = refCounts.try_emplace(impl, impl->refCount).first->second;
+        if (!refCount) throw std::invalid_argument(std::string(caller) + ": WTF::StringImpl released with no reference left");
+        if (refCount != 2) {
+            refCount -= 2;
+            continue;
+        }
+        if (impl->hashAndFlags & 48 || (impl->hashAndFlags & 3) == 3) return false;
+        refCount = 0;
+        if ((impl->hashAndFlags & 3) == 2) pending.push_back(*reinterpret_cast<StringImpl**>(reinterpret_cast<unsigned char*>(impl) + 24));
+    }
+    return true;
 }
 
 void Release(CStringBuffer* buffer) {

@@ -5,7 +5,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <stdexcept>
 #include <string_view>
+#include <vector>
 
 namespace {
 
@@ -149,22 +151,37 @@ void TestSystemPreview() {
     Require(!StringHashSetFind(set, &missing, HashTableProbe::DoubleHash));
 }
 
-void TestSupportedNonImage() {
-    ASCIICaseInsensitiveStringHashSet& set = _ZN7WebCore16MIMETypeRegistry26supportedNonImageMIMETypesEv();
-    Require(&set == &_ZN7WebCore16MIMETypeRegistry26supportedNonImageMIMETypesEv());
-    CheckSet(set, SupportedNonImageKeys, 64, false);
-    const std::u16string_view wide = u"Text/JavaScript1.5";
-    StringImpl query{1, static_cast<unsigned>(wide.size()), wide.data(), 8};
-    Require(StringHashSetFind(set, &query, HashTableProbe::Quadratic) == set.table + 46);
-    for (const char* absent : {"application/x-ftp-directory", "text/css", "application/x-webarchive", "message/rfc822"}) {
-        StringImpl missing{1, static_cast<unsigned>(std::strlen(absent)), absent, 12};
-        Require(!StringHashSetFind(set, &missing, HashTableProbe::Quadratic));
+template <typename Action>
+bool ThrowsRuntimeError(Action action) {
+    try {
+        action();
+    } catch (const std::runtime_error&) {
+        return true;
     }
-    const std::string_view added = "text/vtt";
-    static StringImpl extra{1, static_cast<unsigned>(added.size()), added.data(), 12};
-    Require(StringHashSetAdd(set, &extra, HashTableProbe::Quadratic));
-    Require(StringHashSetFind(_ZN7WebCore16MIMETypeRegistry26supportedNonImageMIMETypesEv(), &extra, HashTableProbe::Quadratic));
-    Require(Metadata(set)[-3] == 30);
+    return false;
+}
+
+void TestSupportedNonImage() {
+    static std::array<StringImpl, SupportedNonImageKeys.size()> keys;
+    ASCIICaseInsensitiveStringHashSet set{nullptr};
+    for (std::size_t i = 0; i < keys.size(); ++i) {
+        const char* text = SupportedNonImageKeys[i].text;
+        keys[i] = StringImpl{1, static_cast<unsigned>(std::strlen(text)), text, 12};
+        _ZNK3WTF10StringImpl12hashSlowCaseEv(&keys[i]);
+        Require(StringHashSetAdd(set, &keys[i], HashTableProbe::Quadratic));
+    }
+    CheckSet(set, SupportedNonImageKeys, 64, false);
+    std::vector<std::string_view> missedByDoubleHash;
+    for (std::size_t i = 0; i < keys.size(); ++i) {
+        const ExpectedKey& key = SupportedNonImageKeys[i];
+        const bool missed = Contains(set, key.hash, key.text, true) < 0;
+        Require(missed == !StringHashSetFind(set, &keys[i], HashTableProbe::DoubleHash));
+        if (missed) missedByDoubleHash.emplace_back(key.text);
+    }
+    const std::vector<std::string_view> expectedMisses{
+            "text/xml", "image/svg+xml", "text/javascript", "text/javascript1.1", "text/livescript", "text/x-javascript"};
+    Require(missedByDoubleHash == expectedMisses);
+    Require(ThrowsRuntimeError([] { _ZN7WebCore16MIMETypeRegistry26supportedNonImageMIMETypesEv(); }));
 }
 
 }  // namespace

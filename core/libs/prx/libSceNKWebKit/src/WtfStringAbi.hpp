@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <new>
 #include <optional>
+#include <span>
 #include <utility>
 #include <type_traits>
 
@@ -77,6 +78,7 @@ struct CStringBuffer {
 };
 
 void Release(StringImpl* impl);
+bool ReleasesAreModelled(std::span<StringImpl* const> impls, const char* caller);
 void Release(CStringBuffer* buffer);
 
 struct String {

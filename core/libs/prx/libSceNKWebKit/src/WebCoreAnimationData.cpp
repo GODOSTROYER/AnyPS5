@@ -34,20 +34,16 @@ using NKWebKit::WebCoreAbi::AnimatablePropertyIndex;
 using NKWebKit::WebCoreAbi::TimingFunction;
 using NKWebKit::WtfAbi::StringImpl;
 
-constexpr unsigned kStringRefCountIncrement = 2;
-constexpr unsigned kStringKindMask = 48;
-constexpr unsigned kStringBufferOwnershipMask = 3;
-constexpr unsigned kStringBufferExternal = 3;
-
-bool StringReleaseIsModelled(const StringImpl* impl) {
-    if (!impl || impl->refCount != kStringRefCountIncrement) return true;
-    return !(impl->hashAndFlags & kStringKindMask) && (impl->hashAndFlags & kStringBufferOwnershipMask) != kStringBufferExternal;
-}
-
-void CheckTimingFunction(const TimingFunction* function) {
-    if (!function || function->refCount != 1) return;
-    if (!function->vptr) throw std::invalid_argument("WebCore::Animation::~Animation: WebCore::TimingFunction without a vtable");
-    if (!function->vptr->deletingDestructor) throw std::invalid_argument("WebCore::Animation::~Animation: WebCore::TimingFunction without a deleting destructor");
+void CheckTimingFunctions(const Animation& animation) {
+    const TimingFunction* const functions[] = {animation.defaultTimingFunctionForKeyframes, animation.timingFunction};
+    for (const TimingFunction* function : functions) {
+        if (!function) continue;
+        const unsigned releases = (functions[0] == function) + (functions[1] == function);
+        if (function->refCount < releases) throw std::invalid_argument("WebCore::Animation::~Animation: WebCore::TimingFunction released more times than referenced");
+        if (function->refCount != releases) continue;
+        if (!function->vptr) throw std::invalid_argument("WebCore::Animation::~Animation: WebCore::TimingFunction without a vtable");
+        if (!function->vptr->deletingDestructor) throw std::invalid_argument("WebCore::Animation::~Animation: WebCore::TimingFunction without a deleting destructor");
+    }
 }
 
 void Deref(TimingFunction* function) {
@@ -74,10 +70,9 @@ AnimatablePropertyIndex PropertyIndex(const Animation& animation) {
 void Destroy(Animation* self) {
     if (!self) throw std::invalid_argument("WebCore::Animation::~Animation: null this");
     const bool ownsAtom = PropertyIndex(*self) == AnimatablePropertyIndex::AtomString;
-    CheckTimingFunction(self->defaultTimingFunctionForKeyframes);
-    CheckTimingFunction(self->timingFunction);
-    if (!StringReleaseIsModelled(self->name.string)) NotImplemented_nid_no_patch(__func__);
-    if (ownsAtom && !StringReleaseIsModelled(self->property.animatableProperty.atom)) NotImplemented_nid_no_patch(__func__);
+    CheckTimingFunctions(*self);
+    StringImpl* const strings[] = {self->name.string, ownsAtom ? self->property.animatableProperty.atom : nullptr};
+    if (!NKWebKit::WtfAbi::ReleasesAreModelled(strings, "WebCore::Animation::~Animation")) NotImplemented_nid_no_patch("WTF::StringImpl::~StringImpl");
     Deref(std::exchange(self->defaultTimingFunctionForKeyframes, nullptr));
     Deref(std::exchange(self->timingFunction, nullptr));
     NKWebKit::WtfAbi::Release(std::exchange(self->name.string, nullptr));

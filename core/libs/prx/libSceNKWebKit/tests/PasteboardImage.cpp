@@ -1,11 +1,15 @@
 #include "prx/libSceNKWebKit/libSceNKWebKit.hpp"
 #include "prx/libSceNKWebKit/include/PasteboardImageExports.hpp"
 
+#include <atomic>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <stdexcept>
+#include <thread>
 #include <utility>
+#include <vector>
 
 namespace {
 
@@ -159,6 +163,130 @@ void TestLastSharedBufferReference() {
     Require(last.refCount == 1);
 }
 
+void TestUnsupportedStrings() {
+    LegacyImage guestImage{ImageVtable, 2};
+    LegacySharedBuffer shared{2};
+    StringImpl* name = Retained(NewString("c.png"));
+    StringImpl lastAtom{2, 0, "", 16};
+    StringImpl external{2, 0, "", 3};
+    StringImpl aliasedAtom{4, 0, "", 16};
+    struct SubstringImpl {
+        StringImpl impl;
+        StringImpl* base;
+    };
+    static_assert(offsetof(SubstringImpl, base) == 24);
+    StringImpl substringBase{4, 0, "", 16};
+    SubstringImpl substring{{2, 0, "", 2}, &substringBase};
+    StringImpl released{0, 0, "", 0};
+
+    LegacyPasteboardImage image;
+    _ZN7WebCore15PasteboardImageC1Ev(&image);
+    image.image = &guestImage;
+    image.resourceData = &shared;
+    image.url.title = name;
+    image.clientTypes = {NewBuffer<StringImpl*>(2), 2, 0};
+    StringImpl* const* types = image.clientTypes.buffer;
+
+    const auto unchanged = [&] {
+        Require(guestImage.refCount == 2 && shared.refCount == 2 && name->refCount == 4);
+        Require(image.image == &guestImage && image.resourceData == &shared && image.url.title == name);
+        Require(image.clientTypes.buffer == types && image.clientTypes.capacity == 2);
+    };
+
+    image.suggestedName = &lastAtom;
+    Require(Throws<std::runtime_error>([&] { _ZN7WebCore15PasteboardImageD1Ev(&image); }));
+    Require(lastAtom.refCount == 2);
+    unchanged();
+    image.suggestedName = nullptr;
+
+    image.clientTypes.buffer[0] = &external;
+    image.clientTypes.size = 1;
+    Require(Throws<std::runtime_error>([&] { _ZN7WebCore15PasteboardImageD2Ev(&image); }));
+    Require(external.refCount == 2);
+    unchanged();
+    image.clientTypes.size = 0;
+
+    image.resourceMIMEType = &aliasedAtom;
+    image.suggestedName = &aliasedAtom;
+    Require(Throws<std::runtime_error>([&] { _ZN7WebCore15PasteboardImageD1Ev(&image); }));
+    Require(aliasedAtom.refCount == 4);
+    unchanged();
+
+    image.resourceMIMEType = &substringBase;
+    image.suggestedName = &substring.impl;
+    Require(Throws<std::runtime_error>([&] { _ZN7WebCore15PasteboardImageD1Ev(&image); }));
+    Require(substringBase.refCount == 4 && substring.impl.refCount == 2);
+    unchanged();
+
+    image.resourceMIMEType = nullptr;
+    image.suggestedName = &released;
+    Require(Throws<std::invalid_argument>([&] { _ZN7WebCore15PasteboardImageD1Ev(&image); }));
+    unchanged();
+
+    aliasedAtom.refCount = 6;
+    image.resourceMIMEType = &aliasedAtom;
+    image.suggestedName = &aliasedAtom;
+    _ZN7WebCore15PasteboardImageD2Ev(&image);
+    Require(aliasedAtom.refCount == 2);
+    Require(guestImage.refCount == 1 && shared.refCount == 1 && name->refCount == 2);
+    NKWebKit::WtfAbi::Release(name);
+}
+
+void TestConcurrentSharedBufferRelease() {
+    constexpr unsigned typeCount = 2048;
+    std::vector<StringImpl*> types;
+    for (unsigned i = 0; i < typeCount; ++i) types.push_back(NewString("public.type"));
+    unsigned releasedFirst = 0;
+    for (unsigned iteration = 0; iteration < 200; ++iteration) {
+        LegacySharedBuffer resource{2};
+        LegacySharedBuffer client{2};
+        LegacyPasteboardImage image;
+        _ZN7WebCore15PasteboardImageC1Ev(&image);
+        image.resourceData = &resource;
+        image.clientData = {NewBuffer<LegacySharedBuffer*>(1), 1, 1};
+        image.clientData.buffer[0] = &client;
+        LegacySharedBuffer** clientBuffer = image.clientData.buffer;
+        image.clientTypes = {NewBuffer<StringImpl*>(typeCount), typeCount, typeCount};
+        StringImpl** typeBuffer = image.clientTypes.buffer;
+        for (unsigned i = 0; i < typeCount; ++i) typeBuffer[i] = Retained(types[i]);
+
+        std::atomic<bool> start{false};
+        std::thread other([&] {
+            while (!start.load(std::memory_order_acquire)) {}
+            std::atomic_ref<unsigned>(client.refCount).fetch_sub(1);
+        });
+        start.store(true, std::memory_order_release);
+        bool threw = false;
+        try {
+            _ZN7WebCore15PasteboardImageD1Ev(&image);
+        } catch (const std::runtime_error&) {
+            threw = true;
+        }
+        other.join();
+
+        if (!threw) {
+            Require(resource.refCount == 1 && client.refCount == 0);
+            for (StringImpl* type : types) Require(type->refCount == 2);
+            continue;
+        }
+        Require(client.refCount == 1);
+        Require(image.clientData.buffer == clientBuffer && image.clientData.size == 1 && clientBuffer[0] == &client);
+        Require(image.clientTypes.buffer == typeBuffer && image.clientTypes.size == typeCount);
+        for (StringImpl* type : types) Require(type->refCount == 4);
+        if (image.resourceData) {
+            Require(image.resourceData == &resource && resource.refCount == 2);
+        } else {
+            Require(resource.refCount == 1);
+            ++releasedFirst;
+        }
+        for (StringImpl* type : types) NKWebKit::WtfAbi::Release(type);
+        _ZN3WTF8fastFreeEPv(typeBuffer);
+        _ZN3WTF8fastFreeEPv(clientBuffer);
+    }
+    for (StringImpl* type : types) NKWebKit::WtfAbi::Release(type);
+    std::fprintf(stderr, "PasteboardImage: %u destructions lost the race after the precheck\n", releasedFirst);
+}
+
 void TestInvalid() {
     Require(Throws<std::invalid_argument>([] { _ZN7WebCore15PasteboardImageD1Ev(nullptr); }));
     Require(Throws<std::invalid_argument>([] { _ZN7WebCore15PasteboardImageD2Ev(nullptr); }));
@@ -184,6 +312,8 @@ int main() {
     TestDestroy(&_ZN7WebCore15PasteboardImageD1Ev, 1);
     TestDestroy(&_ZN7WebCore15PasteboardImageD2Ev, 3);
     TestLastSharedBufferReference();
+    TestUnsupportedStrings();
+    TestConcurrentSharedBufferRelease();
     TestInvalid();
     return 0;
 }

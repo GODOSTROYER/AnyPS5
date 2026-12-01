@@ -195,6 +195,67 @@ int main() {
         Require(Throws<std::runtime_error>([destroy, &animation] { destroy(&animation); }));
         Require(pending.refCount == 2 && animation.name.string == &lastAtom);
 
+        StringImpl aliasedAtom = MakeString(4, 16);
+        animation = MakeAnimation();
+        animation.timingFunction = &pending;
+        animation.name.string = &aliasedAtom;
+        animation.property.animatableProperty.atom = &aliasedAtom;
+        animation.property.animatableProperty.index = 1;
+        Require(Throws<std::runtime_error>([destroy, &animation] { destroy(&animation); }));
+        Require(aliasedAtom.refCount == 4 && pending.refCount == 2);
+        Require(animation.name.string == &aliasedAtom && animation.property.animatableProperty.atom == &aliasedAtom);
+        aliasedAtom.refCount = 6;
+        animation.timingFunction = nullptr;
+        destroy(&animation);
+        Require(aliasedAtom.refCount == 2 && animation.name.string == nullptr && animation.property.animatableProperty.atom == nullptr);
+
+        StringImpl external = MakeString(2, 3);
+        animation = MakeAnimation();
+        animation.name.string = &external;
+        Require(Throws<std::runtime_error>([destroy, &animation] { destroy(&animation); }));
+        Require(external.refCount == 2 && animation.name.string == &external);
+
+        struct SubstringImpl {
+            StringImpl impl;
+            StringImpl* base;
+        };
+        static_assert(offsetof(SubstringImpl, base) == 24);
+        StringImpl substringBase = MakeString(4, 16);
+        SubstringImpl substring{MakeString(2, 2), &substringBase};
+        animation = MakeAnimation();
+        animation.name.string = &substring.impl;
+        animation.property.animatableProperty.atom = &substringBase;
+        animation.property.animatableProperty.index = 1;
+        Require(Throws<std::runtime_error>([destroy, &animation] { destroy(&animation); }));
+        Require(substring.impl.refCount == 2 && substringBase.refCount == 4);
+        Require(animation.name.string == &substring.impl && animation.property.animatableProperty.atom == &substringBase);
+
+        StringImpl released = MakeString(0, 0);
+        animation = MakeAnimation();
+        animation.timingFunction = &pending;
+        animation.name.string = &released;
+        Require(Throws<std::invalid_argument>([destroy, &animation] { destroy(&animation); }));
+        Require(pending.refCount == 2 && animation.name.string == &released);
+
+        TimingFunction aliasedBroken{nullptr, 2};
+        animation = MakeAnimation();
+        animation.timingFunction = &aliasedBroken;
+        animation.defaultTimingFunctionForKeyframes = &aliasedBroken;
+        Require(Throws<std::invalid_argument>([destroy, &animation] { destroy(&animation); }));
+        Require(aliasedBroken.refCount == 2 && animation.timingFunction == &aliasedBroken);
+        TimingFunction overReleased{&timingFunctionVtable, 1};
+        animation.timingFunction = &overReleased;
+        animation.defaultTimingFunctionForKeyframes = &overReleased;
+        Require(Throws<std::invalid_argument>([destroy, &animation] { destroy(&animation); }));
+        Require(overReleased.refCount == 1);
+        TimingFunction aliased{&timingFunctionVtable, 2};
+        animation = MakeAnimation();
+        animation.timingFunction = &aliased;
+        animation.defaultTimingFunctionForKeyframes = &aliased;
+        deletedCount = 0;
+        destroy(&animation);
+        Require(deletedCount == 1 && deletedOrder[0] == &aliased && aliased.refCount == 1);
+
         animation = MakeAnimation();
         animation.property.animatableProperty.index = 2;
         Require(Throws<std::invalid_argument>([destroy, &animation] { destroy(&animation); }));
