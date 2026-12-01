@@ -14,8 +14,6 @@ int APS5_VABI __freeze_nid_postfix();
 std::uint64_t APS5_VABI __sceKernelGetGPI_nid_postfix();
 int APS5_VABI __sys_debug_init_nid_postfix();
 int APS5_VABI __sys_dl_get_info_2_nid_postfix();
-int APS5_VABI __sys_dynlib_load_prx_nid_postfix();
-int APS5_VABI __sys_dynlib_unload_prx_nid_postfix();
 int APS5_VABI __sys_get_proc_type_info_nid_postfix();
 std::uint64_t APS5_VABI __sys_is_development_mode_nid_postfix();
 int APS5_VABI __sys_kqueueex_nid_postfix();

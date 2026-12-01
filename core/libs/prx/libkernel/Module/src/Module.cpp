@@ -16,6 +16,7 @@
 #include "prx/libkernel/KernelErrors.hpp"
 #include "prx/libkernel/Module/EhFrame.hpp"
 #include "prx/libkernel/Module/ModuleArgs.hpp"
+#include "prx/libkernel/Module/ModuleLoader.hpp"
 #ifdef _WIN32
 #include <mutex>
 #include <unordered_map>
@@ -328,6 +329,12 @@ const void* __aps5_get_pending_module_args_nid_no_patch() {
 
 void __aps5_set_module_init_result_nid_no_patch(int result) {
     pendingModuleInitResult = result;
+}
+
+std::int32_t LoadModuleWithoutStart_nid_no_patch(const std::string& path) {
+    const auto systemLibrary = SystemLibraryPath(path);
+    void* handle = OpenModuleWithoutStart_nid_no_patch(systemLibrary ? systemLibrary->c_str() : path.c_str(), kRtldNow);
+    return handle ? ModuleIdForHandle_nid_no_patch(handle) : -1;
 }
 
 }

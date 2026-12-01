@@ -2,6 +2,7 @@
 #include "prx/libc/include/General.hpp"
 #include "prx/libc/include/GuestAllocations.hpp"
 #include "prx/libkernel/Module/ModuleArgs.hpp"
+#include "prx/libkernel/Module/ModuleLoader.hpp"
 #include <nid/NidCompute.hpp>
 #include <algorithm>
 #include <condition_variable>
@@ -476,7 +477,8 @@ static void InitializeDeferredModule(HMODULE native, const std::string& reason) 
 }
 #endif
 
-void* APS5_VABI dlopen_nid_postfix(const char* path, int flags) {
+static void* OpenModule(const char* path, int flags, bool start) {
+    static_cast<void>(start);
     if ((flags & ~0x3103) || (flags & 3) == 0 || (flags & 3) == 3) {
         Error("dlopen: unsupported flags"); return nullptr;
     }
@@ -508,7 +510,7 @@ void* APS5_VABI dlopen_nid_postfix(const char* path, int flags) {
                     return nullptr;
                 }
             }
-            InitializeDeferredModule(static_cast<HMODULE>(module->native));
+            if (start) InitializeDeferredModule(static_cast<HMODULE>(module->native));
         }
         if (!module->native) {
             char message[128];
@@ -531,7 +533,7 @@ void* APS5_VABI dlopen_nid_postfix(const char* path, int flags) {
         }
         module->owned = path != nullptr;
 #ifdef __linux__
-        if (path) InitializeLinuxGuestModule(module->native);
+        if (path && start) InitializeLinuxGuestModule(module->native);
 #endif
 #ifdef __APPLE__
         FindImage(*module, path == nullptr);
@@ -557,6 +559,12 @@ void* APS5_VABI dlopen_nid_postfix(const char* path, int flags) {
 #endif
         return reinterpret_cast<void*>(handle);
     } catch (const std::exception& error) { Error(error.what()); return nullptr; }
+}
+void* APS5_VABI dlopen_nid_postfix(const char* path, int flags) {
+    return OpenModule(path, flags, true);
+}
+void* OpenModuleWithoutStart_nid_no_patch(const char* path, int flags) {
+    return OpenModule(path, flags, false);
 }
 void* APS5_VABI dlsym_nid_postfix(void* handle, const char* guestName) {
     std::string copied;
@@ -645,5 +653,32 @@ std::int32_t ModuleIdForImage_nid_no_patch(const void* native) {
     const auto [found, inserted] = imageIds.emplace(native, nextHandle);
     if (inserted) ++nextHandle;
     return static_cast<std::int32_t>(found->second);
+}
+std::int32_t ModuleIdForHandle_nid_no_patch(const void* handle) {
+    const void* native = nullptr;
+    {
+        std::lock_guard lock(modulesMutex);
+        const auto found = modules.find(reinterpret_cast<std::uintptr_t>(handle));
+        if (found == modules.end()) return -1;
+        native = found->second->native;
+    }
+    return ModuleIdForImage_nid_no_patch(native);
+}
+int ReleaseModuleReference_nid_no_patch(std::int32_t id) {
+    std::uintptr_t newest = 0;
+    {
+        std::lock_guard lock(modulesMutex);
+        const auto found = id > 0 ? modules.find(static_cast<std::uintptr_t>(id)) : modules.end();
+        if (found == modules.end()) {
+            for (const auto& [image, imageId] : imageIds) {
+                if (static_cast<std::int32_t>(imageId) == id) return 1;
+            }
+            return 3;
+        }
+        for (const auto& [handle, module] : modules) {
+            if (module->native == found->second->native) newest = handle;
+        }
+    }
+    return dlclose_nid_postfix(reinterpret_cast<void*>(newest)) == 0 ? 0 : 3;
 }
 }
