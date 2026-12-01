@@ -1,4 +1,5 @@
 #include "prx/libkernel_sys/include/AdditionalExports.hpp"
+#include "prx/libkernel_sys/CfiSlowPath.hpp"
 #include "prx/libc/include/General.hpp"
 
 #include <cstddef>
@@ -11,18 +12,21 @@
 #include <dlfcn.h>
 #include <link.h>
 
-#include <array>
 #include <map>
 #include <mutex>
 #endif
 
 namespace {
 
-#if defined(__linux__)
-using CfiCheck = int (APS5_VABI*)(std::uint64_t, void*, void*);
+#if defined(__linux__) || defined(_WIN32)
+struct Target {
+    bool found = false;
+    std::uintptr_t check = 0;
+};
+#endif
 
-constexpr std::uintptr_t PageShift = 12;
-constexpr std::array<const char*, 4> CfiCheckNames{"__cfi_check", "iSB5fJWVqIU", "__cfi_check#guest", "iSB5fJWVqIU#guest"};
+#if defined(__linux__)
+using CfiSlowPath::PageShift;
 
 struct Image {
     bool found = false;
@@ -67,7 +71,7 @@ std::uintptr_t ExportedCfiCheck(const Image& image) {
     void* handle = ::dlopen(image.name.empty() ? nullptr : image.name.c_str(), RTLD_LAZY | RTLD_NOLOAD);
     if (handle == nullptr) return 0;
     std::uintptr_t found = 0;
-    for (const char* name : CfiCheckNames) {
+    for (const char* name : CfiSlowPath::CheckNames) {
         void* symbol = ::dlsym(handle, name);
         if (symbol != nullptr && OwnedBy(symbol, image.base)) {
             found = reinterpret_cast<std::uintptr_t>(symbol);
@@ -99,13 +103,32 @@ std::uintptr_t CachedCfiCheck(const Image& image) {
     return check;
 }
 
-void SlowPath(const char* caller, std::uint64_t callSiteTypeId, void* target, void* diagData) {
-    const auto address = reinterpret_cast<std::uintptr_t>(target);
+Target Locate(const char*, std::uintptr_t address) {
     Search search{address >> PageShift, {}};
     ::dl_iterate_phdr(FindImage, &search);
-    const auto check = search.image.found ? CachedCfiCheck(search.image) : 0;
-    const bool invalid = !search.image.found || (check != 0 && (address >> PageShift) < (check >> PageShift));
-    if (invalid) {
+    return {search.image.found, search.image.found ? CachedCfiCheck(search.image) : 0};
+}
+#elif defined(_WIN32)
+Target Locate(const char* caller, std::uintptr_t address) {
+    HMODULE module = nullptr;
+    if (!::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast<LPCWSTR>(address), &module) || module == nullptr) return {};
+    struct Reference {
+        HMODULE module;
+        ~Reference() { ::FreeLibrary(module); }
+    } reference{module};
+    const CfiSlowPath::PeExports exports(module, caller);
+    return {true, CfiSlowPath::PeCfiCheck(exports)};
+}
+#endif
+
+#if defined(__linux__) || defined(_WIN32)
+using CfiCheck = int (APS5_VABI*)(std::uint64_t, void*, void*);
+
+void SlowPath(const char* caller, std::uint64_t callSiteTypeId, void* target, void* diagData) {
+    const auto address = reinterpret_cast<std::uintptr_t>(target);
+    const auto image = Locate(caller, address);
+    switch (CfiSlowPath::Classify(image.found, image.check, address)) {
+    case CfiSlowPath::Region::Invalid: {
         if (diagData != nullptr) {
             __ubsan_handle_cfi_check_fail_nid_postfix(static_cast<Ubsan::CfiCheckFailData*>(diagData), address, 0);
             return;
@@ -114,8 +137,12 @@ void SlowPath(const char* caller, std::uint64_t callSiteTypeId, void* target, vo
         std::snprintf(message, sizeof(message), "%s: CFI: invalid memory region for a check target: %p", caller, target);
         throw std::runtime_error(message);
     }
-    if (check == 0) return;
-    reinterpret_cast<CfiCheck>(check)(callSiteTypeId, target, diagData);
+    case CfiSlowPath::Region::Unchecked:
+        return;
+    case CfiSlowPath::Region::Checked:
+        reinterpret_cast<CfiCheck>(image.check)(callSiteTypeId, target, diagData);
+        return;
+    }
 }
 #endif
 
@@ -124,7 +151,7 @@ void SlowPath(const char* caller, std::uint64_t callSiteTypeId, void* target, vo
 extern "C" {
 
 void APS5_VABI __cfi_slowpath_nid_postfix(std::uint64_t callSiteTypeId, void* target) {
-#if defined(__linux__)
+#if defined(__linux__) || defined(_WIN32)
     SlowPath(__func__, callSiteTypeId, target, nullptr);
 #else
     static_cast<void>(callSiteTypeId);
@@ -134,7 +161,7 @@ void APS5_VABI __cfi_slowpath_nid_postfix(std::uint64_t callSiteTypeId, void* ta
 }
 
 void APS5_VABI __cfi_slowpath_diag_nid_postfix(std::uint64_t callSiteTypeId, void* target, void* diagData) {
-#if defined(__linux__)
+#if defined(__linux__) || defined(_WIN32)
     SlowPath(__func__, callSiteTypeId, target, diagData);
 #else
     static_cast<void>(callSiteTypeId);
