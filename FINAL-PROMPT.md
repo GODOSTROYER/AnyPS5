@@ -42,7 +42,7 @@ In each body, replace the fork number on the `- [x] Depends on: #N` line with th
 | `upstream/webrtc-name-unknown-exports` | `cefeb2024d` | `fork-17.md` | `upstream/webrtc-packet-socket` | `#15` | `chore(libwebrtc): name 50 exports recovered from their NIDs` |
 | `upstream/webrtc-named-trivial-exports` | `1b4bc138ad` | `fork-22.md` | `upstream/webrtc-name-unknown-exports` | `#17` (upstream number of `upstream/webrtc-name-unknown-exports`) and `#<upstream of upstream/webrtc-packet-socket>` (upstream number of `upstream/webrtc-packet-socket`) | `feat(libwebrtc): implement eight exports made simple by their recovered names` |
 
-Run `python tools/check_conventions.py --title "<title>" --body <file>` on each edited wave 2 body before filing. It must pass.
+After the substitution, check that no placeholder or fork number is left: `Select-String -Path <file> -Pattern '#<|#(15|17|23)\b'` must print nothing. Then run `python tools/check_conventions.py --title "<title>" --body <file>` on each edited wave 2 body before filing. It must pass.
 
 ## Optional: two upstream issues
 Run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-issues`, then file each file's content with `gh issue create --repo boykopovar/AnyPS5 --title "<title>" --body-file <file>`:
