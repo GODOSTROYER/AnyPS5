@@ -62,6 +62,7 @@ These are in order of value. Stop at the 20-PR limit.
 | 26 | `chore/nkwebkit-name-unknown-exports` | `36050540b3` | `chore(nkwebkit): name 78 unknown exports from their NIDs` |
 | 27 | `feat/npmanager-named-exports` | `86f78b5795` | `feat(libSceNpManager): name 16 placeholder exports by NID hash` |
 | 19 | `feat/nkwebkit-complete-partials` | `c9e3a20ff5` | `feat(libSceNKWebKit): complete origin file paths and color-function text dumps` |
+| 31 | `chore/icu-name-placeholders-sce-v2` | `88a7c9bd32` | `chore(libSceIcu): name 59 more placeholder exports` (Depends on: the upstream number of `chore/icu-name-placeholders`) |
 
 For #28, add one sentence to the body: open #18112 adds parameterless forwarders for `dynlib_get_obj_member` and `__sys_dynlib_*` that won't compile against these signatures, so whichever merges second needs a small fix.
 
