@@ -75,6 +75,14 @@ const void* APS5_VABI sceFreeTypeOlFtaExportModuleTruetype_nid_postfix();
 const void* APS5_VABI sceFreeTypeOlFtaExportModuleType1_nid_postfix();
 const void* APS5_VABI sceFreeTypeOlFtaExportModuleType42_nid_postfix();
 const void* APS5_VABI sceFreeTypeOlFtaExportModuleWinfonts_nid_postfix();
+void APS5_VABI sceFreeTypeOlFtaAddModuleSmoothLcd_nid_postfix(void* library);
+void APS5_VABI sceFreeTypeOlFtaAddModuleSmoothLcdv_nid_postfix(void* library);
+int APS5_VABI sceFreeTypeOlFtaRemoveModuleSmoothLcd_nid_postfix(void* library);
+int APS5_VABI sceFreeTypeOlFtaRemoveModuleSmoothLcdv_nid_postfix(void* library);
+int APS5_VABI sceFreeTypeOlFtaSupportRendererSmoothLcd_nid_postfix(void* library);
+int APS5_VABI sceFreeTypeOlFtaSupportRendererSmoothLcdv_nid_postfix(void* library);
+const void* APS5_VABI sceFreeTypeOlFtaExportModuleSmoothLcd_nid_postfix();
+const void* APS5_VABI sceFreeTypeOlFtaExportModuleSmoothLcdv_nid_postfix();
 int APS5_VABI sceFreeTypeOlFtaAddModule_nid_postfix(void* library, const void* module);
 int APS5_VABI sceFreeTypeOlAddModule_nid_postfix(void* library, const void* module);
 }

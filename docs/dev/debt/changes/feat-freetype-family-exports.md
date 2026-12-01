@@ -1,0 +1,8 @@
+# libSceFreeTypeOl
+
+## remove Smooth LCD and LCD vertical add/export/remove/support
+
+## add Exported module class records
+
+- [sceFreeTypeOlFtaAddModuleSmoothLcd, sceFreeTypeOlFtaAddModuleSmoothLcdv and their remove, export and support calls](../../../core/libs/prx/libSceFreeTypeOl/ModuleWrappers.cpp) (`NLA7bmDS1jc`, `xcJCXHqBrjE`, `xtb9fOR6ilA`, `6z2P2V2XCiI`, `+bRRhPeBqZI`, `q7kTOFaQrW4`, `M94SjXo-UVA`, `Ns9a-LjOcDw`) - glyph output, extents and the console's FreeType version and build options are unverified. The `smooth-lcd` and `smooth-lcdv` renderers keep the names, versions and single accepted render mode of 2.4.11 [ftsmooth.c](https://github.com/freetype/freetype/blob/c6a66b49e64e9a21c013f23c867d238cf1aa98cb/src/smooth/ftsmooth.c) and return Cannot_Render_Glyph for any other mode, but render through the bundled 2.15.0 smooth renderer without `FT_CONFIG_OPTION_SUBPIXEL_RENDERING` (Harmony geometry, padded box), not 2.4.11's per-pixel triplication or, with that option, filtered triple-resolution output. Adding either resets the library's LCD geometry, unlike 2.4.11. Labels: console
+- [sceFreeTypeOlFtaRemoveModuleSmoothLcd, sceFreeTypeOlFtaRemoveModuleSmoothLcdv](../../../core/libs/prx/libSceFreeTypeOl/ModuleWrappers.cpp) - module sets differ from 2.4.11, whose `smooth` renders only normal and light modes: the bundled `smooth` also renders LCD and LCD_V, so removing `smooth-lcd` or `smooth-lcdv` leaves that mode rendering while `smooth` is installed, and [sceFreeTypeOlFtaSupportModules](../../../core/libs/prx/libSceFreeTypeOl/ModuleWrappers.cpp) does not register the two renderers, which the 2.4.11 default module list includes. Labels: console
