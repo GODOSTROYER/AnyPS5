@@ -33,7 +33,7 @@ The reviewer is still checking this one. Don't file it until I say it's cleared.
 | `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
 
 ## Wave 2: stacked, after their parent exists upstream
-The review has cleared `upstream/webrtc-name-unknown-exports` and `upstream/webrtc-named-trivial-exports`; file them in that order, after `upstream/webrtc-packet-socket`. `upstream/webrtc-rtc-configuration` waits until I confirm its review.
+The review has cleared all three. File `upstream/webrtc-rtc-configuration` after `upstream/webrtc-audio-device-buffer-vptr`, and `upstream/webrtc-name-unknown-exports` then `upstream/webrtc-named-trivial-exports` after `upstream/webrtc-packet-socket`.
 In each body, replace the fork number on the `- [x] Depends on: #N` line with the parent's upstream PR number. Also replace any other mention of that fork number in the body. The fork-22 body has two fork numbers to replace: `#17` with the upstream number of `upstream/webrtc-name-unknown-exports`, and the placeholder `#<upstream of upstream/webrtc-packet-socket>` with the upstream number of `upstream/webrtc-packet-socket` (the `#15` row below is the parent of fork-17, not of fork-22).
 
 | Branch | SHA prefix | Body file | Parent branch | Fork # to replace (all in the body) | Title |

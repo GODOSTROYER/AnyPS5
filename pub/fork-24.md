@@ -14,7 +14,7 @@ Implements three pending libwebrtc exports from the pinned upstream source ([8d7
   Storage is freed with `GuestStringStorage` rules, as in the IceServer model. Before releasing members, the destructor checks the outer vector shapes, `turn_logging_id`, and the readability and alignment of certificate objects. The ten malformed outer-object cases in the new test throw before any release. Nested IceServer contents and certificate identity callbacks are handled by the existing member destructors during teardown.
 - `webrtc::AudioDeviceBuffer::AudioDeviceBuffer(TaskQueueFactory*, bool)` follows `audio_device_buffer.cc`:
   - calls the guest `TaskQueueFactory::CreateTaskQueue("AudioDeviceBufferTimer", NORMAL)` through vtable slot 2, with a hidden result pointer
-  - initialises `lock_` the way `SequenceCheckerImpl` does
+  - initialises `lock_` as `MutexImpl` does (`pthread_mutexattr_init`, `pthread_mutex_init`, `pthread_mutexattr_destroy`)
   - writes every initialiser from `audio_device_buffer.cc`, `buffer.h` and `timestamp_aligner.cc`, including `only_silence_recorded_ = true` and `prev_translated_time_us_ = INT64_MIN`
   - leaves `rec_start_time_` unwritten, as upstream does
 
