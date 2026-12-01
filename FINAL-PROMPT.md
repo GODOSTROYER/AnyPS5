@@ -60,6 +60,7 @@ These are in order of value. Stop at the 20-PR limit.
 | 18 | `feat/nkwebkit-jsc-cachepayload` | `619b7d6d9e` | `feat(libSceNKWebKit): implement JSC::CachePayload` |
 | 29 | `feat/kernel-sys-posix` | `311f6710b5` | `feat(kernel): implement named ksem and rtld_printf from FreeBSD 11.4` |
 | 26 | `chore/nkwebkit-name-unknown-exports` | `36050540b3` | `chore(nkwebkit): name 78 unknown exports from their NIDs` |
+| 32 | `feat/nkwebkit-named-curl-helpers` | `1b14f1b18e` | `feat(libSceNKWebKit): implement curl authentication helpers, MediaTimeRange and named placement operators` (Depends on: the upstream number of `chore/nkwebkit-name-unknown-exports`; file it right after that one) |
 | 27 | `feat/npmanager-named-exports` | `86f78b5795` | `feat(libSceNpManager): name 16 placeholder exports by NID hash` |
 | 19 | `feat/nkwebkit-complete-partials` | `c9e3a20ff5` | `feat(libSceNKWebKit): complete origin file paths and color-function text dumps` |
 | 31 | `chore/icu-name-placeholders-sce-v2` | `88a7c9bd32` | `chore(libSceIcu): name 59 more placeholder exports` (Depends on: the upstream number of `chore/icu-name-placeholders`) |
