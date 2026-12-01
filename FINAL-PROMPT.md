@@ -20,16 +20,16 @@ Rules for every PR:
 | `upstream/icu-char16ptr-stringpiece` | `9356890416` | `fork-8.md` | `feat(libSceIcu): implement Char16Ptr, ConstChar16Ptr and inline StringPiece members` |
 | `upstream/icu-resource-tracer-uprv-free` | `8405d3c489` | `fork-14.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
 | `upstream/icu-name-placeholders` | `5489b97525` | `fork-13.md` | `chore(libSceIcu): name 154 placeholder exports` |
+| `upstream/freetype-family-exports` | `60ab65e59b` | `fork-4.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
 | `upstream/jsc-exports` | `4233a172d2` | `fork-3.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
 | `upstream/opusdec-multistream` | `186bf0fdaf` | `fork-6.md` | `feat(libSceOpusDec): name multistream exports and initialize contexts` |
 | `upstream/audiodec-native-priority` | `82c03066f0` | `fork-7.md` | `feat(libSceAudiodec.native): decode with priority and terminate contexts` |
 
 ## Wave 1b: no dependencies, file only after I confirm their review
-The reviewer is still checking these three. Don't file them until I say they're cleared.
+The reviewer is still checking this one. Don't file it until I say it's cleared.
 
 | Branch | SHA prefix | Body file | Title |
 |---|---|---|---|
-| `upstream/freetype-family-exports` | `60ab65e59b` | `fork-4.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
 | `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
 
 ## Wave 2: stacked, after their parent exists upstream
