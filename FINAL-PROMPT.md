@@ -32,7 +32,8 @@ The reviewer is still checking these three. Don't file them until I say they're 
 | `upstream/freetype-family-exports` | `60ab65e59b` | `fork-4.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
 | `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
 
-## Wave 2: stacked, after their parent exists upstream and after I confirm their review
+## Wave 2: stacked, after their parent exists upstream
+The review has cleared `upstream/webrtc-name-unknown-exports` and `upstream/webrtc-named-trivial-exports`; file them in that order, after `upstream/webrtc-packet-socket`. `upstream/webrtc-rtc-configuration` waits until I confirm its review.
 In each body, replace the fork number on the `- [x] Depends on: #N` line with the parent's upstream PR number. Also replace any other mention of that fork number in the body.
 
 | Branch | SHA prefix | Body file | Parent branch | Fork # to replace | Title |
