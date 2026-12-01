@@ -1,0 +1,6532 @@
+{
+"libSceLibcInternal": {
+"libSceLibcInternalInventory_263_nid_no_patch": [
+[
+13778,
+"removed"
+]
+],
+"libSceLibcInternalInventory_264_nid_no_patch": [
+[
+13778,
+"removed"
+]
+],
+"libSceLibcInternalInventory_265_nid_no_patch": [
+[
+13778,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_109_zpy7LnTL5p0_nid_no_patch": [
+[
+13778,
+"removed"
+]
+],
+"libSceLibcInternalInventory_183_nid_no_patch": [
+[
+13486,
+"touched"
+]
+],
+"libSceLibcInternalInventory_184_nid_no_patch": [
+[
+13486,
+"touched"
+]
+],
+"libSceLibcInternalInventory_192_nid_no_patch": [
+[
+13486,
+"touched"
+]
+],
+"libSceLibcInternalInventory_237_nid_no_patch": [
+[
+13486,
+"touched"
+]
+],
+"libSceLibcInternalInventory_245_nid_no_patch": [
+[
+13486,
+"touched"
+]
+],
+"libSceLibcInternalInventory_017_nid_no_patch": [
+[
+14834,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_043_iHILAmwYRGY_nid_no_patch": [
+[
+14834,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_045_y1dYQsc67ys_nid_no_patch": [
+[
+14834,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE11do_groupingEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE13do_neg_formatEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE13do_pos_formatEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE14do_curr_symbolEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE14do_frac_digitsEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE16do_decimal_pointEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE16do_negative_signEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE16do_positive_signEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIcE16do_thousands_sepEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE11do_groupingEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE13do_neg_formatEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE13do_pos_formatEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE14do_curr_symbolEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE14do_frac_digitsEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE16do_decimal_pointEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE16do_negative_signEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE16do_positive_signEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7_MpunctIwE16do_thousands_sepEv_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb0EEC1ERKSt8_Locinfomb_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb0EEC1Em_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb0EEC2EPKcm_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb0EEC2ERKSt8_Locinfomb_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb0EEC2Em_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb1EEC2EPKcm_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb1EEC2ERKSt8_Locinfomb_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb1EEC2Em_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb1EED1Ev_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIcLb1EED2Ev_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIwLb0EEC1EPKcm_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIwLb0EEC1Em_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt10moneypunctIwLb1EEC2ERKSt8_Locinfomb_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNSt7_MpunctIwEC2Emb_nid_postfix": [
+[
+18135,
+"removed"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecPKv_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecb_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecd_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basece_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecl_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecm_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecx_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecy_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewPKv_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewb_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewd_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewe_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewl_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewm_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewx_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE3putES3_RSt8ios_basewy_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewPKv_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewb_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewd_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewe_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewl_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewm_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewx_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewy_nid_postfix": [
+[
+17746,
+"impl"
+]
+],
+"_ZNKSt8time_getIwSt19istreambuf_iteratorIwSt11char_traitsIwEEE3getES3_S3_RSt8ios_baseRNSt5_IosbIiE8_IostateEP2tmPKwSE__nid_postfix": [
+[
+22462,
+"touched"
+]
+],
+"_ZNSt8time_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE5_InitERKSt8_Locinfo_nid_postfix": [
+[
+22462,
+"touched"
+]
+],
+"_ZNSt8time_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEEC1Em_nid_postfix": [
+[
+22462,
+"touched"
+]
+],
+"_ZNSt8time_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEEC2Em_nid_postfix": [
+[
+22462,
+"touched"
+]
+],
+"_ZNKSt19istreambuf_iteratorIcSt11char_traitsIcEE5equalERKS2__nid_postfix": [
+[
+23809,
+"impl"
+]
+],
+"sceLibcInternalUnknown_jZmLD_ASDto_nid_no_patch": [
+[
+23809,
+"removed"
+]
+],
+"_FQuad_nid_postfix": [
+[
+24583,
+"touched"
+]
+],
+"_FQuadph_nid_postfix": [
+[
+24583,
+"touched"
+]
+],
+"_LQuad_nid_postfix": [
+[
+24583,
+"touched"
+]
+],
+"_LQuadph_nid_postfix": [
+[
+24583,
+"touched"
+]
+],
+"_Quad_nid_postfix": [
+[
+24583,
+"touched"
+]
+],
+"_Quadph_nid_postfix": [
+[
+24583,
+"touched"
+]
+],
+"sceLibcInternalPending3_066_nid_no_patch": [
+[
+24748,
+"removed"
+],
+[
+27885,
+"removed"
+]
+],
+"_ZNSt9money_getIwSt19istreambuf_iteratorIwSt11char_traitsIwEEE7_GetcatEPPKNSt6locale5facetEPKS5__nid_postfix": [
+[
+24880,
+"impl"
+]
+],
+"_ZNSt9money_getIwSt19istreambuf_iteratorIwSt11char_traitsIwEEEC2Em_nid_postfix": [
+[
+24880,
+"impl"
+]
+],
+"_ZNSt9money_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE4_PutES3_St22_String_const_iteratorISt11_String_valISt13_Simple_typesIwEEEm_nid_postfix": [
+[
+24880,
+"impl"
+]
+],
+"_ZNSt9money_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEEC2ERKSt8_Locinfom_nid_postfix": [
+[
+24880,
+"impl"
+]
+],
+"sceLibcInternalUnknown6_085_m6uU37mb27s_nid_no_patch": [
+[
+24882,
+"removed"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE5_IputES3_RSt8ios_basewPcm_nid_postfix": [
+[
+24905,
+"impl"
+]
+],
+"_ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE5_FputES3_RSt8ios_basewPKcm_nid_postfix": [
+[
+24911,
+"impl"
+]
+],
+"_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE5_FputES3_RSt8ios_basecPKcm_nid_postfix": [
+[
+24907,
+"impl"
+]
+],
+"_ZNSt13basic_filebufIcSt11char_traitsIcEE9_EndwriteEv_nid_postfix": [
+[
+25573,
+"impl"
+]
+],
+"_ZNSt13basic_filebufIwSt11char_traitsIwEE9_EndwriteEv_nid_postfix": [
+[
+25573,
+"impl"
+]
+],
+"libSceLibcInternalInventory_000_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_002_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_023_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_037_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_058_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_066_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_074_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_081_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_082_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_083_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_104_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_105_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_106_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_107_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_108_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_109_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_113_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_114_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_115_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_120_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_121_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_122_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_123_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_128_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_129_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_130_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_139_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_140_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_142_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_143_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_169_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_170_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_171_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_172_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_173_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_174_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_175_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_176_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_177_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_179_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_180_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_181_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_182_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_197_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_198_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_203_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_204_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_205_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_206_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_207_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_211_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_215_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_216_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_218_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_219_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_220_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_221_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_222_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_226_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_228_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_229_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_230_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"libSceLibcInternalInventory_239_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending3_067_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending3_078_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending3_091_nid_no_patch": [
+[
+25573,
+"removed"
+],
+[
+27885,
+"removed"
+]
+],
+"sceLibcInternalPending3_092_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending3_103_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending3_113_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending3_114_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalPending4_109_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_002_CKlZmHmD1CE_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_006_zugltxeIXM0_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_025_jerxcj2Xnbg_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_030_m2lChTxm9tM_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_033_RV6sGVpYamo_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_035_P0383AW3Y9A_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_040_9pPbNXw5N9E_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_046_6b3KIjPD33k_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_049_uiRALKOdAZk_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_060_iTODM3uXS2s_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_070_1gYJIrfHxkQ_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_086_bY9Y0J3GGbA_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_092_dmMOtyu8GAk_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_097_bleKr8lOLr8_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_117_13xzrgS8N4o_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown6_147_zTX7LLpw12Q_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown_n9_NJEULZ_0_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"sceLibcInternalUnknown_yc_vi84_2aE_nid_no_patch": [
+[
+25573,
+"removed"
+]
+],
+"_Wcsftime_nid_postfix": [
+[
+27536,
+"impl"
+]
+],
+"_CStrftime_nid_postfix": [
+[
+27682,
+"impl"
+]
+],
+"_ZNSt8numpunctIcED0Ev_nid_postfix": [
+[
+27697,
+"impl"
+],
+[
+28312,
+"impl"
+]
+],
+"libSceLibcInternalInventory_167_nid_no_patch": [
+[
+27697,
+"impl"
+]
+],
+"sceLibcInternalUnknown6_119_xFva4yxsVW8_nid_no_patch": [
+[
+27697,
+"impl"
+]
+],
+"_ZNSt8numpunctIcEC1EPKcmb_nid_postfix": [
+[
+28312,
+"impl"
+]
+],
+"_ZNSt8numpunctIcEC2ERKSt8_Locinfomb_nid_postfix": [
+[
+28312,
+"impl"
+]
+]
+},
+"libSceUserService": {
+"sceUserServiceGetAccessibilityKeyremapEnable": [
+[
+9828,
+"impl"
+],
+[
+25493,
+"touched"
+],
+[
+25500,
+"touched"
+]
+],
+"sceUserServiceGetAccessibilityZoom": [
+[
+9828,
+"impl"
+],
+[
+25493,
+"touched"
+],
+[
+25500,
+"touched"
+]
+],
+"sceUserServiceGetA11yControllerADeviceUniqueIds": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetA11yControllerAName": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetA11yControllerBDeviceUniqueIds": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetA11yControllerBName": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetA11yControllerInitialSetupProgress": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetA11yControllerLedBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAccessibilityKeyremapData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAccessibilityKeyremapDataAston": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAccessibilityKeyremapEnableAston": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAccountRemarks": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAgeVerified": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAppSortOrder": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAppearOfflineSetting": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAudioFocus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetAutoLoginEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetCaptureStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetCaptureStatus2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetCaptureStatus3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetChatStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetControlCenterFunctionControlSettings": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetControlCenterStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetCreatedVersion": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetDiscPlayerFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetEventCalendarType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetEventFilterTeamEvent": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetEventSortEvent": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetEventSortTitle": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetEventUiFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetFaceRecognitionDeleteCount": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetFaceRecognitionRegisterCount": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetFriendCustomListLastFocus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetFriendFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGazeActivate": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGazeCalibData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsAccessTokenNiconicoLive": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsAccessTokenTwitch": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsAccessTokenUstream": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsAnonymousUserId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBcTags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBcTitle": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBroadcastChannel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBroadcastService": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBroadcastUiLayout": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBroadcastersComment": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsBroadcastersCommentColor": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCamCrop": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraBgFilter": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraChromaKeyLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraContrast": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraDepthLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraEdgeLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraEffect": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraEliminationLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraPosition": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraReflection": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraSize": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCameraTransparency": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsCommunityId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsFloatingMessage": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsHintFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsInitSpectating": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsIsCameraHidden": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsIsFacebookEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsIsMuteEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsIsRecDisabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsIsRecievedMessageHidden": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsIsTwitterEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLanguageFilter": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLfpsSortOrder": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLiveQuality": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLiveQuality2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLiveQuality3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLiveQuality4": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsLiveQuality5": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsMessageFilterLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsOverlayPosition": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsStreamingMode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsTtsFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsTtsPitch": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsTtsSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetGlsTtsVolume": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistAdjustmentLevelLeft": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistAdjustmentLevelRight": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistAudiogramData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistMakeVoicesClearer": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistPresetType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistSeparateLR": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistUseAudiogramData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistUsePreset": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHearingAssistWeakenAdjustment": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHintShowFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHintShowFlag2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHintShowFlag3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2Brightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2CinematicAudioRotation": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2GazeActivate": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2GazeTarget": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2HideCameraImage": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2MuteAssign": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2PlayAreaShape": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2ScreenSize": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmd2Vibration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmuBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHmuZoom": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHoldAudioOutDevice": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetHrtf": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIPDLeft": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIPDRight": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetImeInputSettings": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetImeInputType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetImeLastUnit": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetImePointerMode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsCronosEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsFakePlus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsFakePremium": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsHrtfEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsPersonalizedHrtfEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsQuickSignup": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetIsRemotePlayAllowed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetKeyRepeatSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetKeyRepeatStartingTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetLastLoginOrder": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetLightBarBaseBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetLoginFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetMicLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetMonoOutput": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetMouseHandType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetMousePointerSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNotificationBehavior": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNotificationSettings": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNotificationSettings2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNotificationSettings_1": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNotificationSettings_2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNotificationSettings_3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpAccountUpgradeFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpAge": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpAuthErrorFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpCountryCode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpDateOfBirth": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpEnv": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpLanguageCode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpLanguageCode2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpLoginId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpNpId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpOfflineAccountAdult": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpOfflineAccountId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpOnlineId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetNpSubAccount": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPadProfileDataHuntList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPadSpeakerVolume": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalBdAge": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalBrowser": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalContentControl": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalDvd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalDvdRegion": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalGame": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalGameAgeLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalGameWhiteList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetParentalMorpheus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPartyChatTranscriptionFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPartyChatTranscriptionLanguageType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPartyMuteList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPartyMuteListA": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPartySettingFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPasscode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcAdditionalTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcFridayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcFridayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcFridayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcMode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcMondayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcMondayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcMondayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcPlayTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcPlayTimeLastUpdated": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcSaturdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcSaturdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcSaturdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcSundayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcSundayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcSundayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcThursdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcThursdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcThursdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcTuesdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcTuesdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcTuesdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcTzOffset": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcWednesdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcWednesdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPbtcWednesdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPlatformPrivacyWs1Internal": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPlayTogetherFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetProControllerAlreadyNoticed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetProControllerBtAddress": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetProControllerUniqueId1": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetProControllerUniqueId2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetProControllerUniqueId3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPsCloudFeedbackTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetPsnPasswordForDebug": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSaveDataAutoSync": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSaveDataAutoUpload": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSaveDataSort": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSaveDataTutorialFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSharePlayFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSharePlayFramerateHost": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSharePlayResolutionHost": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetShareStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetShareStatus2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetShareStatus3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSparkEqIndex": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSparkEqParam": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSparkEqProfile": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSystemLoggerHashedAccountId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSystemLoggerHashedAccountIdClockType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetSystemLoggerHashedAccountIdTtl": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetTeamShowAboutTeam": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetTopMenuLimitItem": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetTopMenuNotificationFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetTopMenuTutorialFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetTriggerEffectEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetTriggerEffectStrength": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetUserStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVibrationEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVibrationStrength": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentEnable": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentEnableByButton": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentEnableFeedback": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentEnableWup": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentLanguage": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentSessionTimeout": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentStatusBit": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentStatusBitFactory": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentTtsSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceAgentTtsVolume": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceRecognitionLastUsedOsk": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVoiceRecognitionTutorialState": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVolumeForController": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVolumeForGenericUSB": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVolumeForMorpheusSidetone": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetVolumeForSidetone": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetA11yControllerADeviceUniqueIds": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetA11yControllerAName": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetA11yControllerBDeviceUniqueIds": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetA11yControllerBName": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAccessibilityKeyremapData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAccessibilityKeyremapDataAston": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAccessibilityKeyremapEnable": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAccessibilityZoom": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAccountRemarks": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAgeVerified": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAppSortOrder": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAppearOfflineSetting": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetAutoLoginEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetCaptureStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetCaptureStatus2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetCaptureStatus3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetChatStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetControlCenterFunctionControlSettings": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetControlCenterStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetCreatedVersion": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetDiscPlayerFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetEventCalendarType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetEventFilterTeamEvent": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetEventSortEvent": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetEventSortTitle": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetEventUiFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetFaceRecognitionDeleteCount": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetFaceRecognitionRegisterCount": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetFriendCustomListLastFocus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetFriendFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGamePresets": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGazeActivate": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGazeCalibData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsAccessTokenNiconicoLive": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsAccessTokenTwitch": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsAccessTokenUstream": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsAnonymousUserId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBcTags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBcTitle": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBroadcastChannel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBroadcastService": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBroadcastUiLayout": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBroadcastersComment": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsBroadcastersCommentColor": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCamCrop": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraBgFilter": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraChromaKeyLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraContrast": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraDepthLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraEdgeLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraEffect": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraEliminationLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraPosition": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraReflection": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraSize": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCameraTransparency": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsCommunityId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsFloatingMessage": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsHintFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsInitSpectating": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsIsCameraHidden": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsIsFacebookEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsIsMuteEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsIsRecDisabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsIsRecievedMessageHidden": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsIsTwitterEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLanguageFilter": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLfpsSortOrder": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLiveQuality": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLiveQuality2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLiveQuality3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLiveQuality4": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsLiveQuality5": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsMessageFilterLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsOverlayPosition": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsStreamingMode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsTtsFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsTtsPitch": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsTtsSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetGlsTtsVolume": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistAdjustmentLevelLeft": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistAdjustmentLevelRight": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistAudiogramData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistMakeVoicesClearer": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistPresetType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistSeparateLR": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistUseAudiogramData": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistUsePreset": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHearingAssistWeakenAdjustment": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHintShowFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHintShowFlag2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHintShowFlag3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2Brightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2GazeActivate": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2GazeTarget": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2MuteAssign": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2PlayAreaShape": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2ScreenSize": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmd2Vibration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmuBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHmuZoom": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHoldAudioOutDevice": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetHrtf": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIPDLeft": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIPDRight": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetImeInputSettings": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetImeInputType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetImeLastUnit": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetImePointerMode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIsFakePlus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIsFakePremium": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIsHrtfEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIsQuickSignup": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetIsRemotePlayAllowed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetJapaneseInputType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetKeyRepeatSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetKeyRepeatStartingTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetKeyboardType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetLightBarBaseBrightness": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetLoginFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetMicLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetMonoOutput": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetMouseHandType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetMousePointerSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNotificationBehavior": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNotificationSettings": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNotificationSettings2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNotificationSettings_1": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNotificationSettings_2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNotificationSettings_3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpAccountUpgradeFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpAge": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpAuthErrorFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpCountryCode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpDateOfBirth": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpEnv": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpLanguageCode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpLanguageCode2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpLoginId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpNpId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpOfflineAccountAdult": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpOnlineId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetNpSubAccount": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPadProfileDataHuntList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPadSpeakerVolume": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalBdAge": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalBrowser": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalContentControl": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalDvd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalDvdRegion": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalGame": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalGameAgeLevel": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalGameWhiteList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetParentalMorpheus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPartyChatTranscriptionFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPartyChatTranscriptionLanguageType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPartyChatTranscriptionVoiceType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPartyMuteList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPartyMuteListA": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPartySettingFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPasscode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcAdditionalTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcFridayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcFridayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcFridayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcMode": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcMondayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcMondayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcMondayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcPlayTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcPlayTimeLastUpdated": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcSaturdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcSaturdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcSaturdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcSundayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcSundayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcSundayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcThursdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcThursdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcThursdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcTuesdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcTuesdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcTuesdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcTzOffset": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcWednesdayDuration": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcWednesdayHoursEnd": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPbtcWednesdayHoursStart": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPlatformPrivacyWs1": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPlayTogetherFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetProControllerAlreadyNoticed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetProControllerUniqueId1": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetProControllerUniqueId2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetProControllerUniqueId3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPsCloudFeedbackTime": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetPsnPasswordForDebug": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSaveDataAutoSync": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSaveDataAutoUpload": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSaveDataSort": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSaveDataTutorialFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSharePlayFlags": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSharePlayFramerateHost": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSharePlayResolutionHost": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetShareStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetShareStatus2": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetShareStatus3": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSparkEqIndex": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSparkEqProfile": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSystemLoggerHashedAccountId": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSystemLoggerHashedAccountIdClockType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSystemLoggerHashedAccountIdParam": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetSystemLoggerHashedAccountIdTtl": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTeamShowAboutTeam": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTopMenuLimitItem": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTopMenuNotificationFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTopMenuTutorialFlag": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTraditionalChineseInputType": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTriggerEffectEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetTriggerEffectStrength": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetUserStatus": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVibrationEnabled": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVibrationStrength": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentEnable": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentEnableFeedback": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentEnableWup": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentLanguage": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentSessionTimeout": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentStatusBit": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentStatusBitFactory": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentTtsSpeed": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceAgentTtsVolume": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceRecognitionLastUsedOsk": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVoiceRecognitionTutorialState": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVolumeForController": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVolumeForGenericUSB": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVolumeForMorpheusSidetone": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceSetVolumeForSidetone": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceUpdateCronosCountryList": [
+[
+14829,
+"touched"
+]
+],
+"sceUserServiceGetUserWithHearingAssist": [
+[
+25500,
+"impl"
+],
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceGetNotificationSettings_4_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceGetPartyGameIconInstallHistory_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetA11yControllerInitialSetupProgress_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetA11yControllerLedBrightness_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetAccessibilityKeyremapEnableAston": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetHmd2CinematicAudioRotation": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetHmd2HideCameraImage_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetIsPersonalizedHrtfEnabled": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetNotificationSettings_4_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetPartyGameIconInstallHistory_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetProControllerBtAddress_nid_no_patch": [
+[
+27189,
+"impl"
+]
+],
+"sceUserServiceSetUserWithHearingAssist": [
+[
+27189,
+"impl"
+]
+]
+},
+"libSceSystemService": {
+"sceLncUtilGetAppId": [
+[
+14202,
+"impl"
+],
+[
+27626,
+"touched"
+]
+],
+"sceLncUtilIsAppLaunched": [
+[
+14202,
+"impl"
+],
+[
+27626,
+"touched"
+]
+],
+"sceSystemServiceGetAppId": [
+[
+14202,
+"impl"
+]
+],
+"sceShellCoreUtilIsRemotePlayCpuBudgetAcquired": [
+[
+17090,
+"impl"
+]
+],
+"sceShellCoreUtilIsSharePlayCpuBudgetAcquired": [
+[
+17090,
+"impl"
+]
+],
+"sceAppMessagingClearEventFlag": [
+[
+17144,
+"impl"
+]
+],
+"sceAppMessagingReceiveMsg": [
+[
+17144,
+"impl"
+]
+],
+"sceAppMessagingSendMsg": [
+[
+17144,
+"impl"
+]
+],
+"sceAppMessagingSendMsgToShellCore": [
+[
+17144,
+"impl"
+]
+],
+"sceAppMessagingSendMsgToShellUI": [
+[
+17144,
+"impl"
+]
+],
+"sceAppMessagingSetEventFlag": [
+[
+17144,
+"impl"
+]
+],
+"sceAppMessagingTryGetEventFlag": [
+[
+17144,
+"impl"
+]
+],
+"sceShellCoreUtilIsBgmCpuBudgetAcquired": [
+[
+27629,
+"impl"
+]
+],
+"sceShellCoreUtilIsBgmCpuBudgetAvailable": [
+[
+27629,
+"impl"
+]
+],
+"sceSystemServiceIsBgmCpuBudgetAvailable": [
+[
+27629,
+"impl"
+]
+],
+"sceSystemServiceUsbStorageRequestMapWSB": [
+[
+27751,
+"impl"
+]
+],
+"sceSystemServiceGetPlatformPrivacySetting": [
+[
+28309,
+"touched"
+]
+]
+},
+"libSceNpCppWebApi": {
+"_ZN3sce2Np9CppWebApi11UserProfile2V112BasicProfileD1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi12Leaderboards2V111UserFactory6createEPNS1_6Common10LibContextEPNS5_12IntrusivePtrINS3_4UserEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi12Leaderboards2V121GetRankingRequestBody8setUsersERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_4UserEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi12Leaderboards2V128GetRankingRequestBodyFactory6createEPNS1_6Common10LibContextEPNS5_12IntrusivePtrINS3_21GetRankingRequestBodyEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi12Leaderboards2V17ViewApi21ParameterToGetRanking24setgetRankingRequestBodyENS1_6Common12IntrusivePtrINS3_21GetRankingRequestBodyEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi12Leaderboards2V17ViewApi21ParameterToGetRanking9terminateEv": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V120GetOfferResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V121GetTicketResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V121PlayerForTicketCreateEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V123SubmitTicketRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V124SubmitTicketResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V18LocationEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V19AttributeEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11Matchmaking2V19SubmitterEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V112BasicProfileEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V113BasicPresenceEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V114PersonalDetailEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V118GetFriendsResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V124GetBlockingUsersResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V124GetPublicProfileResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V125GetBasicPresencesResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V125GetPublicProfilesResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_11UserProfile2V16AvatarEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V121GetRankingRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V122GetRankingResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V122RecordScoreRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V123RecordScoreResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V130GetBoardDefinitionResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V14UserEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V15EntryEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_12Leaderboards2V19RecordApi26RecordScoreResponseHeadersEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_13InGameCatalog2V57ProductEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_13InGameCatalog2V59ContainerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V110FromMemberEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V112JoinableUserEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V113PlayerSessionEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V113PlayerSessionEEaSERS7_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V114RepresentativeEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V115LocalizedStringEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V118GameSessionForReadEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V118LeaderWithOnlineIdEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V118MatchmakingForReadEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V118RequestGameSessionEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V120PlayerSessionForReadEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V120RequestPlayerSessionEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V122GameSessionPushContextEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V123MemberWithMultiPlatformEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V124GameSessionMemberForReadEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V124PlayerSessionPushContextEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V124RequestGameSessionPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V125FriendJoinedPlayerSessionEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V126PlayerSessionMemberForReadEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V126RequestPlayerSessionPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V127GetGameSessionsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V127PostGameSessionsRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V128PostGameSessionsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V128RequestJoinGameSessionPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V129GetPlayerSessionsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V129PostPlayerSessionsRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V12ToEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V130PostPlayerSessionsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V130RequestGameSessionMemberPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V130RequestPlayerSessionInvitationEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V132RequestCreatePlayerSessionPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V132RequestPlayerSessionMemberPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V133ResponsePlayerSessionMemberPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V136GetFriendsPlayerSessionsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V137PatchGameSessionsSessionIdRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V139PatchPlayerSessionsSessionIdRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V143PutPlayerSessionsSessionIdLeaderRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V149PostGameSessionsSessionIdMemberPlayersRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V149PostPlayerSessionsSessionIdInvitationsRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V150PostGameSessionsSessionIdMemberPlayersResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V150PostGameSessionsSessionIdSessionMessageRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V150PostPlayerSessionsSessionIdInvitationsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V151PostPlayerSessionsSessionIdMemberPlayersRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V152PostPlayerSessionsSessionIdMemberPlayersResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V154GetUsersAccountIdPlayerSessionsInvitationsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V155PatchPlayerSessionsSessionIdMembersAccountIdRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V155PostPlayerSessionsSessionIdMemberSpectatorsResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V160PostPlayerSessionsSessionIdJoinableSpecifiedUsersRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_14SessionManager2V16FriendEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_15ProfanityFilter2V219WebApiFilterRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_15ProfanityFilter2V223FilterProfanityResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_17TitleCloudStorage2V122SetDataInfoRequestBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_17TitleCloudStorage2V132GetMultiDataStatusesResponseBodyEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_17TitleCloudStorage2V15OwnerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_17TitleCloudStorage2V17DataApi25UploadDataResponseHeadersEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_17TitleCloudStorage2V17DataApi26SetDataInfoResponseHeadersEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_17TitleCloudStorage2V17DataApi27DownloadDataResponseHeadersEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_30CommunicationRestrictionStatus2V338CommunicationRestrictionStatusResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_30CommunicationRestrictionStatus2V338CommunicationRestrictionStatusResponseEEaSERKS7_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V111AddedPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V113RemovedPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V113RequestMemberEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V116JoinMatchRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V116RequestMatchTeamEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V117LeaveMatchRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V118CreateMatchRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V118RequestMatchPlayerEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V118RequestTeamResultsEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V119AdditionalStatisticEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V119CreateMatchResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V119RequestInGameRosterEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V119RequestMatchResultsEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V120ReportResultsRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V120RequestPlayerResultsEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V120RequestTeamStatisticEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V122GetMatchDetailResponseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V122RequestMatchStatisticsEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V122RequestPlayerStatisticEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V123RequestTeamMemberResultEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V124RequestCompetitiveResultEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V124UpdateMatchDetailRequestEE5resetEPS6_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V124UpdateMatchDetailRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V124UpdateMatchStatusRequestEE5resetEPS6_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V124UpdateMatchStatusRequestEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS1_7Matches2V126RequestTeamMemberStatisticEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_18ResponseHeaderBaseEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6BinaryEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6StringEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS2_6StringEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_10Activities2V114UserActivities14UserActivitiesEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_10Activities2V114UserActivities8ActivityEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11Matchmaking2V113PlayerForReadEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11Matchmaking2V118PlayerForOfferReadEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11Matchmaking2V19AttributeEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11UserProfile2V112BasicProfileEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11UserProfile2V112BasicProfileEEEEEEaSERKSA_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11UserProfile2V113BasicPresenceEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11UserProfile2V113BasicPresenceEEEEEEaSERKSA_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_11UserProfile2V16AvatarEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_12Leaderboards2V15EntryEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_13InGameCatalog2V53SkuEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_13InGameCatalog2V57ProductEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_13InGameCatalog2V59ContainerEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_13InGameCatalog2V59ContainerEEEEEEaSERKSA_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V111GameSessionEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V113PlayerSessionEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V113PlayerSessionEEEEEEaSERKSA_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V117GameSessionPlayerEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V118GameSessionForReadEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V119PlayerSessionPlayerEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V120PlayerSessionForReadEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V122PlayerSessionSpectatorEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V125FriendJoinedPlayerSessionEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V127ResponsePlayerSessionPlayerEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V131JoinedPlayerSessionWithPlatformEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V131ResponsePlayerSessionInvitationEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V136UsersPlayerSessionsInvitationForReadEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_14SessionManager2V16FriendEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorINS3_INS1_17TitleCloudStorage2V110DataStatusEEEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorImEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common12IntrusivePtrINS2_6VectorImEEEaSERS6_": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common13ConstIteratorINS2_12IntrusivePtrINS1_14SessionManager2V111GameSessionEEEED2Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common13ConstIteratorINS2_12IntrusivePtrINS1_14SessionManager2V113PlayerSessionEEEED2Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common13ConstIteratorINS2_12IntrusivePtrINS1_14SessionManager2V117GameSessionPlayerEEEED2Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common13ConstIteratorINS2_12IntrusivePtrINS1_14SessionManager2V131ResponsePlayerSessionInvitationEEEED2Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_11Matchmaking2V121PlayerForTicketCreateEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_11Matchmaking2V19AttributeEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_12Leaderboards2V14UserEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V112JoinableUserEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V118RequestGameSessionEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V120RequestPlayerSessionEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V122GameSessionPushContextEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V123MemberWithMultiPlatformEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V124PlayerSessionPushContextEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V124RequestGameSessionPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V126RequestPlayerSessionPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V127ResponsePlayerSessionPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V128RequestJoinGameSessionPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V130RequestPlayerSessionInvitationEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_14SessionManager2V132RequestCreatePlayerSessionPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V111AddedPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V113RemovedPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V113RequestMemberEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V116RequestMatchTeamEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V118RequestMatchPlayerEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V118RequestTeamResultsEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V119AdditionalStatisticEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V120RequestPlayerResultsEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V120RequestTeamStatisticEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V122RequestPlayerStatisticEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V123RequestTeamMemberResultEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_12IntrusivePtrINS1_7Matches2V126RequestTeamMemberStatisticEEEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common6VectorINS2_6StringEED1Ev": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V116RequestMatchTeam10setMembersERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_13RequestMemberEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V118AddedPlayerFactory6createEPNS1_6Common10LibContextEPKcNS3_10PlayerTypeEPNS5_12IntrusivePtrINS3_11AddedPlayerEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V118CreateMatchRequest15setInGameRosterERKNS1_6Common12IntrusivePtrINS3_19RequestInGameRosterEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V118RequestTeamResults20setTeamMemberResultsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_23RequestTeamMemberResultEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V119RequestInGameRoster10setPlayersERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_18RequestMatchPlayerEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V119RequestInGameRoster8setTeamsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_16RequestMatchTeamEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V119RequestMatchResults20setCompetitiveResultERKNS1_6Common12IntrusivePtrINS3_24RequestCompetitiveResultEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V120RemovedPlayerFactory6createEPNS1_6Common10LibContextEPKcPNS5_12IntrusivePtrINS3_13RemovedPlayerEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V120ReportResultsRequest18setMatchStatisticsERKNS1_6Common12IntrusivePtrINS3_22RequestMatchStatisticsEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V120RequestMemberFactory6createEPNS1_6Common10LibContextEPKcPNS5_12IntrusivePtrINS3_13RequestMemberEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V120RequestTeamStatistic23setTeamMemberStatisticsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_26RequestTeamMemberStatisticEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V120RequestTeamStatistic8setStatsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_19AdditionalStatisticEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V122RequestMatchStatistics17setTeamStatisticsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_20RequestTeamStatisticEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V122RequestMatchStatistics19setPlayerStatisticsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_22RequestPlayerStatisticEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V123RequestMatchTeamFactory6createEPNS1_6Common10LibContextEPKcPNS5_12IntrusivePtrINS3_16RequestMatchTeamEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V124RequestCompetitiveResult14setTeamResultsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_18RequestTeamResultsEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V124RequestCompetitiveResult16setPlayerResultsERKNS1_6Common6VectorINS5_12IntrusivePtrINS3_20RequestPlayerResultsEEEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V124UpdateMatchDetailRequest15setInGameRosterERKNS1_6Common12IntrusivePtrINS3_19RequestInGameRosterEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V125CreateMatchRequestFactory6createEPNS1_6Common10LibContextEPKcPNS5_12IntrusivePtrINS3_18CreateMatchRequestEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V125RequestMatchPlayerFactory6createEPNS1_6Common10LibContextEPKcNS3_10PlayerTypeEPNS5_12IntrusivePtrINS3_18RequestMatchPlayerEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V125RequestTeamResultsFactory6createEPNS1_6Common10LibContextEPKciPNS5_12IntrusivePtrINS3_18RequestTeamResultsEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V126AdditionalStatisticFactory6createEPNS1_6Common10LibContextEPKcS9_PNS5_12IntrusivePtrINS3_19AdditionalStatisticEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V126RequestInGameRosterFactory6createEPNS1_6Common10LibContextEPNS5_12IntrusivePtrINS3_19RequestInGameRosterEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V126RequestMatchResultsFactory6createEPNS1_6Common10LibContextENS3_14ResultsVersionEPNS5_12IntrusivePtrINS3_19RequestMatchResultsEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V127ReportResultsRequestFactory6createEPNS1_6Common10LibContextENS5_12IntrusivePtrINS3_19RequestMatchResultsEEEPNS8_INS3_20ReportResultsRequestEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V127RequestPlayerResultsFactory6createEPNS1_6Common10LibContextEPKciPNS5_12IntrusivePtrINS3_20RequestPlayerResultsEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V127RequestTeamStatisticFactory6createEPNS1_6Common10LibContextEPKcPNS5_12IntrusivePtrINS3_20RequestTeamStatisticEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V129RequestMatchStatisticsFactory6createEPNS1_6Common10LibContextEPNS5_12IntrusivePtrINS3_22RequestMatchStatisticsEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V130RequestTeamMemberResultFactory6createEPNS1_6Common10LibContextEPKcdPNS5_12IntrusivePtrINS3_23RequestTeamMemberResultEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V131RequestCompetitiveResultFactory6createEPNS1_6Common10LibContextEPNS5_12IntrusivePtrINS3_24RequestCompetitiveResultEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V131UpdateMatchDetailRequestFactory6createEPNS1_6Common10LibContextEPNS5_12IntrusivePtrINS3_24UpdateMatchDetailRequestEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V131UpdateMatchStatusRequestFactory6createEPNS1_6Common10LibContextENS3_12UpdateStatusEPNS5_12IntrusivePtrINS3_24UpdateMatchStatusRequestEEE": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V18MatchApi20ParameterToJoinMatch9terminateEv": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V18MatchApi21ParameterToLeaveMatch9terminateEv": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V18MatchApi22ParameterToCreateMatch9terminateEv": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V18MatchApi24ParameterToReportResults9terminateEv": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V18MatchApi28ParameterToUpdateMatchStatus9terminateEv": [
+[
+16018,
+"impl"
+],
+[
+16052,
+"impl"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V123JoinMatchRequestFactory6createEPNS1_6Common10LibContextERKNS5_6VectorINS5_12IntrusivePtrINS3_11AddedPlayerEEEEEPNS9_INS3_16JoinMatchRequestEEE": [
+[
+16018,
+"touched"
+],
+[
+16052,
+"touched"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V124LeaveMatchRequestFactory6createEPNS1_6Common10LibContextERKNS5_6VectorINS5_12IntrusivePtrINS3_13RemovedPlayerEEEEEPNS9_INS3_17LeaveMatchRequestEEE": [
+[
+16018,
+"touched"
+],
+[
+16052,
+"touched"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V129RequestPlayerStatisticFactory6createEPNS1_6Common10LibContextEPKcRKNS5_6VectorINS5_12IntrusivePtrINS3_19AdditionalStatisticEEEEEPNSB_INS3_22RequestPlayerStatisticEEE": [
+[
+16018,
+"touched"
+],
+[
+16052,
+"touched"
+]
+],
+"_ZN3sce2Np9CppWebApi7Matches2V133RequestTeamMemberStatisticFactory6createEPNS1_6Common10LibContextEPKcRKNS5_6VectorINS5_12IntrusivePtrINS3_19AdditionalStatisticEEEEEPNSB_INS3_26RequestTeamMemberStatisticEEE": [
+[
+16018,
+"touched"
+],
+[
+16052,
+"touched"
+]
+],
+"_ZN3sce2Np9CppWebApi6Common18ResponseHeaderBase14getHeaderValueEPKcRNS2_12IntrusivePtrINS2_6StringEEE": [
+[
+21551,
+"touched"
+]
+]
+}
+}
