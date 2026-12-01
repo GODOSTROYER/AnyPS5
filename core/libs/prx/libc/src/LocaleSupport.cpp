@@ -1268,6 +1268,11 @@ GuestLocale::Implementation* APS5_VABI _ZNSt6locale16_GetgloballocaleEv_nid_post
     return g_globalLocale.load();
 }
 
+void APS5_VABI LocaleSetGlobal_nid_no_patch(GuestLocale::Implementation* locale) {
+    std::lock_guard<std::mutex> lock(g_localeInitMutex);
+    g_globalLocale.store(locale);
+}
+
 namespace {
 
 constexpr std::int64_t SceV2StandardStreamSlots = 8;

@@ -14,5 +14,6 @@ void APS5_VABI sceLibcInternalNumpunctConstructBase_nid_no_patch(GuestLocale::Nu
 void APS5_VABI _ZNSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEEC1Em_nid_postfix(GuestLocale::Facet* self, std::size_t refs);
 void APS5_VABI _ZNSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEEC2Em_nid_postfix(GuestLocale::Facet* self, std::size_t refs);
 int APS5_VABI _ZNSt10filesystem11_EquivalentEPKcS1__nid_postfix(const char* first, const char* second);
+void APS5_VABI _ZNSt6locale16_SetgloballocaleEPv_nid_postfix(void* locale);
 
 }

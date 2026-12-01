@@ -471,6 +471,7 @@ extern "C" char APS5_VABI NumpunctThousandsSep_nid_no_patch(const GuestLocale::N
 extern "C" GuestLocale::String* APS5_VABI NumpunctGrouping_nid_no_patch(GuestLocale::String* result, const GuestLocale::NumpunctFacet* self);
 extern "C" GuestLocale::String* APS5_VABI NumpunctFalsename_nid_no_patch(GuestLocale::String* result, const GuestLocale::NumpunctFacet* self);
 extern "C" GuestLocale::String* APS5_VABI NumpunctTruename_nid_no_patch(GuestLocale::String* result, const GuestLocale::NumpunctFacet* self);
+extern "C" void APS5_VABI LocaleSetGlobal_nid_no_patch(GuestLocale::Implementation* locale);
 extern "C" void APS5_VABI NumpunctInit_nid_no_patch(GuestLocale::NumpunctFacet* self, const GuestLocale::LocinfoStorage* locinfo, bool isDefault);
 extern "C" void APS5_VABI NumpunctTidy_nid_no_patch(GuestLocale::NumpunctFacet* self);
 extern "C" void APS5_VABI NumpunctConstruct_nid_no_patch(GuestLocale::NumpunctFacet* self, std::size_t references);

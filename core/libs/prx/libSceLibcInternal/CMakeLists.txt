@@ -658,7 +658,7 @@ if(BUILD_TESTING)
     endif()
 endif()
 target_sources(libSceLibcInternal PRIVATE Filesystem.cpp)
-target_sources(libSceLibcInternal PRIVATE FilesystemEquivalent.cpp NumpunctConstruction.cpp)
+target_sources(libSceLibcInternal PRIVATE FilesystemEquivalent.cpp LocaleGlobal.cpp NumpunctConstruction.cpp)
 
 if(BUILD_TESTING)
     add_test_executable(guest_libc_internal_locale_leftovers_tests ${LIBS_INCLUDE_DIR}/tests/GuestLibcInternalLocaleLeftovers.cpp)

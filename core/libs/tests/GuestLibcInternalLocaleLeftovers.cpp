@@ -78,6 +78,17 @@ void TestWideNumPut() {
     }
 }
 
+void TestSetGlobalLocale() {
+    GuestLocale::Implementation* const original = _ZNSt6locale16_GetgloballocaleEv_nid_postfix();
+    GuestLocale::Implementation replacement{};
+    _ZNSt6locale16_SetgloballocaleEPv_nid_postfix(&replacement);
+    Require(_ZNSt6locale16_GetgloballocaleEv_nid_postfix() == &replacement, "_Setgloballocale stores the pointer");
+    _ZNSt6locale16_SetgloballocaleEPv_nid_postfix(nullptr);
+    Require(_ZNSt6locale16_GetgloballocaleEv_nid_postfix() == nullptr, "_Setgloballocale stores null as given");
+    _ZNSt6locale16_SetgloballocaleEPv_nid_postfix(original);
+    Require(_ZNSt6locale16_GetgloballocaleEv_nid_postfix() == original, "_Setgloballocale restores the original");
+}
+
 void TestEquivalent(const std::string& root) {
     const std::string first = root + "/first";
     const std::string second = root + "/second";
@@ -103,6 +114,7 @@ int main() {
     ApplicationHeapRegister_nid_no_patch(heapApi.data());
     TestNumpunct();
     TestWideNumPut();
+    TestSetGlobalLocale();
     const std::string root = "anyps5-locale-leftovers-" + std::to_string(std::random_device{}());
     std::filesystem::create_directory(root);
     TestEquivalent(root);
