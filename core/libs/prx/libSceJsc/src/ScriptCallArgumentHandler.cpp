@@ -61,7 +61,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
- * Derived from Source/JavaScriptCore/bindings/ScriptFunctionCall.h@c55364d53f971f63a709976f168d932d558b8909
+ * Derived from https://github.com/WebKit/WebKit/blob/c55364d53f971f63a709976f168d932d558b8909/Source/JavaScriptCore/bindings/ScriptFunctionCall.h#L64-L68
  */
 
 /*
