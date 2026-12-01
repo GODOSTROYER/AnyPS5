@@ -121,21 +121,6 @@ int APS5_VABI kmq_notify_nid_postfix(void) {
     return 0;
 }
 
-int APS5_VABI ksem_close_nid_postfix(void) {
-    NotImplemented_nid_no_patch(__func__);
-    return 0;
-}
-
-int APS5_VABI ksem_open_nid_postfix(void) {
-    NotImplemented_nid_no_patch(__func__);
-    return 0;
-}
-
-int APS5_VABI ksem_unlink_nid_postfix(void) {
-    NotImplemented_nid_no_patch(__func__);
-    return 0;
-}
-
 int APS5_VABI ktrace_nid_postfix(void) {
     NotImplemented_nid_no_patch(__func__);
     return 0;
@@ -359,11 +344,6 @@ int APS5_VABI revoke_nid_postfix(const char* path) {
         return -1;
     }
     NotImplemented_nid_no_patch("revoke of a character device");
-}
-
-int APS5_VABI rtld_printf_nid_postfix(void) {
-    NotImplemented_nid_no_patch(__func__);
-    return 0;
 }
 
 int APS5_VABI sceCoredumpDebugForceCoredumpOnAppClose(void) {

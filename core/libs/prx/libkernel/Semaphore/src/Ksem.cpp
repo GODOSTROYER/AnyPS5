@@ -9,6 +9,7 @@
 #include "prx/libkernel/Time/include/TimedWait.hpp"
 #include <algorithm>
 #include <atomic>
+#include <cerrno>
 #include <climits>
 #include <cstdint>
 #include <limits>
@@ -16,6 +17,7 @@
 #include <memory>
 #include <mutex>
 #include <set>
+#include <string>
 #ifdef _WIN32
 #include <fcntl.h>
 #include <io.h>
@@ -26,15 +28,23 @@
 
 namespace {
 
+constexpr int GuestEnoent = 2;
 constexpr int GuestEfault = 14;
 constexpr int GuestEbusy = 16;
+constexpr int GuestEexist = 17;
 constexpr int GuestEinval = 22;
+constexpr int GuestEnfile = 23;
+constexpr int GuestEmfile = 24;
 constexpr int GuestEnospc = 28;
 constexpr int GuestEagain = 35;
 constexpr int GuestEtimedout = 60;
 constexpr int GuestEoverflow = 84;
 constexpr unsigned SemValueMax = 0x7fffffffu;
 constexpr std::size_t SemMax = 30;
+constexpr int GuestOCreat = 0x0200;
+constexpr int GuestOExcl = 0x0800;
+constexpr std::uint16_t OwnerReadWrite = 0600;
+constexpr std::uint16_t GroupReadWrite = 0060;
 
 struct Ksem {
     std::mutex lock;
@@ -47,11 +57,13 @@ struct Ksem {
     KernelTimespec changed{};
     unsigned count = 0;
     unsigned waiters = 0;
+    bool anonymous = false;
     std::atomic<bool> dead{false};
 };
 
 std::mutex g_ksemLock;
 std::map<int, std::shared_ptr<Ksem>> g_ksems;
+std::map<std::string, std::shared_ptr<Ksem>> g_names;
 
 int Fail(int error) {
     *__error_nid_postfix() = error;
@@ -94,6 +106,7 @@ std::shared_ptr<Ksem> FindOpen(int descriptor) {
 std::size_t SemaphoreCount() {
     std::set<const Ksem*> semaphores;
     for (const auto& entry : g_ksems) semaphores.insert(entry.second.get());
+    for (const auto& entry : g_names) semaphores.insert(entry.second.get());
     return semaphores.size();
 }
 
@@ -103,6 +116,15 @@ int ReserveDescriptor() {
 #else
     return ::open("/dev/null", O_RDONLY | O_CLOEXEC);
 #endif
+}
+
+int Access(Ksem& ksem, std::uint32_t user, std::uint32_t group) {
+    constexpr int GuestEperm = 1;
+    if (user == 0) return 0;
+    std::lock_guard lock(ksem.lock);
+    if (ksem.user == user) return (ksem.mode & OwnerReadWrite) == OwnerReadWrite ? 0 : GuestEperm;
+    if (ksem.group == group) return (ksem.mode & GroupReadWrite) == GroupReadWrite ? 0 : GuestEperm;
+    return GuestEperm;
 }
 
 void DescriptorClosed(int descriptor) {
@@ -194,6 +216,73 @@ bool KsemChangeMode(int descriptor, std::uint16_t mode) {
     return true;
 }
 
+extern "C" int KsemOpenNamed_nid_no_patch(std::intptr_t* idp, const char* name, int flags, std::uint16_t mode, unsigned int value) {
+    if (value > SemValueMax) return GuestEinval;
+    const auto stored = static_cast<std::uint16_t>((mode & ~File::GetCreationMask_nid_no_patch()) & 0777);
+    const int descriptor = ReserveDescriptor();
+    if (descriptor < 0) return errno == ENFILE ? GuestEnfile : GuestEmfile;
+    const std::intptr_t id = descriptor;
+    if (idp == nullptr || !GuestCopyOut_nid_no_patch(idp, &id, sizeof(id))) {
+        close_nid_postfix(descriptor);
+        return GuestEfault;
+    }
+    std::string path;
+    int error = CopyGuestPath_nid_no_patch(name, path);
+    if (error == 0 && path[0] != '/') error = GuestEinval;
+    if (error == 0) {
+        const auto user = static_cast<std::uint32_t>(getuid_nid_postfix());
+        const auto group = static_cast<std::uint32_t>(getgid_nid_postfix());
+        std::lock_guard lock(g_ksemLock);
+        const auto found = g_names.find(path);
+        if (found == g_names.end()) {
+            if ((flags & GuestOCreat) == 0) {
+                error = GuestEnoent;
+            } else if (SemaphoreCount() >= SemMax) {
+                error = GuestEnfile;
+            } else {
+                auto ksem = std::make_shared<Ksem>();
+                ksem->count = value;
+                ksem->mode = stored;
+                ksem->user = user;
+                ksem->group = group;
+                ksem->born = ksem->accessed = ksem->changed = Timestamp();
+                g_names[path] = ksem;
+                g_ksems[descriptor] = std::move(ksem);
+                return 0;
+            }
+        } else if ((flags & (GuestOCreat | GuestOExcl)) == (GuestOCreat | GuestOExcl)) {
+            error = GuestEexist;
+        } else {
+            error = Access(*found->second, user, group);
+            if (error == 0) {
+                g_ksems[descriptor] = found->second;
+                return 0;
+            }
+        }
+    }
+    close_nid_postfix(descriptor);
+    return error;
+}
+
+extern "C" int KsemUnlinkNamed_nid_no_patch(const char* name) {
+    std::string path;
+    if (const int error = CopyGuestPath_nid_no_patch(name, path)) return error;
+    const auto user = static_cast<std::uint32_t>(getuid_nid_postfix());
+    const auto group = static_cast<std::uint32_t>(getgid_nid_postfix());
+    std::lock_guard lock(g_ksemLock);
+    const auto found = g_names.find(path);
+    if (found == g_names.end()) return GuestEnoent;
+    if (const int error = Access(*found->second, user, group)) return error;
+    g_names.erase(found);
+    return 0;
+}
+
+extern "C" int KsemCloseNamedCheck_nid_no_patch(std::intptr_t id) {
+    const auto ksem = Find(id);
+    if (!ksem || ksem->anonymous) return GuestEinval;
+    return 0;
+}
+
 #ifdef ANYPS5_KSEM_TESTING
 extern "C" unsigned KsemWaiterCountForTests_nid_no_patch(std::intptr_t id) {
     const auto ksem = Find(id);
@@ -219,6 +308,7 @@ int APS5_VABI ksem_init_nid_postfix(std::intptr_t* idp, unsigned int value) {
         return Fail(GuestEfault);
     }
     auto ksem = std::make_shared<Ksem>();
+    ksem->anonymous = true;
     ksem->count = value;
     ksem->mode = static_cast<std::uint16_t>(0770 & ~File::GetCreationMask_nid_no_patch());
     ksem->user = static_cast<std::uint32_t>(getuid_nid_postfix());
@@ -283,7 +373,7 @@ int APS5_VABI ksem_destroy_nid_postfix(std::intptr_t id) {
     if (!ksem) return Fail(GuestEinval);
     {
         std::lock_guard lock(ksem->lock);
-        if (ksem->dead.load()) return Fail(GuestEinval);
+        if (ksem->dead.load() || !ksem->anonymous) return Fail(GuestEinval);
         if (ksem->waiters != 0) return Fail(GuestEbusy);
         ksem->dead = true;
     }
