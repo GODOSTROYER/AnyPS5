@@ -5,6 +5,7 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include FT_MODULE_H
+#include FT_LCD_FILTER_H
 #include <freetype/internal/ftobjs.h>
 
 #include <cerrno>
@@ -107,6 +108,59 @@ static void LoadOutline(FT_Face face) {
     REQUIRE(face->glyph->format == FT_GLYPH_FORMAT_OUTLINE);
 }
 
+static bool Inked(const FT_Bitmap& bitmap) {
+    for (unsigned row = 0; row < bitmap.rows; ++row)
+        for (unsigned column = 0; column < bitmap.width; ++column)
+            if (bitmap.buffer[row * bitmap.pitch + column] != 0) return true;
+    return false;
+}
+
+static bool SameGeometry(FT_Library native, const FT_Vector (&expected)[3]) {
+    for (int index = 0; index < 3; ++index)
+        if (native->lcd_geometry[index].x != expected[index].x || native->lcd_geometry[index].y != expected[index].y) return false;
+    return true;
+}
+
+static void TestSmoothModeGeometry(GuestLibrary* library) {
+    FT_Library native = library->host;
+    const FT_Vector defaults[3] = {{-21, 0}, {0, 0}, {21, 0}};
+    FT_Vector custom[3] = {{0, -21}, {0, 0}, {0, 21}};
+    for (auto remove : {sceFreeTypeOlFtaRemoveModuleSmoothLcd_nid_postfix, sceFreeTypeOlFtaRemoveModuleSmoothLcdv_nid_postfix})
+        REQUIRE(remove(library) == 0);
+
+    REQUIRE(FT_Library_SetLcdGeometry(native, custom) == 0);
+    sceFreeTypeOlFtaAddModuleSmoothLcd_nid_postfix(library);
+    REQUIRE(FT_Get_Module(native, "smooth-lcd") != nullptr);
+    REQUIRE(SameGeometry(native, custom));
+    REQUIRE(sceFreeTypeOlFtaSupportRendererSmoothLcdv_nid_postfix(library) == 0);
+    REQUIRE(FT_Get_Module(native, "smooth-lcdv") != nullptr);
+    REQUIRE(SameGeometry(native, custom));
+
+    FT_Vector unset[3] = {};
+    REQUIRE(FT_Library_SetLcdGeometry(native, unset) == 0);
+    REQUIRE(sceFreeTypeOlFtaRemoveModuleSmoothLcd_nid_postfix(library) == 0);
+    sceFreeTypeOlFtaAddModuleSmoothLcd_nid_postfix(library);
+    REQUIRE(SameGeometry(native, defaults));
+}
+
+static void TestSmoothModeUnreadableLibrary() {
+    auto* unmappedLibrary = reinterpret_cast<void*>(static_cast<std::uintptr_t>(0x10));
+    for (auto call : {sceFreeTypeOlFtaRemoveModuleSmoothLcd_nid_postfix, sceFreeTypeOlFtaRemoveModuleSmoothLcdv_nid_postfix,
+                      sceFreeTypeOlFtaSupportRendererSmoothLcd_nid_postfix, sceFreeTypeOlFtaSupportRendererSmoothLcdv_nid_postfix}) {
+        errno = 71;
+        REQUIRE(call(unmappedLibrary) == 0x21);
+        REQUIRE(errno == 71);
+    }
+    for (auto call : {sceFreeTypeOlFtaAddModuleSmoothLcd_nid_postfix, sceFreeTypeOlFtaAddModuleSmoothLcdv_nid_postfix}) {
+        errno = 71;
+        call(unmappedLibrary);
+        REQUIRE(errno == 71);
+    }
+    errno = 71;
+    REQUIRE(sceFreeTypeOlFtaAddModule_nid_postfix(unmappedLibrary, sceFreeTypeOlFtaExportModuleSmoothLcd_nid_postfix()) == 0x21);
+    REQUIRE(errno == 71);
+}
+
 template <typename TFont>
 static void TestSmoothModeRenderers(GuestLibrary* library, const TFont& font) {
     FT_Library native = library->host;
@@ -124,6 +178,10 @@ static void TestSmoothModeRenderers(GuestLibrary* library, const TFont& font) {
     REQUIRE(FT_Get_Module(native, "smooth-lcd") == nullptr);
     REQUIRE(sceFreeTypeOlFtaSupportRendererSmoothLcd_nid_postfix(library) == 0);
     REQUIRE(FT_Get_Module(native, "smooth-lcd") != nullptr);
+    REQUIRE(sceFreeTypeOlFtaRemoveModuleSmoothLcdv_nid_postfix(library) == 0);
+    REQUIRE(FT_Get_Module(native, "smooth-lcdv") == nullptr);
+    REQUIRE(sceFreeTypeOlFtaSupportRendererSmoothLcdv_nid_postfix(library) == 0);
+    REQUIRE(FT_Get_Module(native, "smooth-lcdv") != nullptr);
     REQUIRE(FT_Get_Module(native, "smooth") != nullptr);
     for (const char* name : {"smooth", "smooth-lcd", "smooth-lcdv"}) {
         if (FT_Module module = FT_Get_Module(native, name)) REQUIRE(FT_Remove_Module(native, module) == 0);
@@ -148,11 +206,7 @@ static void TestSmoothModeRenderers(GuestLibrary* library, const TFont& font) {
     REQUIRE(face->glyph->format == FT_GLYPH_FORMAT_BITMAP);
     REQUIRE(face->glyph->bitmap.pixel_mode == FT_PIXEL_MODE_LCD);
     REQUIRE(face->glyph->bitmap.width > 0 && face->glyph->bitmap.width % 3 == 0);
-    bool inked = false;
-    for (unsigned row = 0; row < face->glyph->bitmap.rows; ++row)
-        for (unsigned column = 0; column < face->glyph->bitmap.width; ++column)
-            inked = inked || face->glyph->bitmap.buffer[row * face->glyph->bitmap.pitch + column] != 0;
-    REQUIRE(inked);
+    REQUIRE(Inked(face->glyph->bitmap));
     REQUIRE(lcd->clazz->render_glyph(lcd, face->glyph, FT_RENDER_MODE_LCD, nullptr) == FT_Err_Invalid_Argument);
 
     sceFreeTypeOlFtaAddModuleSmoothLcdv_nid_postfix(library);
@@ -164,6 +218,8 @@ static void TestSmoothModeRenderers(GuestLibrary* library, const TFont& font) {
     REQUIRE(FT_Render_Glyph(face->glyph, FT_RENDER_MODE_LCD_V) == 0);
     REQUIRE(face->glyph->bitmap.pixel_mode == FT_PIXEL_MODE_LCD_V);
     REQUIRE(face->glyph->bitmap.rows > 0 && face->glyph->bitmap.rows % 3 == 0);
+    REQUIRE(face->glyph->bitmap.width > 0);
+    REQUIRE(Inked(face->glyph->bitmap));
 
     REQUIRE(sceFreeTypeOlFtaRemoveModuleSmoothLcd_nid_postfix(library) == 0);
     REQUIRE(FT_Get_Module(native, "smooth-lcd") == nullptr);
@@ -420,6 +476,8 @@ int main() {
     REQUIRE(throws([&] { getInterface(); }));
 
     TestSmoothModeRenderers(library, font);
+    TestSmoothModeGeometry(library);
+    TestSmoothModeUnreadableLibrary();
 
     REQUIRE(FT_Done_FreeType_nid_postfix(library) == 0);
     TestModuleWrapperGuestPointers();

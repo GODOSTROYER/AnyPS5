@@ -128,8 +128,17 @@ const FT_Module_Class* ModuleClass(const T& value) {
     return reinterpret_cast<const FT_Module_Class*>(&value);
 }
 
+FT_Library ReadLibraryHost(void* library) {
+    if (!library) return nullptr;
+    FT_Library host = nullptr;
+    const int savedErrno = errno;
+    const bool copied = GuestCopyIn_nid_no_patch(&host, &static_cast<GuestLibrary*>(library)->host, sizeof(host));
+    errno = savedErrno;
+    return copied ? host : nullptr;
+}
+
 int AddModule(void* library, const FT_Module_Class* module) {
-    const auto host = library ? static_cast<GuestLibrary*>(library)->host : nullptr;
+    const FT_Library host = ReadLibraryHost(library);
     if (!host) return 0x21;
     if (!module) return 6;
     const auto existing = FT_Get_Module(host, module->module_name);
@@ -143,9 +152,9 @@ int SupportModule(void* library, const FT_Module_Class* module) {
 }
 
 int RemoveModule(void* library, const char* name) {
-    auto* guest = static_cast<GuestLibrary*>(library);
-    const auto host = guest ? guest->host : nullptr;
+    const FT_Library host = ReadLibraryHost(library);
     if (!host) return 0x21;
+    auto* guest = static_cast<GuestLibrary*>(library);
     FT_Module module = FT_Get_Module(host, name);
     if (!module) return 0;
     for (const auto& face : guest->faces) {
@@ -273,9 +282,20 @@ FT_Error RenderSmoothLcdv(FT_Renderer render, FT_GlyphSlot slot, FT_Render_Mode 
     return RenderSmoothMode(render, slot, mode, origin, FT_RENDER_MODE_LCD_V);
 }
 
+FT_Error InitSmoothMode(FT_Module module) {
+    FT_Vector* geometry = module->library->lcd_geometry;
+    FT_Vector configured[3];
+    std::copy_n(geometry, std::size(configured), configured);
+    const FT_Error error = ft_smooth_renderer_class.root.module_init(module);
+    const bool set = std::any_of(std::begin(configured), std::end(configured), [](const FT_Vector& offset) { return offset.x || offset.y; });
+    if (set) std::copy(std::begin(configured), std::end(configured), geometry);
+    return error;
+}
+
 FT_Renderer_Class SmoothModeRendererClass(const char* name, FT_Renderer_RenderFunc render) {
     FT_Renderer_Class renderer = ft_smooth_renderer_class;
     renderer.root.module_name = name;
+    renderer.root.module_init = InitSmoothMode;
     renderer.render_glyph = render;
     return renderer;
 }
@@ -316,8 +336,7 @@ const void* ExportModule(const FT_Module_Class* native) {
 }
 
 int AddGuestModule(void* library, const void* module, const char* caller) {
-    const auto host = library ? static_cast<GuestLibrary*>(library)->host : nullptr;
-    if (!host) return FT_Err_Invalid_Library_Handle;
+    if (!ReadLibraryHost(library)) return FT_Err_Invalid_Library_Handle;
     if (!module) return FT_Err_Invalid_Argument;
     for (const auto& entry : ExportedModules()) {
         if (entry.Guest() == module) return AddModule(library, entry.native);
@@ -592,12 +611,8 @@ int APS5_VABI sceFreeTypeOlFtaSupportRendererSmooth_nid_postfix(void* library) {
 APS5_EXPORT("b7S96aD8dkE", sceFreeTypeOlFtaSupportRendererSmooth_nid_postfix);
 
 int APS5_VABI sceFreeTypeOlFtaSupportModules_nid_postfix(void* library) {
-    if (!library) return 0x21;
-    FT_Library host = nullptr;
-    const int savedErrno = errno;
-    const bool copied = GuestCopyIn_nid_no_patch(&host, &static_cast<GuestLibrary*>(library)->host, sizeof(host));
-    errno = savedErrno;
-    if (!copied || !host) return 0x21;
+    const FT_Library host = ReadLibraryHost(library);
+    if (!host) return 0x21;
     FT_Add_Default_Modules(host);
     return 0;
 }
