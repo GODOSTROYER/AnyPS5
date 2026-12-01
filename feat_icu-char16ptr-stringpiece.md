@@ -1,5 +1,5 @@
 ### What
-Implements 33 libSceIcu exports: the ICU 68.2 inline members of `icu_68::Char16Ptr`, `icu_68::ConstChar16Ptr` and `icu_68::StringPiece`. They were unnamed `sceIcuLegacyUnknown_<NID>` placeholders in `LegacyExports.cpp`. Each now has its real mangled name, and `tools/nid_names.py` `compute_nid` of that name equals the placeholder's NID, including each C1/C2 and D1/D2 pair.
+Implements 33 libSceIcu exports: the ICU 68.2 inline members of `icu_68::Char16Ptr` and `icu_68::ConstChar16Ptr`, and 13 inline members of `icu_68::StringPiece`. The other two inline StringPiece members, `empty()` and `remove_suffix(int)`, stay placeholders here. They were unnamed `sceIcuLegacyUnknown_<NID>` placeholders in `LegacyExports.cpp`. Each now has its real mangled name, and `tools/nid_names.py` `compute_nid` of that name equals the placeholder's NID, including each C1/C2 and D1/D2 pair.
 - `Char16Ptr.cpp`: the `char16_t*`, `uint16_t*` and `nullptr_t` constructors, `get()`, the conversion operators and the destructors of both pointer wrappers.
   - The PS5 build is clang, so `U_ALIASING_BARRIER` applies and the object is a single 8-byte pointer, pinned with `static_assert`.
   - The destructors touch no memory, as in ICU 68.

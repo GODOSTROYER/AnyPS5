@@ -9,7 +9,7 @@ Open PR #25121 edits `sceOpusDecCreate` and the same debt entry; this PR doesn't
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64 (Ubuntu 24.04, GCC), Release: `guest_opus_dec`, `guest_opus_dec_variants`, `guest_opus_dec_ctl`, `guest_opus_dec_argument_checks` and `public_headers` pass. Every argument-check assertion moved to the new names. New checks: multistream Initialize null context, two distinct contexts, and those contexts terminating. `progress.py --module libSceOpusDec`: 13/30 → 14/30.
 
-Overlap: `tools/pr_overlap.py --branch` against all 2,395 open upstream PRs, with upstream `main` at 4a7fd1c405, exit 0, no overlap with any open pull request.
+Overlap: `tools/pr_overlap.py --branch` against all 2,395 open upstream PRs, with upstream `main` at 4a7fd1c405, exit 0: no other open pull request implements these functions; open #25121 edits the same debt entry, as noted above, so whichever lands second updates its fragment selector.
 
 ### Checklist
 <!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md -->

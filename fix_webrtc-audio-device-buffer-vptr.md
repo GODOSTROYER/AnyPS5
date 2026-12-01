@@ -2,7 +2,7 @@
 
 `webrtc::AudioDeviceBuffer` is polymorphic. It declares `virtual ~AudioDeviceBuffer()` and virtual `SetRecordedBuffer`, `SetVQEData`, `DeliverRecordedData`, `RequestPlayoutData` and `GetPlayoutData`, and has no polymorphic base, so under the Itanium C++ ABI its object starts with a vtable pointer. The model on `main` (`core/libs/prx/libwebrtc/include/AudioDeviceBuffer.hpp`) put `main_thread_checker_` at offset 0, so every member was 8 bytes early.
 
-Because of this, the five setters, `RegisterAudioCallback` and the four start/stop exports wrote over the wrong members of a real object:
+Because of this, the four setters, `RegisterAudioCallback` and the four start/stop exports wrote over the wrong members of a real object:
 - `RegisterAudioCallback` wrote the callback into `task_queue_`.
 - `SetRecordingSampleRate` wrote into the low half of `audio_transport_cb_`.
 - `StartPlayout` wrote into `play_channels_`.

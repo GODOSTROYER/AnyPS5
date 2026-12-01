@@ -20,7 +20,7 @@ Run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-bodies`. For
 | `feat/freetype-family-exports` | `9b2aa5b303` | `feat_freetype-family-exports.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
 | `feat/icu-hashtable` | `ae5e6bfdea` | `feat_icu-hashtable.md` | `feat(libSceIcu): implement icu::Hashtable inline exports` |
 | `feat/icu-normalizer2impl-queries` | `a4ae274210` | `feat_icu-normalizer2impl-queries.md` | `feat(libSceIcu): implement the Normalizer2Impl, Hangul and normalizer factory queries` |
-| `feat/icu-char16ptr-stringpiece` | `38295daade` | `feat_icu-char16ptr-stringpiece.md` | `feat(libSceIcu): implement Char16Ptr, ConstChar16Ptr and inline StringPiece members` |
+| `feat/icu-char16ptr-stringpiece` | `4265046ae0` | `feat_icu-char16ptr-stringpiece.md` | `feat(libSceIcu): implement Char16Ptr, ConstChar16Ptr and inline StringPiece members` |
 | `feat/icu-resource-tracer-uprv-free` | `2723975c9e` | `feat_icu-resource-tracer-uprv-free.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
 | `chore/icu-name-placeholders` | `30dbdd0e9b` | `chore_icu-name-placeholders.md` | `chore(libSceIcu): name 154 placeholder exports` |
 | `feat/jsc-wtf-text` | `4a9a00c1fc` | `feat_jsc-wtf-text.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
