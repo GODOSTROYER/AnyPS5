@@ -1,92 +1,46 @@
-# AnyPS5: file the finished work upstream (laptop)
+# AnyPS5: file the reviewed publication branches upstream (laptop)
 
-Work in `Z:\Projects\Codecaps\savedata-windows-test\AnyPS5`. My fork is GODOSTROYER/AnyPS5 and upstream is boykopovar/AnyPS5. Don't change any code. Don't push anything except where a step says so. Never force-push.
+Work in `Z:\Projects\Codecaps\savedata-windows-test\AnyPS5`. My fork is GODOSTROYER/AnyPS5 and upstream is boykopovar/AnyPS5. Don't change any code. Don't push anything. Every PR below comes from a reviewed `upstream/*` publication branch on my fork: one clean commit by Arnav Bule with a Signed-off-by line.
 
-Rules for every PR you file:
-- File every PR as a draft (`--draft`). After the review pass finishes in the next session, mark each one ready with `gh pr ready <n> --repo boykopovar/AnyPS5`.
-- Upstream allows me at most 20 open PRs. Before each `gh pr create`, count them with `gh pr list --repo boykopovar/AnyPS5 --author GODOSTROYER --state open --json number --jq length`. Stop filing when the count reaches 20, and tell me which PRs were left.
+Rules for every PR:
+- File every PR as a draft (`--draft`).
+- Upstream allows me at most 20 open PRs. Before each `gh pr create`, check the count with `gh pr list --repo boykopovar/AnyPS5 --author GODOSTROYER --state open --json number --jq length`. Stop when it reaches 20 and tell me which PRs were left.
 - Skip any branch that already has an upstream PR (`gh pr list --repo boykopovar/AnyPS5 --author GODOSTROYER --state all --head <branch>`).
-- Check the fork head first with `git ls-remote https://github.com/GODOSTROYER/AnyPS5 refs/heads/<branch>`. If it doesn't start with the expected SHA prefix, skip that PR and tell me.
-- Before filing any PR, compare its body with `.github/pull_request_template.md` and restore any template line that's missing, word for word, including the HTML comment lines (for example the comment under `### Tested`). AGENTS.md requires every template line to be kept.
-- Write body files as UTF-8 without a BOM, using Python or `[IO.File]::WriteAllText`, never PowerShell `>`.
+- Check the fork head first with `git ls-remote https://github.com/GODOSTROYER/AnyPS5 refs/heads/<branch>`. If it doesn't start with the SHA prefix listed below, skip that PR and tell me.
+- Bodies: run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-bodies`, then save `git show FETCH_HEAD:pub/<body file>` to `..\ub\<body file>` as UTF-8 without a BOM. Use Python or `[IO.File]::WriteAllText`, never PowerShell `>`. Use each body exactly as saved, except for the dependency substitution in wave 2.
+- Then run `gh pr create --repo boykopovar/AnyPS5 --base main --head GODOSTROYER:<branch> --draft --title "<title>" --body-file ..\ub\<body file>`.
 
-## Wave 1: bodies are final
-Run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-bodies`. For each line (branch | SHA prefix | body file | title), save the output of `git show FETCH_HEAD:<body file>` to `..\ub\<body file>`, then run:
-
-`gh pr create --repo boykopovar/AnyPS5 --base main --head GODOSTROYER:<branch> --title "<title>" --body-file ..\ub\<body file>`
-
+## Wave 1: no dependencies
 | Branch | SHA prefix | Body file | Title |
 |---|---|---|---|
-| `feat/freetype-family-exports` | `9b2aa5b303` | `feat_freetype-family-exports.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
-| `feat/icu-hashtable` | `ae5e6bfdea` | `feat_icu-hashtable.md` | `feat(libSceIcu): implement icu::Hashtable inline exports` |
-| `feat/icu-normalizer2impl-queries` | `a4ae274210` | `feat_icu-normalizer2impl-queries.md` | `feat(libSceIcu): implement the Normalizer2Impl, Hangul and normalizer factory queries` |
-| `feat/icu-char16ptr-stringpiece` | `4265046ae0` | `feat_icu-char16ptr-stringpiece.md` | `feat(libSceIcu): implement Char16Ptr, ConstChar16Ptr and inline StringPiece members` |
-| `feat/icu-resource-tracer-uprv-free` | `2723975c9e` | `feat_icu-resource-tracer-uprv-free.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
-| `chore/icu-name-placeholders` | `30dbdd0e9b` | `chore_icu-name-placeholders.md` | `chore(libSceIcu): name 154 placeholder exports` |
-| `feat/jsc-wtf-text` | `4a9a00c1fc` | `feat_jsc-wtf-text.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
-| `feat/jsc-exports` | `a747f2d37b` | `feat_jsc-exports.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
-| `feat/opusdec-multistream` | `5cb1f05c5d` | `feat_opusdec-multistream.md` | `feat(libSceOpusDec): name multistream exports and initialize contexts` |
-| `feat/audiodec-native-priority` | `1d28d9f2e0` | `feat_audiodec-native-priority.md` | `feat(libSceAudiodec.native): decode with priority and terminate contexts` |
-| `feat/webrtc-packet-socket` | `3e8deec543` | `feat_webrtc-packet-socket.md` | `feat(libwebrtc): implement Network and AsyncPacketSocket teardown on a sigslot model` |
-| `fix/webrtc-audio-device-buffer-vptr` | `ce01278c6b` | `fix_webrtc-audio-device-buffer-vptr.md` | `fix(libwebrtc): account for the AudioDeviceBuffer vtable pointer` |
+| `upstream/webrtc-audio-device-buffer-vptr` | `a9ceac5be2` | `fork-23.md` | `fix(libwebrtc): account for the AudioDeviceBuffer vtable pointer` |
+| `upstream/webrtc-packet-socket` | `814850b1cc` | `fork-15.md` | `feat(libwebrtc): implement Network and AsyncPacketSocket teardown on a sigslot model` |
+| `upstream/icu-normalizer2impl-queries` | `c03fc58509` | `fork-16.md` | `feat(libSceIcu): implement the Normalizer2Impl, Hangul and normalizer factory queries` |
+| `upstream/icu-hashtable` | `7a480d2f71` | `fork-9.md` | `feat(libSceIcu): implement icu::Hashtable inline exports` |
+| `upstream/icu-char16ptr-stringpiece` | `9356890416` | `fork-8.md` | `feat(libSceIcu): implement Char16Ptr, ConstChar16Ptr and inline StringPiece members` |
+| `upstream/icu-resource-tracer-uprv-free` | `8405d3c489` | `fork-14.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
+| `upstream/icu-name-placeholders` | `5489b97525` | `fork-13.md` | `chore(libSceIcu): name 154 placeholder exports` |
+| `upstream/freetype-family-exports` | `60ab65e59b` | `fork-4.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
+| `upstream/jsc-exports` | `4233a172d2` | `fork-3.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
+| `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
+| `upstream/opusdec-multistream` | `186bf0fdaf` | `fork-6.md` | `feat(libSceOpusDec): name multistream exports and initialize contexts` |
+| `upstream/audiodec-native-priority` | `82c03066f0` | `fork-7.md` | `feat(libSceAudiodec.native): decode with priority and terminate contexts` |
 
-## Wave 2: PRs that depend on wave 1
-For each PR below:
-1. Run `python tools/pr_overlap.py --branch <branch> --repo boykopovar/AnyPS5 --head-repo GODOSTROYER/AnyPS5`. Fetch the branch into a local ref first if needed, using a local branch name.
-2. Fetch the fork PR body with `gh api repos/GODOSTROYER/AnyPS5/pulls/<fork PR> --jq .body` and edit it as follows:
-   - Delete any trailing `---` plus `_Generated by [Claude Code](...)_` footer, any `Generated with Claude Code` line and any `claude.ai/code/session` line.
-   - Keep `<sub>Written with Claude Opus 5.5 (Claude Code).</sub>` as the last line.
-   - Replace any sentence saying pr_overlap.py could not run, or describing a substitute check, with a one-sentence summary of the result from step 1. Restore the first checklist line to exactly ``- [x] Based on current `main`; no other open PR implements the same functions``.
-   - Set the `Depends on:` checklist line to the upstream PR number of its dependency from wave 1 or wave 2.
-   - Replace other fork PR numbers (#2 to #30) with plain descriptions.
-3. Run `python tools/check_conventions.py --title "<title>" --body <file>`. It must pass.
-4. File the PR with `gh pr create`, as in wave 1.
+## Wave 2: stacked, after their parent exists upstream
+In each body, replace the fork number on the `- [x] Depends on: #N` line with the parent's upstream PR number. Also replace any other mention of that fork number in the body.
 
-If pr_overlap reports "Same exports" with any PR other than the stale #14144, #14340 and #14443, don't file. Tell me instead.
+| Branch | SHA prefix | Body file | Parent branch | Fork # to replace | Title |
+|---|---|---|---|---|---|
+| `upstream/webrtc-rtc-configuration` | `b5e0ac69c8` | `fork-24.md` | `upstream/webrtc-audio-device-buffer-vptr` | `#23` | `feat(libwebrtc): implement RTCConfiguration lifetime and AudioDeviceBuffer constructor` |
+| `upstream/webrtc-name-unknown-exports` | `cefeb2024d` | `fork-17.md` | `upstream/webrtc-packet-socket` | `#15` | `chore(libwebrtc): name 50 exports recovered from their NIDs` |
+| `upstream/webrtc-named-trivial-exports` | `1b4bc138ad` | `fork-22.md` | `upstream/webrtc-name-unknown-exports` | `#17` | `feat(libwebrtc): implement eight exports made simple by their recovered names` |
 
-| Fork PR | Branch | SHA prefix | Depends on (upstream number of) | Title |
-|---|---|---|---|---|
-| 24 | `feat/webrtc-rtc-configuration` | `b1468c08eb` | `fix/webrtc-audio-device-buffer-vptr` | `feat(libwebrtc): implement RTCConfiguration lifetime and AudioDeviceBuffer constructor` |
-| 17 | `chore/webrtc-name-unknown-exports` | `cd42de1dc9` | `feat/webrtc-packet-socket` | `chore(libwebrtc): name 50 exports recovered from their NIDs` |
-| 22 | `feat/webrtc-named-trivial-exports` | `2dd06558bd` | `chore/webrtc-name-unknown-exports` | `feat(libwebrtc): implement eight exports made simple by their recovered names` |
-
-## Wave 3: independent PRs, run through the wave 2 process
-These are in order of value. Stop at the 20-PR limit.
-
-| Fork PR | Branch | SHA prefix | Title |
-|---|---|---|---|
-| 20 | `feat/libcinternal-locale-leftovers` | `99add7035f` | `feat(libSceLibcInternal): implement locale and facet leftovers` |
-| 18 | `feat/nkwebkit-jsc-cachepayload` | `619b7d6d9e` | `feat(libSceNKWebKit): implement JSC::CachePayload` |
-| 29 | `feat/kernel-sys-posix` | `311f6710b5` | `feat(kernel): implement named ksem and rtld_printf from FreeBSD 11.4` |
-| 26 | `chore/nkwebkit-name-unknown-exports` | `36050540b3` | `chore(nkwebkit): name 78 unknown exports from their NIDs` |
-| 32 | `feat/nkwebkit-named-curl-helpers` | `1b14f1b18e` | `feat(libSceNKWebKit): implement curl authentication helpers, MediaTimeRange and named placement operators` (Depends on: the upstream number of `chore/nkwebkit-name-unknown-exports`; file it right after that one) |
-| 27 | `feat/npmanager-named-exports` | `86f78b5795` | `feat(libSceNpManager): name 16 placeholder exports by NID hash` |
-| 19 | `feat/nkwebkit-complete-partials` | `c9e3a20ff5` | `feat(libSceNKWebKit): complete origin file paths and color-function text dumps` |
-| 31 | `chore/icu-name-placeholders-sce-v2` | `88a7c9bd32` | `chore(libSceIcu): name 59 more placeholder exports` (Depends on: the upstream number of `chore/icu-name-placeholders`) |
-
-
-Don't file these:
-- #21 (NKWebKit value objects): on hold until the reviewer's licence fixes land. Three multi-source files need extra upstream notices: `DisplayListPutImageData.cpp`, `PasteboardImage.cpp` and `WtfStringHashSet.cpp`.
-- #28 (dynlib info): on hold until it's rebased without its merge commit, after #29, and its CMakeLists conflict is resolved.
-- #2: it mirrors upstream #28525, which is already filed.
-- #25: it only records debt notes.
-- #30: the CFI Windows path. It has never run on Windows, so file it only after the optional Windows test below passes.
-
-## Optional: Windows test for #30, the CFI slow path
-1. Run `git fetch https://github.com/GODOSTROYER/AnyPS5 feat/libkernel-sys-cfi-windows`.
-2. Check it out with `git worktree add ..\cfi-test FETCH_HEAD`.
-3. In `..\cfi-test`, configure with the MinGW toolchain as for my earlier SaveData test, using `-DBUILD_TESTING=ON`.
-4. Build the libkernel_sys test targets whose names contain `cfi`.
-5. Run `ctest --test-dir build -R cfi -V`.
-6. If they pass, file #30 through the wave 2 process, with title `feat(libkernel_sys): run the CFI slow path on Windows`, and add the Windows result to the Tested section.
+Run `python tools/check_conventions.py --title "<title>" --body <file>` on each edited wave 2 body before filing. It must pass.
 
 ## Optional: two upstream issues
-Run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-issues`, then file both with `gh issue create --repo boykopovar/AnyPS5`, using the files' contents as bodies:
-- `issue-1-ios-base-layout.md`, titled "libSceLibcInternal/libc: old-ABI std::ios_base layout in GuestLocale::IosBase disagrees with the measured v2 layout and Dinkumware".
-- `issue-2-xstdio-engine.md`, titled "libSceLibcInternal: reading needed for the Dinkumware formatted-I/O engine (_Printf, _Scanf, _Putfld, _Getfld; _Pft/_Sft layouts)".
-
-## Keep a local copy of all the work
-Run `git fetch https://github.com/GODOSTROYER/AnyPS5 '+refs/heads/*:refs/remotes/godostroyer/*'`.
+Run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-issues`, then file each file's content with `gh issue create --repo boykopovar/AnyPS5 --title "<title>" --body-file <file>`:
+- `issue-1-ios-base-layout.md`: "libc: GuestLocale::IosBase models a 0x40 ios_base; the unversioned facets need the 0x48 Dinkumware layout".
+- `issue-2-xstdio-engine.md`: "libSceLibcInternal: reading needed for the Dinkumware formatted-I/O engine (_Printf, _Scanf, _Putfld, _Getfld; _Pft/_Sft layouts)".
 
 ## At the end
-Give me one table: fork PR → branch → upstream PR URL (or the reason it was skipped). Also list the open upstream count.
+Give me one table of branch → upstream PR URL (or the reason it was skipped), plus the open upstream count.
