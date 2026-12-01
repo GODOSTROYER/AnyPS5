@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 #if defined(__linux__)
 #include <dlfcn.h>
@@ -24,8 +25,8 @@ struct Image {
 #if defined(__linux__)
     std::string name;
 #endif
-    unsigned long long adds = 0;
-    unsigned long long subs = 0;
+    CfiSlowPath::LoaderCounts before;
+    CfiSlowPath::LoaderCounts after;
 };
 #endif
 
@@ -37,12 +38,24 @@ struct Search {
     Image image;
 };
 
+void ReadCounts(const dl_phdr_info* info, std::size_t size, CfiSlowPath::LoaderCounts& counts) {
+    if (size >= offsetof(dl_phdr_info, dlpi_subs) + sizeof(info->dlpi_subs)) counts = {info->dlpi_adds, info->dlpi_subs};
+}
+
+int FirstCounts(dl_phdr_info* info, std::size_t size, void* data) {
+    ReadCounts(info, size, *static_cast<CfiSlowPath::LoaderCounts*>(data));
+    return 1;
+}
+
+CfiSlowPath::LoaderCounts Counts() {
+    CfiSlowPath::LoaderCounts counts;
+    ::dl_iterate_phdr(FirstCounts, &counts);
+    return counts;
+}
+
 int FindImage(dl_phdr_info* info, std::size_t size, void* data) {
     auto& search = *static_cast<Search*>(data);
-    if (size >= offsetof(dl_phdr_info, dlpi_subs) + sizeof(info->dlpi_subs)) {
-        search.image.adds = info->dlpi_adds;
-        search.image.subs = info->dlpi_subs;
-    }
+    ReadCounts(info, size, search.image.before);
     for (std::uint16_t index = 0; index < info->dlpi_phnum; ++index) {
         const auto& header = info->dlpi_phdr[index];
         if (header.p_type != PT_LOAD || header.p_memsz == 0) continue;
@@ -81,12 +94,12 @@ std::uintptr_t ExportedCfiCheck(const Image& image, const char*) {
 Image Locate(std::uintptr_t address) {
     Search search{address >> PageShift, {}};
     ::dl_iterate_phdr(FindImage, &search);
-    return search.image;
+    search.image.after = search.image.before;
+    return std::move(search.image);
 }
 #elif defined(_WIN32)
 using DllNotification = void (NTAPI*)(ULONG, const void*, void*);
 using RegisterDllNotification = LONG (NTAPI*)(ULONG, DllNotification, void*, void**);
-using UnregisterDllNotification = LONG (NTAPI*)(void*);
 
 constexpr ULONG DllLoaded = 1;
 
@@ -96,16 +109,10 @@ public:
         const HMODULE ntdll = ::GetModuleHandleW(L"ntdll.dll");
         const auto registerNotification = reinterpret_cast<RegisterDllNotification>(
             reinterpret_cast<void*>(::GetProcAddress(ntdll, "LdrRegisterDllNotification")));
-        unregisterNotification = reinterpret_cast<UnregisterDllNotification>(
-            reinterpret_cast<void*>(::GetProcAddress(ntdll, "LdrUnregisterDllNotification")));
-        if (registerNotification == nullptr || unregisterNotification == nullptr)
-            throw std::runtime_error("__cfi_slowpath: ntdll has no LdrRegisterDllNotification");
+        if (registerNotification == nullptr) throw std::runtime_error("__cfi_slowpath: ntdll has no LdrRegisterDllNotification");
+        void* cookie = nullptr;
         const LONG status = registerNotification(0, Notify, this, &cookie);
         if (status < 0) throw std::runtime_error("__cfi_slowpath: LdrRegisterDllNotification failed with status " + std::to_string(status));
-    }
-
-    ~LoaderEvents() {
-        unregisterNotification(cookie);
     }
 
     LoaderEvents(const LoaderEvents&) = delete;
@@ -120,14 +127,16 @@ private:
         if (reason == DllLoaded) ++events.adds;
         else ++events.subs;
     }
-
-    UnregisterDllNotification unregisterNotification = nullptr;
-    void* cookie = nullptr;
 };
 
 LoaderEvents& Events() {
-    static LoaderEvents events;
+    static auto& events = *new LoaderEvents;
     return events;
+}
+
+CfiSlowPath::LoaderCounts Counts() {
+    const auto& events = Events();
+    return {events.adds.load(), events.subs.load()};
 }
 
 std::uintptr_t ExportedCfiCheck(const Image& image, const char* caller) {
@@ -142,25 +151,23 @@ std::uintptr_t ExportedCfiCheck(const Image& image, const char* caller) {
 }
 
 Image Locate(std::uintptr_t address) {
-    const auto& events = Events();
     Image image;
-    image.adds = events.adds.load();
-    image.subs = events.subs.load();
+    image.before = Counts();
     HMODULE module = nullptr;
     const DWORD flags = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT;
-    if (!::GetModuleHandleExW(flags, reinterpret_cast<LPCWSTR>(address), &module) || module == nullptr) return image;
-    image.found = true;
-    image.base = reinterpret_cast<std::uintptr_t>(module);
+    image.found = ::GetModuleHandleExW(flags, reinterpret_cast<LPCWSTR>(address), &module) && module != nullptr;
+    image.after = Counts();
+    if (image.found) image.base = reinterpret_cast<std::uintptr_t>(module);
     return image;
 }
 #endif
 
 #if defined(__linux__) || defined(_WIN32)
 std::uintptr_t CachedCfiCheck(const Image& image, const char* caller) {
-    static CfiSlowPath::CheckCache cache;
-    if (const auto cached = cache.Find(image.base, image.adds, image.subs)) return *cached;
+    static auto& cache = *new CfiSlowPath::CheckCache;
+    if (const auto cached = cache.Find(image.base, image.before, image.after)) return *cached;
     const auto check = ExportedCfiCheck(image, caller);
-    cache.Store(image.base, check, image.adds, image.subs);
+    cache.Store(image.base, check, image.before, Counts());
     return check;
 }
 

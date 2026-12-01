@@ -161,20 +161,36 @@ void TestClassify() {
 
 void TestCache() {
     using Cached = std::optional<std::uintptr_t>;
+    using Counts = CfiSlowPath::LoaderCounts;
+    constexpr Counts start{0, 0};
+    constexpr Counts loaded{1, 0};
+    constexpr Counts unloaded{1, 1};
+    constexpr Counts replaced{2, 2};
     CfiSlowPath::CheckCache cache;
-    Require(!cache.Find(0x10000, 0, 0), "an empty cache holds no image");
-    cache.Store(0x10000, 0x11000, 0, 0);
-    cache.Store(0x20000, 0, 0, 0);
-    Require(cache.Find(0x10000, 0, 0) == Cached(0x11000), "a stored __cfi_check is found by its image base");
-    Require(cache.Find(0x20000, 0, 0) == Cached(0), "an image without __cfi_check is cached as unchecked");
-    Require(!cache.Find(0x30000, 0, 0), "another image is not cached");
-    Require(!cache.Find(0x10000, 1, 0), "a load clears the cache");
-    Require(!cache.Find(0x20000, 1, 0), "the clear drops every image");
-    cache.Store(0x10000, 0x11000, 1, 0);
-    Require(cache.Find(0x10000, 1, 0) == Cached(0x11000), "a check found under the current counts is stored");
-    Require(!cache.Find(0x10000, 1, 1), "an unload clears the cache");
-    cache.Store(0x10000, 0x12000, 1, 0);
-    Require(!cache.Find(0x10000, 1, 1), "a check found before a later load or unload is not stored");
+    Require(!cache.Find(0x10000, start, start), "an empty cache holds no image");
+    cache.Store(0x10000, 0x11000, start, start);
+    cache.Store(0x20000, 0, start, start);
+    Require(cache.Find(0x10000, start, start) == Cached(0x11000), "a stored __cfi_check is found by its image base");
+    Require(cache.Find(0x20000, start, start) == Cached(0), "an image without __cfi_check is cached as unchecked");
+    Require(!cache.Find(0x30000, start, start), "another image is not cached");
+    Require(!cache.Find(0x10000, loaded, loaded), "a load clears the cache");
+    Require(!cache.Find(0x20000, loaded, loaded), "the clear drops every image");
+    cache.Store(0x10000, 0x11000, loaded, loaded);
+    Require(cache.Find(0x10000, loaded, loaded) == Cached(0x11000), "a check found under the current counts is stored");
+    Require(!cache.Find(0x10000, unloaded, unloaded), "an unload clears the cache");
+    cache.Store(0x10000, 0x12000, loaded, loaded);
+    Require(!cache.Find(0x10000, unloaded, unloaded), "a check found before a later load or unload is not stored");
+
+    cache.Store(0x10000, 0x13000, unloaded, unloaded);
+    Require(cache.Find(0x10000, unloaded, unloaded) == Cached(0x13000), "a check stored under the current counts is found");
+    Require(!cache.Find(0x10000, unloaded, replaced), "a lookup during which the counts changed gets no cached hit");
+    Require(!cache.Find(0x10000, replaced, replaced), "a change seen after a lookup clears the cache");
+    cache.Store(0x10000, 0x14000, unloaded, replaced);
+    Require(!cache.Find(0x10000, replaced, replaced), "a check found while the counts changed is not stored");
+    cache.Store(0x10000, 0x14000, replaced, replaced);
+    Require(cache.Find(0x10000, replaced, replaced) == Cached(0x14000), "a check found under unchanged counts is stored");
+    Require(!cache.Find(0x10000, unloaded, replaced), "a lookup that began under the earlier counts gets no cached hit");
+    Require(cache.Find(0x10000, replaced, replaced) == Cached(0x14000), "a lookup that saw no change does not clear the cache");
 }
 
 #ifdef _WIN32

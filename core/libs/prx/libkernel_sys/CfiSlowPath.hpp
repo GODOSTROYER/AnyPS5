@@ -29,30 +29,36 @@ inline Region Classify(bool found, std::uintptr_t check, std::uintptr_t address)
     return check == 0 ? Region::Unchecked : Region::Checked;
 }
 
+struct LoaderCounts {
+    unsigned long long adds = 0;
+    unsigned long long subs = 0;
+
+    bool operator==(const LoaderCounts&) const = default;
+};
+
 class CheckCache {
 public:
-    std::optional<std::uintptr_t> Find(std::uintptr_t base, unsigned long long adds, unsigned long long subs) {
+    std::optional<std::uintptr_t> Find(std::uintptr_t base, LoaderCounts before, LoaderCounts after) {
         std::lock_guard lock(mutex);
-        if (adds != loads || subs != unloads) {
+        if (after != counts) {
             checks.clear();
-            loads = adds;
-            unloads = subs;
+            counts = after;
         }
+        if (before != after) return std::nullopt;
         const auto cached = checks.find(base);
         if (cached == checks.end()) return std::nullopt;
         return cached->second;
     }
 
-    void Store(std::uintptr_t base, std::uintptr_t check, unsigned long long adds, unsigned long long subs) {
+    void Store(std::uintptr_t base, std::uintptr_t check, LoaderCounts before, LoaderCounts after) {
         std::lock_guard lock(mutex);
-        if (adds == loads && subs == unloads) checks.emplace(base, check);
+        if (before == after && after == counts) checks.emplace(base, check);
     }
 
 private:
     std::mutex mutex;
     std::map<std::uintptr_t, std::uintptr_t> checks;
-    unsigned long long loads = 0;
-    unsigned long long unloads = 0;
+    LoaderCounts counts;
 };
 
 namespace Pe {
