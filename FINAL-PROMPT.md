@@ -10,7 +10,7 @@ Rules for every PR:
 - Bodies: run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-bodies`, then save `git show FETCH_HEAD:pub/<body file>` to `..\ub\<body file>` as UTF-8 without a BOM. Use Python or `[IO.File]::WriteAllText`, never PowerShell `>`. Use each body exactly as saved, except for the dependency substitution in wave 2.
 - Then run `gh pr create --repo boykopovar/AnyPS5 --base main --head GODOSTROYER:<branch> --draft --title "<title>" --body-file ..\ub\<body file>`.
 
-## Wave 1: no dependencies
+## Wave 1: no dependencies, review cleared
 | Branch | SHA prefix | Body file | Title |
 |---|---|---|---|
 | `upstream/webrtc-audio-device-buffer-vptr` | `a9ceac5be2` | `fork-23.md` | `fix(libwebrtc): account for the AudioDeviceBuffer vtable pointer` |
@@ -18,15 +18,21 @@ Rules for every PR:
 | `upstream/icu-normalizer2impl-queries` | `c03fc58509` | `fork-16.md` | `feat(libSceIcu): implement the Normalizer2Impl, Hangul and normalizer factory queries` |
 | `upstream/icu-hashtable` | `7a480d2f71` | `fork-9.md` | `feat(libSceIcu): implement icu::Hashtable inline exports` |
 | `upstream/icu-char16ptr-stringpiece` | `9356890416` | `fork-8.md` | `feat(libSceIcu): implement Char16Ptr, ConstChar16Ptr and inline StringPiece members` |
-| `upstream/icu-resource-tracer-uprv-free` | `8405d3c489` | `fork-14.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
 | `upstream/icu-name-placeholders` | `5489b97525` | `fork-13.md` | `chore(libSceIcu): name 154 placeholder exports` |
-| `upstream/freetype-family-exports` | `60ab65e59b` | `fork-4.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
 | `upstream/jsc-exports` | `4233a172d2` | `fork-3.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
-| `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
 | `upstream/opusdec-multistream` | `186bf0fdaf` | `fork-6.md` | `feat(libSceOpusDec): name multistream exports and initialize contexts` |
 | `upstream/audiodec-native-priority` | `82c03066f0` | `fork-7.md` | `feat(libSceAudiodec.native): decode with priority and terminate contexts` |
 
-## Wave 2: stacked, after their parent exists upstream
+## Wave 1b: no dependencies, file only after I confirm their review
+The reviewer is still checking these three. Don't file them until I say they're cleared.
+
+| Branch | SHA prefix | Body file | Title |
+|---|---|---|---|
+| `upstream/icu-resource-tracer-uprv-free` | `8405d3c489` | `fork-14.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
+| `upstream/freetype-family-exports` | `60ab65e59b` | `fork-4.md` | `feat(libSceFreeTypeOl): implement the smooth-lcd and smooth-lcdv module helpers` |
+| `upstream/jsc-wtf-text` | `004384d24d` | `fork-5.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
+
+## Wave 2: stacked, after their parent exists upstream and after I confirm their review
 In each body, replace the fork number on the `- [x] Depends on: #N` line with the parent's upstream PR number. Also replace any other mention of that fork number in the body.
 
 | Branch | SHA prefix | Body file | Parent branch | Fork # to replace | Title |
