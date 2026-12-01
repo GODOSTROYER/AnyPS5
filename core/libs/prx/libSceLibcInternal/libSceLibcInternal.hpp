@@ -29,3 +29,4 @@
 #include "prx/libSceLibcInternal/include/DinkumThreadErrors.hpp"
 #include "prx/libSceLibcInternal/include/MutexObject.hpp"
 #include "prx/libSceLibcInternal/include/LocaleLeftovers.hpp"
+#include "prx/libSceLibcInternal/include/NumFacetExtensions.hpp"
