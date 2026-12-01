@@ -300,7 +300,7 @@ std::uint16_t APS5_VABI _ZNK6icu_6815Normalizer2Impl9nextFCD16ERPKDsS2__nid_post
     const char16_t* position = ReadPointer(cursor, __func__);
     char16_t units[2] = {ReadUnit(position, __func__), 0};
     std::size_t count = 1;
-    if (U16_IS_LEAD(units[0]) && Address(position + 1) != Address(limit)) {
+    if (U16_IS_LEAD(units[0]) && native.singleLeadMightHaveNonZeroFCD16(units[0]) && Address(position + 1) != Address(limit)) {
         units[1] = ReadUnit(position + 1, __func__);
         count = 2;
     }

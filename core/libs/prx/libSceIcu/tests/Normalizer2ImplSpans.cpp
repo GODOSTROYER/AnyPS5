@@ -189,7 +189,7 @@ void TestCompBoundaries(const Icu::Normalizer2Impl* impl) {
     ExpectInt(after16(impl, text, text + 5, 0), 1, "hasCompBoundaryAfter 1");
     ExpectInt(after16(impl, text, text, 0), 1, "hasCompBoundaryAfter empty");
 
-    const char hangul[] = u8"가가";
+    const char hangul[] = "\xE1\x84\x80\xE1\x85\xA1\xEA\xB0\x80";
     const auto* bytes = reinterpret_cast<const std::uint8_t*>(hangul);
     const auto before8 = _ZNK6icu_6815Normalizer2Impl21hasCompBoundaryBeforeEPKhS2__nid_postfix;
     const auto after8 = _ZNK6icu_6815Normalizer2Impl20hasCompBoundaryAfterEPKhS2_a_nid_postfix;
@@ -260,7 +260,7 @@ void TestFcd(const Icu::Normalizer2Impl* impl) {
     ExpectInt(trail16(impl, text, text + 6), 216, "getPreviousTrailCC U+1D15E");
     ExpectInt(trail16(impl, text + 5, text + 6), 0, "getPreviousTrailCC lone trail surrogate");
     ExpectInt(trail16(impl, text, text), 0, "getPreviousTrailCC empty");
-    const char utf8[] = u8"eé\U0001d15e";
+    const char utf8[] = "e\xC3\xA9\xF0\x9D\x85\x9E";
     const auto* bytes = reinterpret_cast<const std::uint8_t*>(utf8);
     const auto trail8 = _ZNK6icu_6815Normalizer2Impl18getPreviousTrailCCEPKhS2__nid_postfix;
     ExpectInt(trail8(impl, bytes, bytes + 1), 0, "getPreviousTrailCC UTF-8 e");
