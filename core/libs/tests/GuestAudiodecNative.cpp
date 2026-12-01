@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <initializer_list>
+#include <limits>
 #include <stdexcept>
 #include <type_traits>
 
@@ -37,6 +38,9 @@ constexpr int ErrorInvalidPcmSize = static_cast<int>(0x807F0012u);
 constexpr int ErrorInvalidPriority = static_cast<int>(0x807FF000u);
 constexpr int ErrorAlreadyRegistered = static_cast<int>(0x80930009u);
 constexpr int ErrorInvalidHandle = static_cast<int>(0x807F000Fu);
+
+constexpr std::int32_t PriorityMin = std::numeric_limits<std::int32_t>::min();
+constexpr std::int32_t PriorityMax = std::numeric_limits<std::int32_t>::max();
 
 void Require(bool condition, const char* message) {
     if (condition) return;
@@ -80,7 +84,7 @@ void CheckDecodeWithPriorityMatchesDecode() {
         priorityCtrl.pAuInfo = &priorityAu;
         priorityCtrl.pPcmItem = &priorityItem;
         const int referenceResult = sceAudiodecDecode(reference, &referenceCtrl);
-        for (const std::int32_t level : {19, 101}) {
+        for (const std::int32_t level : {19, 101, -1, PriorityMin, PriorityMax}) {
             Require(sceAudiodecDecodeWithPriority(static_cast<std::uint32_t>(priority), &priorityCtrl, level) == ErrorInvalidPriority,
                     "DecodeWithPriority checks the priority before decoding");
         }
@@ -183,6 +187,20 @@ int main(int argc, char** argv) {
     Require(std::all_of(reference.begin() + 20, reference.end(), [](auto b) { return b == 0; }),
             "module flags and trailing bytes");
     CheckDecoderRelease(reference.data(), moduleAjmi, moduleAjm);
+
+    alignas(8) std::array<unsigned char, 40> snapshotBuffer{};
+    auto* const lockedSnapshot = snapshotBuffer.data() + 4;
+    Require(sceAudiodecGetContext(lockedSnapshot) == 0, "snapshot with the module lock in Terminate's lock slot");
+    bool snapshotCaught = false;
+    try {
+        static_cast<void>(sceAudiodecTerminate(lockedSnapshot));
+    } catch (const std::runtime_error&) {
+        snapshotCaught = true;
+    }
+    Require(snapshotCaught, "Terminate refuses a snapshot holding the module lock");
+    Require(std::memcmp(lockedSnapshot, reference.data(), 32) == 0, "refused Terminate leaves the snapshot intact");
+    Require(scePthreadRwlockTryrdlock(&moduleLock) == 0 && scePthreadRwlockUnlock(&moduleLock) == 0,
+            "module lock survives a refused Terminate");
 
     Require(sceAudiodecInitialize(nullptr) == ErrorArgument, "Initialize null context");
     alignas(8) unsigned char fresh[64];
@@ -350,6 +368,8 @@ int main(int argc, char** argv) {
             Require(call(&c, 19) == ErrorInvalidPriority, "Decode priority 19");
             Require(call(&c, 101) == ErrorInvalidPriority, "Decode priority 101");
             Require(call(&c, -1) == ErrorInvalidPriority, "Decode priority -1");
+            Require(call(&c, PriorityMin) == ErrorInvalidPriority, "Decode priority INT32_MIN");
+            Require(call(&c, PriorityMax) == ErrorInvalidPriority, "Decode priority INT32_MAX");
         }
 
         if constexpr (decltype(decodesOnHostTag)::value) {

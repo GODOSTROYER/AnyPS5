@@ -1,6 +1,7 @@
 #include "prx/libSceAudiodec.native/include/Api.hpp"
 #include "prx/libSceAudiodec/include/Api.hpp"
 #include <array>
+#include <atomic>
 #include <cerrno>
 #include <cstdint>
 #include <cstddef>
@@ -8,6 +9,7 @@
 #include <stdexcept>
 #include "SceTypes.hpp"
 #include "prx/libc/include/General.hpp"
+#include "prx/libc/include/GuestArena.hpp"
 #include "prx/libSceAjm.native/include/Api.hpp"
 #include "prx/libSceAjmi/include/InventoryExports.hpp"
 #include "prx/libkernel/Pthread/include/Rwlock.hpp"
@@ -52,6 +54,8 @@ int RetryService(Operation operation) {
     return status;
 }
 
+std::atomic<PthreadRwlock> ModuleLock{nullptr};
+
 struct ModuleStorage {
     std::uint32_t prefix;
     ContextIds ids;
@@ -75,6 +79,7 @@ struct ModuleContext {
         status = RetryService([&] { return sceAjmInitialize(0, &storage.ids[1]); });
         if (status < 0) return;
         status = scePthreadRwlockInit(&storage.lock, nullptr, nullptr);
+        if (status == 0) ModuleLock.store(storage.lock, std::memory_order_release);
     }
 
     ~ModuleContext() {
@@ -137,7 +142,7 @@ int CheckDecode(const void* context, AudiodecCtrl* ctrl, std::int32_t priority) 
     if (pcmItem.ui_pcm_size == 0 || pcmItem.ui_pcm_size == 0xFFFFFFFFu) return AudiodecErrorInvalidPcmSize;
     if (auInfo.ui_size != 0x18) return AudiodecErrorInvalidAuInfoSize;
     if (pcmItem.ui_size != 0x18) return AudiodecErrorInvalidPcmItemSize;
-    if (static_cast<std::uint32_t>(priority - 20) > 80u) return AudiodecErrorInvalidPriority;
+    if (static_cast<std::uint32_t>(priority) - 20u > 80u) return AudiodecErrorInvalidPriority;
     return 0;
 }
 
@@ -378,8 +383,17 @@ int APS5_VABI sceAudiodecTerminate(void* context) {
     ContextIds ids{};
     if (!ReadGuest(ids, static_cast<const ContextIds*>(context))) return AudiodecErrorArgument;
     auto* const lock = reinterpret_cast<PthreadRwlock*>((address + 0xFu) & ~static_cast<std::uintptr_t>(7u));
-    if (!WritableGuest(lock, sizeof(*lock))) return AudiodecErrorArgument;
-    scePthreadRwlockDestroy(lock);
+    {
+        const int savedErrno = errno;
+        const GuestArena::HostWrite write(lock, sizeof(*lock));
+        const bool writable = write.Open() && GuestWritable_nid_no_patch(lock, sizeof(*lock));
+        errno = savedErrno;
+        if (!writable) return AudiodecErrorArgument;
+        PthreadRwlock current = nullptr;
+        if (!ReadGuest(current, lock)) return AudiodecErrorArgument;
+        if (current != nullptr && current == ModuleLock.load(std::memory_order_acquire)) NotImplemented_nid_no_patch(__func__);
+        scePthreadRwlockDestroy(lock);
+    }
     const int ajmiStatus = RetryService([&] { return sceAjmiFinalize(ids[0]); });
     if (ajmiStatus < 0) return ajmiStatus;
     return RetryService([&] { return sceAjmFinalize(ids[1]); });
