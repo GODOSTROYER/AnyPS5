@@ -127,10 +127,19 @@ void TestAppendDoubleRounding() {
 
 } // namespace
 
+void TestForbiddenAllocation() {
+    constexpr auto poison = reinterpret_cast<void*>(std::uintptr_t{0xbadbeef});
+    Require(_ZN10Deprecated25ScriptCallArgumentHandlernwEm(sizeof(ScriptCallArgumentHandler)) == poison);
+    Require(_ZN10Deprecated25ScriptCallArgumentHandlernwEm(0) == poison);
+    Require(_ZN10Deprecated25ScriptCallArgumentHandlernaEm(4 * sizeof(ScriptCallArgumentHandler)) == poison);
+    Require(_ZN10Deprecated25ScriptCallArgumentHandlernaEm(std::numeric_limits<std::size_t>::max()) == poison);
+}
+
 int main() {
     TestConstructAndDestroy();
     TestAppend();
     TestAppendDoubleRounding();
+    TestForbiddenAllocation();
     std::puts("ScriptCallArgumentHandler tests passed");
     return 0;
 }
