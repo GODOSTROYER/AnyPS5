@@ -102,7 +102,6 @@ int APS5_VABI blockpool_batch_nid_postfix(void);
 int APS5_VABI blockpool_map_nid_postfix(void);
 int APS5_VABI blockpool_open_nid_postfix(void);
 int APS5_VABI blockpool_unmap_nid_postfix(void);
-int APS5_VABI dynlib_get_obj_member_nid_postfix(void);
 int APS5_VABI futimesat_nid_postfix(int directory, const char* path, const KernelTimeval* times);
 int APS5_VABI get_authinfo_nid_postfix(int pid, KernelAuthInfo* info);
 int APS5_VABI get_module_info_list_nid_postfix(void);

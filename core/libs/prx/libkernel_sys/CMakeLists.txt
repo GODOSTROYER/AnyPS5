@@ -4,6 +4,21 @@ target_sources(${LIB_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/AdditionalExports
 target_sources(${LIB_NAME} PRIVATE CfiSlowPath.cpp)
 target_sources(${LIB_NAME} PRIVATE Mqueue.cpp)
 target_sources(${LIB_NAME} PRIVATE NamedObject.cpp)
+target_sources(${LIB_NAME} PRIVATE DynlibLoad.cpp)
 configure_windows_unwind(${LIB_NAME})
 
 target_sources(${LIB_NAME} PRIVATE Wait.cpp Uuid.cpp Lwfs.cpp NormalizePath.cpp)
+target_sources(${LIB_NAME} PRIVATE DynlibInfo.cpp)
+
+if(BUILD_TESTING)
+    add_test_executable(guest_kernel_sys_dynlib_info_tests ${LIBS_INCLUDE_DIR}/tests/GuestKernelSysDynlibInfo.cpp)
+    target_include_directories(guest_kernel_sys_dynlib_info_tests PRIVATE ${LIBS_INCLUDE_DIR})
+    target_link_libraries(guest_kernel_sys_dynlib_info_tests PRIVATE libkernel_sys libkernel libc)
+    configure_windows_unwind(guest_kernel_sys_dynlib_info_tests)
+    add_test(NAME guest_kernel_sys_dynlib_info COMMAND guest_kernel_sys_dynlib_info_tests)
+    set_tests_properties(guest_kernel_sys_dynlib_info PROPERTIES TIMEOUT 20)
+    if(WIN32)
+        set_tests_properties(guest_kernel_sys_dynlib_info PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:libkernel_sys>")
+    endif()
+endif()
