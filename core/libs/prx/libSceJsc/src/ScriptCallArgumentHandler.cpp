@@ -32,7 +32,7 @@
  */
 
 /*
- * Copyright (C) 2013-2022 Apple Inc. All rights reserved.
+ * Copyright (C) 2013 Apple Inc. All rights reserved.
  * Copyright (C) 2009 Google Inc. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -61,7 +61,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
- * Derived from Source/JavaScriptCore/inspector/ScriptFunctionCall.h@80f77e94c63ee7202eec3d4b5b1a021dd89011ba
+ * Derived from Source/JavaScriptCore/bindings/ScriptFunctionCall.h@c55364d53f971f63a709976f168d932d558b8909
  */
 
 /*
