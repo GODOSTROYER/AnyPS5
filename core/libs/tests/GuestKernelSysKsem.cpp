@@ -6,6 +6,7 @@
 #include "prx/libkernel/File/include/File.hpp"
 #include "prx/libkernel/File/include/KernelStatfs.hpp"
 #include "prx/libkernel/KernelErrors.hpp"
+#include "prx/libkernel_sys/include/Api.hpp"
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -29,15 +30,21 @@
 
 namespace {
 
+constexpr int Enoent = 2;
 constexpr int Efault = 14;
 constexpr int Ebusy = 16;
+constexpr int Eexist = 17;
 constexpr int Einval = 22;
+constexpr int Enfile = 23;
 constexpr int Enospc = 28;
 constexpr int Espipe = 29;
 constexpr int Eagain = 35;
 constexpr int Eopnotsupp = 45;
 constexpr int Etimedout = 60;
+constexpr int Enametoolong = 63;
 constexpr int Eoverflow = 84;
+constexpr int OCreat = 0x0200;
+constexpr int OExcl = 0x0800;
 
 void Require(bool condition, std::source_location location = std::source_location::current()) {
     if (condition) return;
@@ -358,6 +365,121 @@ void Limit() {
     for (const auto id : ids) Require(ksem_destroy_nid_postfix(id) == 0);
 }
 
+void NamedArguments() {
+    std::intptr_t id = -1;
+    Require(ksem_open_nid_postfix(&id, "/args", 0x0002, 0600, 0) == -1 && Error() == Einval && id == -1);
+    Require(ksem_open_nid_postfix(&id, "/args", OCreat, 0600, 0x80000000u) == -1 && Error() == Einval && id == -1);
+    Require(ksem_open_nid_postfix(nullptr, "/args", OCreat, 0600, 0) == -1 && Error() == Efault);
+    Require(ksem_open_nid_postfix(&id, "/args", 0, 0600, 0) == -1 && Error() == Enoent);
+    Require(id >= 0 && ksem_post_nid_postfix(id) == -1 && Error() == Einval);
+    id = -1;
+    Require(ksem_open_nid_postfix(&id, "args", OCreat, 0600, 0) == -1 && Error() == Einval && id >= 0);
+    Require(ksem_open_nid_postfix(&id, "", OCreat, 0600, 0) == -1 && Error() == Einval);
+    Require(ksem_open_nid_postfix(&id, nullptr, OCreat, 0600, 0) == -1 && Error() == Efault);
+    std::string longest(1023, 'n');
+    longest[0] = '/';
+    const std::string tooLong = longest + "n";
+    Require(ksem_open_nid_postfix(&id, tooLong.c_str(), OCreat, 0600, 0) == -1 && Error() == Enametoolong);
+    Require(ksem_unlink_nid_postfix(tooLong.c_str()) == -1 && Error() == Enametoolong);
+    Require(ksem_unlink_nid_postfix(nullptr) == -1 && Error() == Efault);
+    Require(ksem_unlink_nid_postfix("args") == -1 && Error() == Enoent);
+    Require(ksem_open_nid_postfix(&id, longest.c_str(), OCreat, 0600, 0) == 0 && id >= 0);
+    Require(ksem_close_nid_postfix(id) == 0 && ksem_unlink_nid_postfix(longest.c_str()) == 0);
+    Require(ksem_open_nid_postfix(&id, "/a/b", OCreat, 0600, 0) == 0 && ksem_close_nid_postfix(id) == 0);
+    Require(ksem_unlink_nid_postfix("/a/b") == 0 && ksem_unlink_nid_postfix("/a/b") == -1 && Error() == Enoent);
+    Require(ksem_open_nid_postfix(&id, "/args", 0, 0600, 0) == -1 && Error() == Enoent);
+}
+
+void NamedSharing() {
+    Require((File::GetCreationMask_nid_no_patch() & 0600) == 0);
+    const auto start = std::chrono::system_clock::now();
+    std::intptr_t first = -1;
+    Require(ksem_open_nid_postfix(&first, "/shared", OCreat | OExcl, 0177664, 2) == 0 && first >= 0);
+    const FileStat created = Status(static_cast<int>(first));
+    Require(created.st_mode == (0100000 | (0664 & ~File::GetCreationMask_nid_no_patch())));
+    Require(created.st_uid == static_cast<std::uint32_t>(getuid_nid_postfix()) && created.st_gid == static_cast<std::uint32_t>(getgid_nid_postfix()));
+    const auto born = std::chrono::system_clock::time_point(std::chrono::duration_cast<std::chrono::system_clock::duration>(
+        std::chrono::seconds(created.st_birthtim.tv_sec) + std::chrono::nanoseconds(created.st_birthtim.tv_nsec)));
+    Require(born + std::chrono::microseconds(1) >= start);
+    std::intptr_t second = -1;
+    Require(ksem_open_nid_postfix(&second, "/shared", OCreat | OExcl, 0600, 0) == -1 && Error() == Eexist);
+    Require(ksem_open_nid_postfix(&second, "/shared", OCreat, 0600, 9) == 0 && second >= 0 && second != first);
+    Require(Value(second) == 2);
+    Require(ksem_post_nid_postfix(first) == 0 && Value(second) == 3);
+    Require(ksem_trywait_nid_postfix(second) == 0 && Value(first) == 2);
+    Require(Status(static_cast<int>(second)).st_mode == created.st_mode);
+    std::intptr_t third = -1;
+    Require(ksem_open_nid_postfix(&third, "/shared", 0, 0, 0) == 0 && third != first && third != second);
+    Require(ksem_destroy_nid_postfix(first) == -1 && Error() == Einval && Value(first) == 2);
+    std::intptr_t anonymous = -1;
+    Require(ksem_init_nid_postfix(&anonymous, 0) == 0);
+    Require(ksem_close_nid_postfix(anonymous) == -1 && Error() == Einval);
+    Require(ksem_post_nid_postfix(anonymous) == 0);
+    Require(ksem_destroy_nid_postfix(anonymous) == 0);
+    Require(ksem_close_nid_postfix(anonymous) == -1 && Error() == Einval);
+    Require(ksem_close_nid_postfix(-1) == -1 && Error() == Einval);
+    Require(ksem_unlink_nid_postfix("/shared") == 0);
+    Require(ksem_unlink_nid_postfix("/shared") == -1 && Error() == Enoent);
+    Require(ksem_open_nid_postfix(&anonymous, "/shared", 0, 0600, 0) == -1 && Error() == Enoent);
+    Require(ksem_trywait_nid_postfix(first) == 0 && Value(second) == 1 && Value(third) == 1);
+    Require(ksem_close_nid_postfix(first) == 0);
+    Require(ksem_post_nid_postfix(first) == -1 && Error() == Einval);
+    Require(ksem_close_nid_postfix(first) == -1 && Error() == Einval);
+    std::atomic<bool> woke{false};
+    Require(ksem_trywait_nid_postfix(second) == 0);
+    std::thread waiter([&] {
+        Require(ksem_wait_nid_postfix(second) == 0);
+        woke = true;
+    });
+    WaitForRegisteredWaiters(second, 1, [&] { return woke.load(); });
+    Require(KsemWaiterCountForTests_nid_no_patch(third) == 1);
+    Require(ksem_post_nid_postfix(third) == 0);
+    waiter.join();
+    Require(woke.load() && Value(third) == 0);
+    std::intptr_t fresh = -1;
+    Require(ksem_open_nid_postfix(&fresh, "/shared", OCreat, 0600, 4) == 0 && Value(fresh) == 4 && Value(third) == 0);
+    Require(ksem_close_nid_postfix(second) == 0 && close_nid_postfix(static_cast<int>(third)) == 0);
+    Require(ksem_close_nid_postfix(fresh) == 0 && ksem_unlink_nid_postfix("/shared") == 0);
+}
+
+void NamedPermissions() {
+    std::intptr_t id = -1;
+    Require(ksem_open_nid_postfix(&id, "/locked", OCreat, 0, 1) == 0);
+    Require(Status(static_cast<int>(id)).st_mode == 0100000);
+    std::intptr_t reopened = -1;
+    Require(ksem_open_nid_postfix(&reopened, "/locked", 0, 0, 0) == 0 && Value(reopened) == 1);
+    Require(ksem_close_nid_postfix(reopened) == 0);
+    Require(ksem_unlink_nid_postfix("/locked") == 0);
+    Require(ksem_close_nid_postfix(id) == 0);
+    Require(ksem_open_nid_postfix(&id, "/locked", OCreat, 0, 1) == 0);
+    Require(fchmod_nid_postfix(static_cast<int>(id), 0600) == 0);
+    std::intptr_t other = -1;
+    Require(ksem_open_nid_postfix(&other, "/locked", 0, 0, 0) == 0 && Value(other) == 1);
+    Require(ksem_unlink_nid_postfix("/locked") == 0);
+    Require(ksem_close_nid_postfix(id) == 0 && ksem_close_nid_postfix(other) == 0);
+}
+
+void NamedLimit() {
+    std::intptr_t named = -1;
+    Require(ksem_open_nid_postfix(&named, "/kept", OCreat, 0600, 0) == 0);
+    Require(ksem_close_nid_postfix(named) == 0);
+    std::intptr_t ids[29] = {};
+    for (auto& id : ids) Require(ksem_init_nid_postfix(&id, 0) == 0);
+    std::intptr_t extra = -1;
+    Require(ksem_init_nid_postfix(&extra, 0) == -1 && Error() == Enospc);
+    Require(ksem_open_nid_postfix(&extra, "/another", OCreat, 0600, 0) == -1 && Error() == Enfile);
+    Require(ksem_open_nid_postfix(&named, "/kept", 0, 0600, 0) == 0);
+    Require(ksem_unlink_nid_postfix("/kept") == 0);
+    Require(ksem_init_nid_postfix(&extra, 0) == -1 && Error() == Enospc);
+    Require(ksem_close_nid_postfix(named) == 0);
+    Require(ksem_open_nid_postfix(&named, "/another", OCreat, 0600, 0) == 0);
+    Require(ksem_init_nid_postfix(&extra, 0) == -1 && Error() == Enospc);
+    Require(ksem_close_nid_postfix(named) == 0 && ksem_unlink_nid_postfix("/another") == 0);
+    Require(ksem_init_nid_postfix(&extra, 0) == 0);
+    Require(ksem_destroy_nid_postfix(extra) == 0);
+    for (const auto id : ids) Require(ksem_destroy_nid_postfix(id) == 0);
+}
+
 }
 
 class UnreadablePage {
@@ -500,6 +622,10 @@ int main() {
     Transfers();
     VnodeCalls();
     Limit();
-    std::puts("ksem unnamed semaphores passed");
+    NamedArguments();
+    NamedSharing();
+    NamedPermissions();
+    NamedLimit();
+    std::puts("ksem semaphores passed");
     return 0;
 }
