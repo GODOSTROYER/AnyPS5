@@ -16,7 +16,7 @@ The "Older callable exports" count is updated by editing the pending `feat-icu-u
 
 ### Tested
 Linux x86-64 (Ubuntu 24.04, GCC), Release:
-- `libSceIcu` builds, and its exported NID set is identical before and after (2843 NIDs, from `readelf` on the built `.prx`).
+- `libSceIcu` builds, and its exported NID set is identical before and after, compared as the set of NID-named symbols that `readelf` lists in the built `.prx`.
 - `public_headers` passes (65 tests).
 - `progress.py --module libSceIcu` is unchanged at 409/2766, because the renamed stubs still throw.
 
