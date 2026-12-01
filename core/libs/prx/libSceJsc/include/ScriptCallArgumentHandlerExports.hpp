@@ -46,5 +46,7 @@ void APS5_VABI _ZN10Deprecated25ScriptCallArgumentHandler14appendArgumentEj(Jsc:
 void APS5_VABI _ZN10Deprecated25ScriptCallArgumentHandler14appendArgumentEl(Jsc::ScriptCallAbi::ScriptCallArgumentHandler* self, std::int64_t argument);
 void APS5_VABI _ZN10Deprecated25ScriptCallArgumentHandler14appendArgumentEm(Jsc::ScriptCallAbi::ScriptCallArgumentHandler* self, std::uint64_t argument);
 void APS5_VABI _ZN10Deprecated25ScriptCallArgumentHandler14appendArgumentEx(Jsc::ScriptCallAbi::ScriptCallArgumentHandler* self, std::int64_t argument);
+void* APS5_VABI _ZN10Deprecated25ScriptCallArgumentHandlernwEm(std::size_t size);
+void* APS5_VABI _ZN10Deprecated25ScriptCallArgumentHandlernaEm(std::size_t size);
 
 }
