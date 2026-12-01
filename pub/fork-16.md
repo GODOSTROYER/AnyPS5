@@ -34,7 +34,7 @@ The semantic queries are unaffected: the new maybeNo branches in 78.1 are reache
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64, Release.
 - `ctest --test-dir build -R 'icu|public_headers'`: 178/178 pass. The new tests are:
@@ -42,11 +42,10 @@ Linux x86-64, Release.
   - `guest_icu_normalizer2_impl_queries`: all 11172 Hangul syllables, plus ccc, FCD16 and the inert predicates on NFC and NFKC;
   - `guest_icu_normalizer2_impl_spans`: factories, filtered queries, boundaries, quick checks and FCD cursors.
 - `tools/check_conventions.py` and `tools/debt_fold.py --check` pass.
-- Independent reviews of the code point and span parts found no bugs, and their fixes are included.
-- Overlap: From a `tools/pr_overlap.py --branch` run against upstream `main` 4a7fd1c405: the "Same exports" hits come only from #14144, #14340 and #14443. Those are stale (10,509 commits behind `main`, conflicting with it) and their trees still hold the same placeholders as throwing stubs, so they are base-diff artifacts, not implementations. 15 to 25 PRs could not be compared by the script because they conflict with `main`; a subsequent manual comparison of their removed stubs found no shared removals with these ICU topics. The CMake block was moved the same way. A remaining adjacent stub-deletion conflict with #24363 in `LegacyExports.cpp`/`.hpp` touches different functions. These four ICU topics (Char16Ptr/StringPiece, Hashtable, ResourceTracer/uprv_free and Normalizer2Impl queries) touch neighbouring lines of the same files, so whichever merges later needs a trivial rebase.
+- Overlap: From a `tools/pr_overlap.py --branch` run against upstream `main` 4a7fd1c405: the "Same exports" hits come only from #14144, #14340 and #14443. Those are stale (10,509 commits behind `main`, conflicting with it) and their trees still hold the same placeholders as throwing stubs, so they are base-diff artifacts, not implementations. 15 to 25 PRs could not be compared by the script because they conflict with `main`; a subsequent manual comparison of their removed stubs found no shared removals with these ICU topics. A remaining adjacent stub-deletion conflict with #24363 in `LegacyExports.cpp`/`.hpp` touches different functions. The Hashtable and Normalizer2Impl queries topics touch neighbouring lines of the same files as the other ICU topics (Char16Ptr/StringPiece and ResourceTracer/uprv_free do not conflict with each other), so whichever merges later needs a trivial rebase.
 - Not compared with a console module.
 
-Filing review confirmed that source commit `affb61695cd995dd5e1f474309b7315f2c34cb14` moves the two remaining CMake test blocks without changing their lines. The filing branch additionally restores the ICU notice and pinned source link in `Hangul.cpp` and documents eager guest-range copying in the debt fragment. All 45 new definitions have one matching public declaration, and the new headers are reachable from the umbrella.
+The new headers are reachable from `libSceIcu.hpp`, and each of the 45 new definitions has one public declaration.
 
 ### Checklist
 <!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md -->

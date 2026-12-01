@@ -1,5 +1,7 @@
 ### What
 
+This branch carries the AudioDeviceBuffer vtable-pointer PR's commit; this PR's own change is the last commit. It touches neighbouring stubs in `Export.cpp` with the libwebrtc naming and follow-up PRs, so whichever lands second rebases and recounts the stub-count entry.
+
 Implements three pending libwebrtc exports from the pinned upstream source ([8d78f5de](https://webrtc.googlesource.com/src/+/8d78f5de6c27b2c793039989ea381f1428fb0100), M134). The member lists were compared with upstream M125 and M137 through the webrtc-sdk mirror, using the upstream parents of its `Update to m125` and `Update to m137` commits so that webrtc-sdk's own patches (`RTCConfiguration::enable_any_address_ports`, `AudioDeviceBuffer::IsPlaying`/`IsRecording`) are excluded. Both classes have the same members at all three revisions; the only differences are `absl::optional` becoming `std::optional` and `MediaConfig::stats_timestamp_with_environment_clock`, which was added after M125 in what had been padding.
 
 - `webrtc::PeerConnectionInterface::RTCConfiguration::RTCConfiguration()` (`= default`) writes every member default of `peer_connection_interface.h` and `media_config.h` into a new 368-byte `WebRtcRtcConfiguration`. The model is built from the existing IceServer, CryptoOptions, 40-byte guest string, IPAddress and optional models, and every offset is pinned with a `static_assert`.
@@ -40,7 +42,7 @@ The debt fragment records the inferences that are not measured on a console:
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 
 Linux x86-64, GCC, Release. Built with `-DBUILD_TESTING=ON` and built only the libwebrtc test executables.
@@ -60,7 +62,7 @@ Linux x86-64, GCC, Release. Built with `-DBUILD_TESTING=ON` and built only the l
   - null, unwritable and read-only targets and bad factories throw without calling the factory
 - Updated: `guest_webrtc_audio_device_buffer` storage grows to 384 bytes to fit the 336-byte object.
 - `python3 tools/progress.py --module libwebrtc`: 321/412 on `main` and on the fix PR, 324/412 with this PR (pending 91 to 88).
-- `python3 tools/check_conventions.py`, `python3 tools/debt_fold.py --check` and `python3 tools/pr_overlap.py --branch feat/webrtc-rtc-configuration` pass.
+- `python3 tools/check_conventions.py`, `python3 tools/debt_fold.py --check` and `python3 tools/pr_overlap.py --branch upstream/webrtc-rtc-configuration` pass.
 - No title or homebrew was run.
 
 ### Checklist

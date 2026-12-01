@@ -16,7 +16,7 @@ Implements 26 libSceIcu exports: the ICU 68.2 inline members of `icu_68::Hashtab
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64, Release.
 - `ctest --test-dir build -R icu`: 111/111 passed.
@@ -29,7 +29,7 @@ Linux x86-64, Release.
   - leak tracking through `u_setMemoryFunctions`.
 - `tools/check_conventions.py` and `tools/debt_fold.py --check` pass.
 - Not compared with a console module.
-- From a `tools/pr_overlap.py --branch` run against upstream `main` 4a7fd1c405: the "Same exports" hits come only from #14144, #14340 and #14443. Those are stale (10,509 commits behind `main`, conflicting with it) and their trees still hold the same placeholders as throwing stubs, so they are base-diff artifacts, not implementations. 15 to 25 PRs could not be compared by the script because they conflict with `main`; a subsequent manual comparison of their removed stubs found no shared removals with these ICU topics. After the latest commit moved the CMake block, there are no `CMakeLists.txt` conflicts with the 15 PRs that append to the file's end. These four ICU topics (Char16Ptr/StringPiece, Hashtable, ResourceTracer/uprv_free and Normalizer2Impl queries) touch neighbouring lines of the same files, so whichever merges later needs a trivial rebase.
+- From a `tools/pr_overlap.py --branch` run against upstream `main` 4a7fd1c405: the "Same exports" hits come only from #14144, #14340 and #14443. Those are stale (10,509 commits behind `main`, conflicting with it) and their trees still hold the same placeholders as throwing stubs, so they are base-diff artifacts, not implementations. 15 to 25 PRs could not be compared by the script because they conflict with `main`; a subsequent manual comparison of their removed stubs found no shared removals with these ICU topics. The CMake block is placed so that there are no `CMakeLists.txt` conflicts with the 15 PRs that append to the file's end. The Hashtable and Normalizer2Impl queries topics touch neighbouring lines of the same files as the other ICU topics (Char16Ptr/StringPiece and ResourceTracer/uprv_free do not conflict with each other), so whichever merges later needs a trivial rebase.
 
 ### Checklist
 <!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md -->

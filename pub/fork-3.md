@@ -3,7 +3,7 @@ Implements two libSceJsc exports, `Deprecated::ScriptCallArgumentHandler::operat
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64, Release. The new `TestForbiddenAllocation` case in `jsc_script_call_argument_handler` covers `operator new` with sizes 0 and one object, and `operator new[]` with sizes four objects and `SIZE_MAX`. `ctest --test-dir build -R '^jsc_'`: 30/30 passed. `tools/check_conventions.py` and `tools/debt_fold.py --check` pass. Not compared with a console module. `tools/pr_overlap.py --branch` against all 2,395 open upstream PRs, with upstream `main` at 4a7fd1c405: no overlap. #23801 could not be compared automatically because it conflicts with `main`; a manual check found that it removes neither export.
 

@@ -35,7 +35,7 @@ At every revision the first members are `main_thread_checker_`, `lock_`, the tas
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 
 Linux x86-64, GCC, Release. Built with `-DBUILD_TESTING=ON` and built only the libwebrtc test executables.
@@ -43,7 +43,7 @@ Linux x86-64, GCC, Release. Built with `-DBUILD_TESTING=ON` and built only the l
 - `ctest --test-dir build -R guest_webrtc -j2`: 127/127 passed.
 - `guest_webrtc_audio_device_buffer` now checks that each setter and each start/stop export changes only its own field at the corrected offset, and leaves every other byte, including the vtable pointer, untouched.
 - `python3 tools/progress.py --module libwebrtc` is unchanged at 321/412, because this corrects exports that are already implemented.
-- `python3 tools/check_conventions.py`, `python3 tools/debt_fold.py --check` and `python3 tools/pr_overlap.py --branch fix/webrtc-audio-device-buffer-vptr` pass. The overlap run covered all 2,395 open upstream PRs with upstream `main` at 4a7fd1c405: no overlap with any open pull request.
+- `python3 tools/check_conventions.py`, `python3 tools/debt_fold.py --check` and `python3 tools/pr_overlap.py --branch upstream/webrtc-audio-device-buffer-vptr` pass. The overlap run covered all 2,395 open upstream PRs with upstream `main` at 4a7fd1c405: no overlap with any open pull request.
 - No title or homebrew was run.
 
 ### Checklist

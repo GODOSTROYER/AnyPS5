@@ -5,7 +5,7 @@
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64 (Ubuntu 24.04, GCC), Release: `guest_audiodec_native`, `guest_audiodec_ajm_context` and `guest_audiodec_ajm_context_pointer` pass. New checks:
 - Two MP3 decoders decode the same two frames through `sceAudiodecDecode` and `sceAudiodecDecodeWithPriority`, and the return value, consumed bytes, PCM size, PCM and stream info are identical. A mutation that sends the wrong handle fails this check.

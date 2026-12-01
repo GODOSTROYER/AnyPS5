@@ -28,12 +28,12 @@ Inferred, not measured on a console (all in the debt fragment):
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 
 Ubuntu 24.04, Linux 6.18, GCC 13.3, CMake 3.28, Release build with `-DBUILD_TESTING=ON`: `ctest --test-dir build -R guest_webrtc -j2`: 130/130 passed in 2.4 s (the slowest, `guest_webrtc_thread`, 1.5 s).
 
-A review compiled the real M134 `sigslot.h` against libc++ ABI v1 headers and confirmed every pinned offset (56-byte signal with the list at 16, its size at 32 and the current iterator at 40; 48-byte connection nodes with the slot object at 24; 56-byte `has_slots<>` with `signal_disconnect` at 16, `disconnect_all` at 24 and the sender set at 32); the probe programs (`probe.cc`, `probe2.cc`) can be shared on request. After the licence-comment fix the three new tests were rebuilt and pass (`ctest --test-dir build -R '^guest_webrtc_(network|network_manager_base|async_packet_socket)$'`: 3/3), and `check_conventions.py` and `debt_fold.py --check` pass.
+The pinned offsets were confirmed by compiling M134 `sigslot.h` against libc++ ABI v1 headers.
 
 New host tests, each well under a second:
 
@@ -41,7 +41,7 @@ New host tests, each well under a second:
 - `guest_webrtc_network_manager_base`: every member against a 0xA5-filled image with the tail bytes untouched, the existing exports on the result, both vtables (offset to top, the three existing exports, `__cxa_pure_virtual` in the two pure slots, no-op `Initialize`, `DumpNetworks` and `set_vpn_list`, throwing destructor and list entries), and the host `slot_disconnect` and `slot_duplicate` on game-style connections (all matching nodes erased, the current iterator advanced, duplicates appended with the old emitter and method, duplicating onto the same target throws).
 - `guest_webrtc_async_packet_socket`: the destructor's full call and free order across the callback manager, receivers, four signals, `disconnect_all` and the sender tree; the sender set left empty after its nodes are freed; a `disconnect_all` that empties the set itself; a send in progress, a null manager, malformed receivers, a missing `disconnect_all` and a wrong signal count, each throwing before any call or free; `NotifyPacketReceived` with and without a callback; `CopySocketInformationToPacketInfo` for IPv4, IPv6, unspecified and unknown families with inline, heap and large hostnames, touching only the two fields, and a malformed hostname throwing before the overhead is stored.
 
-`python3 tools/check_conventions.py`, `python3 tools/debt_fold.py --check`, `python3 core/libs/tests/test_public_headers.py --audit-only` and `python3 tools/pr_overlap.py --branch feat/webrtc-packet-socket` pass. The overlap run covered all 2,395 open upstream PRs with upstream `main` at 4a7fd1c405: exit 0, no overlap. `python3 tools/progress.py --module libwebrtc` goes from 321/412 to 326/412 (pending 91 to 86). No title was run.
+`python3 tools/check_conventions.py`, `python3 tools/debt_fold.py --check`, `python3 core/libs/tests/test_public_headers.py --audit-only` and `python3 tools/pr_overlap.py --branch upstream/webrtc-packet-socket` pass. The overlap run covered all 2,395 open upstream PRs with upstream `main` at 4a7fd1c405: exit 0, no overlap. `python3 tools/progress.py --module libwebrtc` goes from 321/412 to 326/412 (pending 91 to 86). No title was run.
 
 ### Checklist
 <!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md -->

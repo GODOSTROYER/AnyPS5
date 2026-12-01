@@ -16,7 +16,7 @@ The "Older callable exports" count is updated by editing the pending `feat-icu-u
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64 (Ubuntu 24.04, GCC), Release:
 - `libSceIcu` builds, and its exported NID set is identical before and after, compared as the set of NID-named symbols that `readelf` lists in the built `.prx`.
@@ -25,7 +25,7 @@ Linux x86-64 (Ubuntu 24.04, GCC), Release:
 
 Merge tests (`git merge-tree --write-tree`):
 - Merges cleanly with the Char16Ptr/StringPiece, Hashtable, ResourceTracer/uprv_free and Normalizer2Impl queries PRs.
-- Against the 35 open upstream PRs touching `LegacyExports.cpp`, it adds conflicts only with #14144, #14340 and #14443 compared with main. Those already conflict with main in 82–181 hunks, sitting 10,502 commits behind, and they only move the affected lines.
+- Against the 35 open upstream PRs touching `LegacyExports.cpp`, it adds conflicts only with #14144, #14340 and #14443 compared with main. Those already conflict with main in 82–181 hunks, sitting 10,509 commits behind, and they only move the affected lines.
 
 Overlap: `tools/pr_overlap.py --branch` on upstream `main` 4a7fd1c405: the "Same exports" hits come only from #14144, #14340 and #14443. Those are stale (10,509 commits behind `main`, conflicting with it) and their trees still hold the same placeholders as throwing stubs, so they are base-diff artifacts, not implementations. 15 to 25 PRs could not be compared because they conflict with `main`. There are no other conflicts.
 

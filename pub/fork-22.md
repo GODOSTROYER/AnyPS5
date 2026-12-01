@@ -1,6 +1,6 @@
 ### What
 
-Stacked on #17 (`chore/webrtc-name-unknown-exports`), which is stacked on #15; this PR's own change is the last commit. Implements eight `libwebrtc` exports whose mangled names (recovered in #17) show short M134 bodies that are identical at M125 and M137:
+Stacked on #17 (`upstream/webrtc-name-unknown-exports`), which is stacked on #<upstream of upstream/webrtc-packet-socket>; this PR's own change is the last commit. Implements eight `libwebrtc` exports whose mangled names (recovered in #17) show short M134 bodies that are identical at M125 and M137:
 
 | Export | NID | Behaviour |
 |---|---|---|
@@ -19,7 +19,7 @@ Code layout: five new files (`src/AudioEncoderReclaim.cpp`, `src/IceCandidateTyp
 
 ABI assumptions, all recorded in `docs/dev/debt/changes/feat-webrtc-named-trivial-exports.md`: `absl::string_view` (= `std::__sce_v2::string_view`) and `rtc::ArrayView` are a pointer followed by a size and trivially copyable, so they travel in two registers. This holds for libc++ and for MSVC/Dinkumware-style libraries, the two candidates for `std::__sce_v2`, and matches how the module's existing code already reads views. The SdpAudioFormat constructors reuse the existing libc++-style map model, with its caveat.
 
-Debt count: the stubs left in `Export.cpp` drop from 77 to 69 (61 named, 8 NID-only). Only one fragment may change that entry, so the count is edited in #17's `chore-webrtc-name-unknown-exports.md`, as #15 and #18498 did with the fragment pending before them.
+Debt count: the stubs left in `Export.cpp` drop from 77 to 69 (61 named, 8 NID-only; 74 to 66 if the RTCConfiguration PR lands first). Only one fragment may change that entry, so the count is edited in #17's `chore-webrtc-name-unknown-exports.md`, as #<upstream of upstream/webrtc-packet-socket> and #18498 did with the fragment pending before them.
 
 Skipped:
 - `ParseSigned` (`uWpaQ5UuMwQ`) and `ParseFloatingPoint<float>` (`IEo8FXYcE8c`) return `std::optional` by value. Whether Sony's `std::__sce_v2::optional<long long>` / `optional<float>` is trivially copyable, and so comes back in RAX:RDX (or packed into RAX for `float`) rather than through a hidden result pointer, can't be pinned: no module binary is available to read the return sequence, and `std::__sce_v2` is not plain libc++ (its `std::string` is 40 bytes). The module already assumes a register-passed `optional<int64_t>` elsewhere, but only as an unverified assumption, so these two stay stubs.
@@ -27,7 +27,7 @@ Skipped:
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Ubuntu 24.04 (x86-64, GCC 13.3), Release with `-DBUILD_TESTING=ON`, on top of #17: `ninja -C build -j3` of the 112 `tests/guest_webrtc_*` targets and `ctest --test-dir build -R guest_webrtc -j3`: 136/136 passed in 1.8 s. The six new tests together take 0.33 s:
 
@@ -40,7 +40,7 @@ Ubuntu 24.04 (x86-64, GCC 13.3), Release with `-DBUILD_TESTING=ON`, on top of #1
 
 `python3 tools/check_conventions.py` (all checks passed), `python3 tools/debt_fold.py --check`, and `python3 core/libs/tests/test_public_headers.py --audit-only` pass. `python3 tools/progress.py --module libwebrtc`: 326/412 (79.13%) before, 334/412 (81.07%) after.
 
-`tools/pr_overlap.py` cannot reach the upstream GitHub API from this session. An offline check of the heads of the 2384 open pull requests (refs fetched 2026-12-01) found 13 that touch `core/libs/prx/libwebrtc`; none implements or renames any of these eight NIDs or names.
+`tools/pr_overlap.py` could not reach the GitHub API; an offline check of the heads of the 2384 open pull requests (refs fetched 2026-12-01) found 13 that touch `core/libs/prx/libwebrtc`; none implements or renames any of these eight NIDs or names.
 
 Not run on a console or with a title.
 

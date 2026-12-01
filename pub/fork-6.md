@@ -7,7 +7,7 @@ Open PR #25121 edits `sceOpusDecCreate` and the same debt entry; this PR doesn't
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64 (Ubuntu 24.04, GCC), Release: `guest_opus_dec`, `guest_opus_dec_variants`, `guest_opus_dec_ctl`, `guest_opus_dec_argument_checks` and `public_headers` pass. Every argument-check assertion moved to the new names. New checks: multistream Initialize null context, two distinct contexts, and those contexts terminating. `progress.py --module libSceOpusDec`: 13/30 → 14/30.
 

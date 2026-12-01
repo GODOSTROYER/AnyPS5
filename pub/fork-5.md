@@ -18,7 +18,7 @@ Still throwing, with reasons in the debt fragments:
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
-Runtime results below were recorded during development. The filing review did not rerun the full build.
+Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64, Release.
 - `ctest --test-dir build -R '^jsc_'`: 35/35 passed. This includes the new `jsc_wtf_json_escape`, `jsc_wtf_atom_string`, `jsc_wtf_text_break`, `jsc_wtf_stack_trace` and `jsc_wtf_temporary_file`, each under 0.05 s.

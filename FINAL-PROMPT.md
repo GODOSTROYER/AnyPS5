@@ -34,13 +34,13 @@ The reviewer is still checking this one. Don't file it until I say it's cleared.
 
 ## Wave 2: stacked, after their parent exists upstream
 The review has cleared `upstream/webrtc-name-unknown-exports` and `upstream/webrtc-named-trivial-exports`; file them in that order, after `upstream/webrtc-packet-socket`. `upstream/webrtc-rtc-configuration` waits until I confirm its review.
-In each body, replace the fork number on the `- [x] Depends on: #N` line with the parent's upstream PR number. Also replace any other mention of that fork number in the body.
+In each body, replace the fork number on the `- [x] Depends on: #N` line with the parent's upstream PR number. Also replace any other mention of that fork number in the body. The fork-22 body has two fork numbers to replace: `#17` with the upstream number of `upstream/webrtc-name-unknown-exports`, and the placeholder `#<upstream of upstream/webrtc-packet-socket>` with the upstream number of `upstream/webrtc-packet-socket` (the `#15` row below is the parent of fork-17, not of fork-22).
 
-| Branch | SHA prefix | Body file | Parent branch | Fork # to replace | Title |
+| Branch | SHA prefix | Body file | Parent branch | Fork # to replace (all in the body) | Title |
 |---|---|---|---|---|---|
 | `upstream/webrtc-rtc-configuration` | `b5e0ac69c8` | `fork-24.md` | `upstream/webrtc-audio-device-buffer-vptr` | `#23` | `feat(libwebrtc): implement RTCConfiguration lifetime and AudioDeviceBuffer constructor` |
 | `upstream/webrtc-name-unknown-exports` | `cefeb2024d` | `fork-17.md` | `upstream/webrtc-packet-socket` | `#15` | `chore(libwebrtc): name 50 exports recovered from their NIDs` |
-| `upstream/webrtc-named-trivial-exports` | `1b4bc138ad` | `fork-22.md` | `upstream/webrtc-name-unknown-exports` | `#17` | `feat(libwebrtc): implement eight exports made simple by their recovered names` |
+| `upstream/webrtc-named-trivial-exports` | `1b4bc138ad` | `fork-22.md` | `upstream/webrtc-name-unknown-exports` | `#17` (upstream number of `upstream/webrtc-name-unknown-exports`) and `#<upstream of upstream/webrtc-packet-socket>` (upstream number of `upstream/webrtc-packet-socket`) | `feat(libwebrtc): implement eight exports made simple by their recovered names` |
 
 Run `python tools/check_conventions.py --title "<title>" --body <file>` on each edited wave 2 body before filing. It must pass.
 
