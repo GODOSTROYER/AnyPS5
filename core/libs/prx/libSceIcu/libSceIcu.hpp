@@ -40,6 +40,8 @@
 #include "ClassIds.hpp"
 #include "Normalizer2Accessors.hpp"
 #include "FilteredNormalizerQueries.hpp"
+#include "Hangul.hpp"
+#include "Normalizer2ImplQueries.hpp"
 #include "CodePoints.hpp"
 #include "Identified.hpp"
 
