@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -158,7 +159,84 @@ void TestClassify() {
     Require(CfiSlowPath::Classify(true, check, check + 0x100000) == Region::Checked, "addresses above __cfi_check are checked");
 }
 
+void TestCache() {
+    using Cached = std::optional<std::uintptr_t>;
+    CfiSlowPath::CheckCache cache;
+    Require(!cache.Find(0x10000, 0, 0), "an empty cache holds no image");
+    cache.Store(0x10000, 0x11000, 0, 0);
+    cache.Store(0x20000, 0, 0, 0);
+    Require(cache.Find(0x10000, 0, 0) == Cached(0x11000), "a stored __cfi_check is found by its image base");
+    Require(cache.Find(0x20000, 0, 0) == Cached(0), "an image without __cfi_check is cached as unchecked");
+    Require(!cache.Find(0x30000, 0, 0), "another image is not cached");
+    Require(!cache.Find(0x10000, 1, 0), "a load clears the cache");
+    Require(!cache.Find(0x20000, 1, 0), "the clear drops every image");
+    cache.Store(0x10000, 0x11000, 1, 0);
+    Require(cache.Find(0x10000, 1, 0) == Cached(0x11000), "a check found under the current counts is stored");
+    Require(!cache.Find(0x10000, 1, 1), "an unload clears the cache");
+    cache.Store(0x10000, 0x12000, 1, 0);
+    Require(!cache.Find(0x10000, 1, 1), "a check found before a later load or unload is not stored");
+}
+
 #ifdef _WIN32
+template<typename TValue>
+TValue* Symbol(HMODULE module, const char* name) {
+    auto* symbol = reinterpret_cast<TValue*>(reinterpret_cast<void*>(GetProcAddress(module, name)));
+    Require(symbol != nullptr, std::string("fixture symbol ") + name);
+    return symbol;
+}
+
+struct Fixture {
+    HMODULE module = nullptr;
+    std::uint64_t* calls = nullptr;
+    std::uint64_t* id = nullptr;
+    void** target = nullptr;
+    void** diag = nullptr;
+    unsigned char* data = nullptr;
+    std::uintptr_t check = 0;
+};
+
+Fixture Open(const char* path) {
+    Fixture fixture;
+    fixture.module = LoadLibraryA(path);
+    Require(fixture.module != nullptr, std::string("the fixture loads: ") + path + " (Windows loader error " + std::to_string(GetLastError()) + ")");
+    fixture.calls = Symbol<std::uint64_t>(fixture.module, "CfiFixtureCalls_nid_no_patch");
+    fixture.id = Symbol<std::uint64_t>(fixture.module, "CfiFixtureId_nid_no_patch");
+    fixture.target = Symbol<void*>(fixture.module, "CfiFixtureTarget_nid_no_patch");
+    fixture.diag = Symbol<void*>(fixture.module, "CfiFixtureDiag_nid_no_patch");
+    fixture.data = Symbol<unsigned char>(fixture.module, "CfiFixtureData_nid_no_patch");
+    fixture.check = reinterpret_cast<std::uintptr_t>(GetProcAddress(fixture.module, "__cfi_check"));
+    Require(fixture.check != 0, "the fixture exports __cfi_check");
+    return fixture;
+}
+
+void TestFixture(const char* path) {
+    auto fixture = Open(path);
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(fixture.module, "test")) == fixture.check, "the export table reader finds the fixture's __cfi_check");
+    Require((reinterpret_cast<std::uintptr_t>(fixture.data) >> CfiSlowPath::PageShift) > (fixture.check >> CfiSlowPath::PageShift),
+        "the fixture's data lies above __cfi_check");
+    for (std::uint64_t round = 1; round <= 2; ++round) {
+        __cfi_slowpath_nid_postfix(0x1122334455667700ull + round, fixture.data);
+        Require(*fixture.calls == round && *fixture.id == 0x1122334455667700ull + round && *fixture.target == fixture.data && *fixture.diag == nullptr,
+            "a target in a module with __cfi_check calls it with the call site type id and the target, cached or not");
+    }
+    int marker = 0;
+    __cfi_slowpath_diag_nid_postfix(7, fixture.data + 1, &marker);
+    Require(*fixture.calls == 3 && *fixture.id == 7 && *fixture.target == fixture.data + 1 && *fixture.diag == &marker,
+        "__cfi_slowpath_diag passes its diagnostic data to __cfi_check");
+    auto* header = reinterpret_cast<void*>(fixture.module);
+    Require(Throws([&] { __cfi_slowpath_nid_postfix(1, header); }), "a target below __cfi_check's page is an invalid region");
+    Require(*fixture.calls == 3, "__cfi_check is not called for an invalid region");
+
+    auto* data = fixture.data;
+    Require(FreeLibrary(fixture.module) != 0, "the fixture unloads");
+    Require(Throws([&] { __cfi_slowpath_nid_postfix(11, data); }), "a target in an unloaded module is an invalid region");
+
+    auto reloaded = Open(path);
+    __cfi_slowpath_nid_postfix(13, reloaded.data);
+    Require(*reloaded.calls == 1 && *reloaded.id == 13 && *reloaded.target == reloaded.data, "a reloaded module is checked through its own __cfi_check");
+    Require(FreeLibrary(reloaded.module) != 0, "the reloaded fixture unloads");
+}
+
 void TestLoadedImages() {
     const HMODULE kernel = GetModuleHandleW(L"kernel32.dll");
     Require(kernel != nullptr, "kernel32 is loaded");
@@ -190,14 +268,22 @@ void TestLoadedImages() {
 
 }
 
-int main() {
+int main(int argc, char** argv) {
+#ifdef _WIN32
+    Require(argc == 2, "usage: guest_kernel_sys_cfi_pe_exports_tests <fixture>");
+#else
+    Require(argc == 1, "usage: guest_kernel_sys_cfi_pe_exports_tests");
+    static_cast<void>(argv);
+#endif
     TestNames();
     TestAliases();
     TestUnchecked();
     TestMalformed();
     TestClassify();
+    TestCache();
 #ifdef _WIN32
     TestLoadedImages();
+    TestFixture(argv[1]);
 #endif
     std::printf("CFI PE export tests passed\n");
     return 0;

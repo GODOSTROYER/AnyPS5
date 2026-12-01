@@ -11,30 +11,26 @@
 #if defined(__linux__)
 #include <dlfcn.h>
 #include <link.h>
-
-#include <map>
-#include <mutex>
+#elif defined(_WIN32)
+#include <atomic>
 #endif
 
 namespace {
 
 #if defined(__linux__) || defined(_WIN32)
-struct Target {
+struct Image {
     bool found = false;
-    std::uintptr_t check = 0;
+    std::uintptr_t base = 0;
+#if defined(__linux__)
+    std::string name;
+#endif
+    unsigned long long adds = 0;
+    unsigned long long subs = 0;
 };
 #endif
 
 #if defined(__linux__)
 using CfiSlowPath::PageShift;
-
-struct Image {
-    bool found = false;
-    std::uintptr_t base = 0;
-    std::string name;
-    unsigned long long adds = 0;
-    unsigned long long subs = 0;
-};
 
 struct Search {
     std::uintptr_t page = 0;
@@ -67,7 +63,7 @@ bool OwnedBy(const void* symbol, std::uintptr_t base) {
     return ::dladdr1(symbol, &info, reinterpret_cast<void**>(&map), RTLD_DL_LINKMAP) != 0 && map != nullptr && map->l_addr == base;
 }
 
-std::uintptr_t ExportedCfiCheck(const Image& image) {
+std::uintptr_t ExportedCfiCheck(const Image& image, const char*) {
     void* handle = ::dlopen(image.name.empty() ? nullptr : image.name.c_str(), RTLD_LAZY | RTLD_NOLOAD);
     if (handle == nullptr) return 0;
     std::uintptr_t found = 0;
@@ -82,52 +78,99 @@ std::uintptr_t ExportedCfiCheck(const Image& image) {
     return found;
 }
 
-std::uintptr_t CachedCfiCheck(const Image& image) {
-    static std::mutex mutex;
-    static std::map<std::uintptr_t, std::uintptr_t> checks;
-    static unsigned long long adds = 0;
-    static unsigned long long subs = 0;
-    {
-        std::lock_guard lock(mutex);
-        if (image.adds != adds || image.subs != subs) {
-            checks.clear();
-            adds = image.adds;
-            subs = image.subs;
-        }
-        const auto cached = checks.find(image.base);
-        if (cached != checks.end()) return cached->second;
-    }
-    const auto check = ExportedCfiCheck(image);
-    std::lock_guard lock(mutex);
-    if (image.adds == adds && image.subs == subs) checks.emplace(image.base, check);
-    return check;
-}
-
-Target Locate(const char*, std::uintptr_t address) {
+Image Locate(std::uintptr_t address) {
     Search search{address >> PageShift, {}};
     ::dl_iterate_phdr(FindImage, &search);
-    return {search.image.found, search.image.found ? CachedCfiCheck(search.image) : 0};
+    return search.image;
 }
 #elif defined(_WIN32)
-Target Locate(const char* caller, std::uintptr_t address) {
+using DllNotification = void (NTAPI*)(ULONG, const void*, void*);
+using RegisterDllNotification = LONG (NTAPI*)(ULONG, DllNotification, void*, void**);
+using UnregisterDllNotification = LONG (NTAPI*)(void*);
+
+constexpr ULONG DllLoaded = 1;
+
+class LoaderEvents {
+public:
+    LoaderEvents() {
+        const HMODULE ntdll = ::GetModuleHandleW(L"ntdll.dll");
+        const auto registerNotification = reinterpret_cast<RegisterDllNotification>(
+            reinterpret_cast<void*>(::GetProcAddress(ntdll, "LdrRegisterDllNotification")));
+        unregisterNotification = reinterpret_cast<UnregisterDllNotification>(
+            reinterpret_cast<void*>(::GetProcAddress(ntdll, "LdrUnregisterDllNotification")));
+        if (registerNotification == nullptr || unregisterNotification == nullptr)
+            throw std::runtime_error("__cfi_slowpath: ntdll has no LdrRegisterDllNotification");
+        const LONG status = registerNotification(0, Notify, this, &cookie);
+        if (status < 0) throw std::runtime_error("__cfi_slowpath: LdrRegisterDllNotification failed with status " + std::to_string(status));
+    }
+
+    ~LoaderEvents() {
+        unregisterNotification(cookie);
+    }
+
+    LoaderEvents(const LoaderEvents&) = delete;
+    LoaderEvents& operator=(const LoaderEvents&) = delete;
+
+    std::atomic<unsigned long long> adds{0};
+    std::atomic<unsigned long long> subs{0};
+
+private:
+    static void NTAPI Notify(ULONG reason, const void*, void* context) {
+        auto& events = *static_cast<LoaderEvents*>(context);
+        if (reason == DllLoaded) ++events.adds;
+        else ++events.subs;
+    }
+
+    UnregisterDllNotification unregisterNotification = nullptr;
+    void* cookie = nullptr;
+};
+
+LoaderEvents& Events() {
+    static LoaderEvents events;
+    return events;
+}
+
+std::uintptr_t ExportedCfiCheck(const Image& image, const char* caller) {
     HMODULE module = nullptr;
-    if (!::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast<LPCWSTR>(address), &module) || module == nullptr) return {};
+    if (!::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast<LPCWSTR>(image.base), &module) || module == nullptr) return 0;
     struct Reference {
         HMODULE module;
         ~Reference() { ::FreeLibrary(module); }
     } reference{module};
-    const CfiSlowPath::PeExports exports(module, caller);
-    return {true, CfiSlowPath::PeCfiCheck(exports)};
+    if (reinterpret_cast<std::uintptr_t>(module) != image.base) return 0;
+    return CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(module, caller));
+}
+
+Image Locate(std::uintptr_t address) {
+    const auto& events = Events();
+    Image image;
+    image.adds = events.adds.load();
+    image.subs = events.subs.load();
+    HMODULE module = nullptr;
+    const DWORD flags = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT;
+    if (!::GetModuleHandleExW(flags, reinterpret_cast<LPCWSTR>(address), &module) || module == nullptr) return image;
+    image.found = true;
+    image.base = reinterpret_cast<std::uintptr_t>(module);
+    return image;
 }
 #endif
 
 #if defined(__linux__) || defined(_WIN32)
+std::uintptr_t CachedCfiCheck(const Image& image, const char* caller) {
+    static CfiSlowPath::CheckCache cache;
+    if (const auto cached = cache.Find(image.base, image.adds, image.subs)) return *cached;
+    const auto check = ExportedCfiCheck(image, caller);
+    cache.Store(image.base, check, image.adds, image.subs);
+    return check;
+}
+
 using CfiCheck = int (APS5_VABI*)(std::uint64_t, void*, void*);
 
 void SlowPath(const char* caller, std::uint64_t callSiteTypeId, void* target, void* diagData) {
     const auto address = reinterpret_cast<std::uintptr_t>(target);
-    const auto image = Locate(caller, address);
-    switch (CfiSlowPath::Classify(image.found, image.check, address)) {
+    const auto image = Locate(address);
+    const auto check = image.found ? CachedCfiCheck(image, caller) : 0;
+    switch (CfiSlowPath::Classify(image.found, check, address)) {
     case CfiSlowPath::Region::Invalid: {
         if (diagData != nullptr) {
             __ubsan_handle_cfi_check_fail_nid_postfix(static_cast<Ubsan::CfiCheckFailData*>(diagData), address, 0);
@@ -140,7 +183,7 @@ void SlowPath(const char* caller, std::uint64_t callSiteTypeId, void* target, vo
     case CfiSlowPath::Region::Unchecked:
         return;
     case CfiSlowPath::Region::Checked:
-        reinterpret_cast<CfiCheck>(image.check)(callSiteTypeId, target, diagData);
+        reinterpret_cast<CfiCheck>(check)(callSiteTypeId, target, diagData);
         return;
     }
 }

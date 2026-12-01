@@ -5,6 +5,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <map>
+#include <mutex>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #ifdef _WIN32
@@ -25,6 +28,32 @@ inline Region Classify(bool found, std::uintptr_t check, std::uintptr_t address)
     if (!found || (check != 0 && (address >> PageShift) < (check >> PageShift))) return Region::Invalid;
     return check == 0 ? Region::Unchecked : Region::Checked;
 }
+
+class CheckCache {
+public:
+    std::optional<std::uintptr_t> Find(std::uintptr_t base, unsigned long long adds, unsigned long long subs) {
+        std::lock_guard lock(mutex);
+        if (adds != loads || subs != unloads) {
+            checks.clear();
+            loads = adds;
+            unloads = subs;
+        }
+        const auto cached = checks.find(base);
+        if (cached == checks.end()) return std::nullopt;
+        return cached->second;
+    }
+
+    void Store(std::uintptr_t base, std::uintptr_t check, unsigned long long adds, unsigned long long subs) {
+        std::lock_guard lock(mutex);
+        if (adds == loads && subs == unloads) checks.emplace(base, check);
+    }
+
+private:
+    std::mutex mutex;
+    std::map<std::uintptr_t, std::uintptr_t> checks;
+    unsigned long long loads = 0;
+    unsigned long long unloads = 0;
+};
 
 namespace Pe {
 
