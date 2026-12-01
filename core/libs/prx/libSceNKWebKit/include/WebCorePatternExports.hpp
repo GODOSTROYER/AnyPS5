@@ -21,15 +21,18 @@ struct LegacyPatternRef {
     ~LegacyPatternRef();
 };
 
-inline void DerefLegacyImage(LegacyImage* image) {
-    const unsigned remaining = image->refCount - 1;
-    if (remaining) {
-        image->refCount = remaining;
-        return;
-    }
-    using DeletingDestructor = void (APS5_VABI*)(LegacyImage* self);
-    reinterpret_cast<DeletingDestructor>(const_cast<void*>(image->vtable[LegacyImageDeletingDestructorSlot]))(image);
 }
+
+extern "C" {
+
+NKWebKit::WebCoreAbi::LegacyPatternRef APS5_VABI _ZN7WebCore7Pattern6createEON3WTF3RefINS_5ImageENS1_13DumbPtrTraitsIS3_EEEEbb(NKWebKit::WebCoreAbi::LegacyImage** tileImage, bool repeatX, bool repeatY);
+void APS5_VABI _ZN7WebCore7Pattern24setPatternSpaceTransformERKNS_15AffineTransformE(NKWebKit::WebCoreAbi::LegacyPattern* self, const WebCore::AffineTransform* patternSpaceTransformation);
+void APS5_VABI _ZN7WebCore7PatternD1Ev(void* self);
+void APS5_VABI _ZN7WebCore7PatternD2Ev(void* self);
+
+}
+
+namespace NKWebKit::WebCoreAbi {
 
 inline void DerefLegacyPattern(LegacyPattern* pattern) {
     const unsigned remaining = pattern->refCount - 1;
@@ -37,21 +40,12 @@ inline void DerefLegacyPattern(LegacyPattern* pattern) {
         pattern->refCount = remaining;
         return;
     }
-    if (pattern->tileImage) DerefLegacyImage(pattern->tileImage);
+    _ZN7WebCore7PatternD1Ev(pattern);
     _ZN3WTF8fastFreeEPv(pattern);
 }
 
 inline LegacyPatternRef::~LegacyPatternRef() {
     if (auto* pattern = std::exchange(ptr, nullptr)) DerefLegacyPattern(pattern);
 }
-
-}
-
-extern "C" {
-
-NKWebKit::WebCoreAbi::LegacyPatternRef APS5_VABI _ZN7WebCore7Pattern6createEON3WTF3RefINS_5ImageENS1_13DumbPtrTraitsIS3_EEEEbb(NKWebKit::WebCoreAbi::LegacyImage** tileImage, bool repeatX, bool repeatY);
-void APS5_VABI _ZN7WebCore7Pattern24setPatternSpaceTransformERKNS_15AffineTransformE(NKWebKit::WebCoreAbi::LegacyPattern* self, const WebCore::AffineTransform* patternSpaceTransformation);
-void APS5_VABI _ZN7WebCore7PatternD1Ev(NKWebKit::WebCoreAbi::Pattern* self);
-void APS5_VABI _ZN7WebCore7PatternD2Ev(NKWebKit::WebCoreAbi::Pattern* self);
 
 }

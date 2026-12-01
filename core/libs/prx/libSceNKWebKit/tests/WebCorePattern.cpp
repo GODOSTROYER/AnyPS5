@@ -6,6 +6,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <stdexcept>
+#include <thread>
+#include <utility>
+#include <vector>
 
 using NKWebKit::WebCoreAbi::ImageBufferHeader;
 using NKWebKit::WebCoreAbi::LegacyImage;
@@ -91,6 +94,64 @@ static void TestLegacyCreate() {
         Require(pattern.ptr->tileImage == nullptr);
     }
     Require(ThrowsInvalidArgument([] { const LegacyPatternRef pattern = Create(nullptr, true, true); }));
+}
+
+static LegacyPattern* CreateLegacy(LegacyImage* image, bool repeatX, bool repeatY) {
+    LegacyImage* tile = image;
+    LegacyPatternRef pattern = Create(&tile, repeatX, repeatY);
+    Require(tile == nullptr);
+    return std::exchange(pattern.ptr, nullptr);
+}
+
+static void TestLegacyCreateThenDestructor() {
+    const int deletedBefore = deletedImages;
+    LegacyImage image{imageVtable, 3};
+    LegacyPattern* first = CreateLegacy(&image, true, true);
+    _ZN7WebCore7PatternD1Ev(first);
+    _ZN3WTF8fastFreeEPv(first);
+    Require(image.refCount == 2 && deletedImages == deletedBefore);
+
+    LegacyPattern* second = CreateLegacy(&image, false, true);
+    _ZN7WebCore7PatternD2Ev(second);
+    _ZN3WTF8fastFreeEPv(second);
+    Require(image.refCount == 1 && deletedImages == deletedBefore);
+
+    LegacyPattern* last = CreateLegacy(&image, true, false);
+    _ZN7WebCore7PatternD1Ev(last);
+    _ZN3WTF8fastFreeEPv(last);
+    Require(image.refCount == 1 && deletedImages == deletedBefore + 1 && lastDeleted == &image);
+
+    LegacyPattern* empty = CreateLegacy(nullptr, false, false);
+    _ZN7WebCore7PatternD1Ev(empty);
+    _ZN3WTF8fastFreeEPv(empty);
+
+    LegacyImage noDestructor{nullptr, 1};
+    LegacyPattern* invalid = CreateLegacy(&noDestructor, true, true);
+    Require(ThrowsInvalidArgument([&] { _ZN7WebCore7PatternD1Ev(invalid); }));
+    Require(noDestructor.refCount == 1);
+    noDestructor.refCount = 2;
+    _ZN7WebCore7PatternD1Ev(invalid);
+    _ZN3WTF8fastFreeEPv(invalid);
+    Require(noDestructor.refCount == 1);
+}
+
+static void TestLegacyPatternsAcrossThreads() {
+    constexpr int ThreadCount = 4;
+    constexpr int Iterations = 500;
+    std::vector<LegacyImage> images(ThreadCount, LegacyImage{imageVtable, 1});
+    std::vector<std::thread> threads;
+    for (int t = 0; t < ThreadCount; ++t) {
+        threads.emplace_back([&images, t] {
+            for (int i = 0; i < Iterations; ++i) {
+                LegacyPattern* pattern = CreateLegacy(&images[t], true, false);
+                images[t].refCount += 1;
+                _ZN7WebCore7PatternD1Ev(pattern);
+                _ZN3WTF8fastFreeEPv(pattern);
+            }
+        });
+    }
+    for (std::thread& thread : threads) thread.join();
+    for (const LegacyImage& image : images) Require(image.refCount == 1);
 }
 
 static Pattern MakePattern(std::uint8_t index, std::uint64_t storage) {
@@ -184,6 +245,8 @@ static void TestVariantShapes() {
 
 int main() {
     TestLegacyCreate();
+    TestLegacyCreateThenDestructor();
+    TestLegacyPatternsAcrossThreads();
     TestNativeImage();
     TestImageBuffer();
     TestVariantShapes();

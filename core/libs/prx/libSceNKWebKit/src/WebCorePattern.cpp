@@ -52,6 +52,27 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
  */
 
+// Derived from https://github.com/WebKit/WebKit/blob/c55364d53f971f63a709976f168d932d558b8909/Source/WTF/wtf/RefCounted.h
+/*
+ * Copyright (C) 2006, 2007, 2008, 2009, 2010, 2013 Apple Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public License
+ * along with this library; see the file COPYING.LIB.  If not, write to
+ * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+ * Boston, MA 02110-1301, USA.
+ *
+ */
+
 #include "prx/libSceNKWebKit/include/WebCorePatternExports.hpp"
 #include "prx/libSceNKWebKit/include/WtfExports.hpp"
 #include "prx/libSceNKWebKit/include/WtfParkingLotExports.hpp"
@@ -62,9 +83,11 @@
 
 #include <atomic>
 #include <cstdint>
+#include <mutex>
 #include <new>
 #include <stdexcept>
 #include <string>
+#include <unordered_set>
 #include <utility>
 
 namespace {
@@ -76,6 +99,7 @@ using NKWebKit::WebCoreAbi::kSourceImageImageBufferIndex;
 using NKWebKit::WebCoreAbi::kSourceImageNativeImageIndex;
 using NKWebKit::WebCoreAbi::kSourceImageValuelessIndex;
 using NKWebKit::WebCoreAbi::LegacyImage;
+using NKWebKit::WebCoreAbi::LegacyImageDeletingDestructorSlot;
 using NKWebKit::WebCoreAbi::LegacyPattern;
 using NKWebKit::WebCoreAbi::LegacyPatternRef;
 using NKWebKit::WebCoreAbi::Pattern;
@@ -180,6 +204,58 @@ void DestroyPattern(Pattern& pattern) {
     DestroyVariant(tileImage.imageVariant);
 }
 
+struct LegacyPatternRegistry {
+    std::mutex mutex;
+    std::unordered_set<const void*> patterns;
+};
+
+LegacyPatternRegistry& LegacyPatterns() {
+    static auto* const registry = new LegacyPatternRegistry;
+    return *registry;
+}
+
+void RecordLegacyPattern(const LegacyPattern* pattern) {
+    LegacyPatternRegistry& registry = LegacyPatterns();
+    const std::lock_guard lock(registry.mutex);
+    registry.patterns.insert(pattern);
+}
+
+void CheckLegacyImage(const LegacyImage* image) {
+    if (!image) return;
+    if (!image->refCount) throw std::invalid_argument("WebCore::Pattern::~Pattern: WebCore::Image with a zero reference count");
+    if (image->refCount == 1 && (!image->vtable || !image->vtable[LegacyImageDeletingDestructorSlot]))
+        throw std::invalid_argument("WebCore::Pattern::~Pattern: WebCore::Image has no deleting destructor");
+}
+
+bool TakeLegacyPattern(const LegacyPattern* pattern) {
+    LegacyPatternRegistry& registry = LegacyPatterns();
+    const std::lock_guard lock(registry.mutex);
+    const auto entry = registry.patterns.find(pattern);
+    if (entry == registry.patterns.end()) return false;
+    CheckLegacyImage(pattern->tileImage);
+    registry.patterns.erase(entry);
+    return true;
+}
+
+void DerefLegacyImage(LegacyImage* image) {
+    if (!image) return;
+    if (image->refCount != 1) {
+        --image->refCount;
+        return;
+    }
+    CallDeletingDestructor(image, image->vtable, LegacyImageDeletingDestructorSlot, "WebCore::Image");
+}
+
+void Destroy(void* self) {
+    if (!self) throw std::invalid_argument("WebCore::Pattern::~Pattern: null this");
+    auto* legacyPattern = static_cast<LegacyPattern*>(self);
+    if (TakeLegacyPattern(legacyPattern)) {
+        DerefLegacyImage(legacyPattern->tileImage);
+        return;
+    }
+    DestroyPattern(*static_cast<Pattern*>(self));
+}
+
 }
 
 extern "C" {
@@ -187,6 +263,12 @@ extern "C" {
 LegacyPatternRef APS5_VABI _ZN7WebCore7Pattern6createEON3WTF3RefINS_5ImageENS1_13DumbPtrTraitsIS3_EEEEbb(LegacyImage** tileImage, bool repeatX, bool repeatY) {
     LegacyImage*& image = Checked(tileImage, "create", "WTF::Ref<WebCore::Image>");
     auto* pattern = static_cast<LegacyPattern*>(_ZN3WTF10fastMallocEm(sizeof(LegacyPattern)));
+    try {
+        RecordLegacyPattern(pattern);
+    } catch (...) {
+        _ZN3WTF8fastFreeEPv(pattern);
+        throw;
+    }
     new (pattern) LegacyPattern{};
     pattern->refCount = 1;
     pattern->tileImage = std::exchange(image, nullptr);
@@ -201,12 +283,12 @@ void APS5_VABI _ZN7WebCore7Pattern24setPatternSpaceTransformERKNS_15AffineTransf
     pattern.patternSpaceTransformation = Checked(patternSpaceTransformation, "setPatternSpaceTransform", "AffineTransform");
 }
 
-void APS5_VABI _ZN7WebCore7PatternD1Ev(Pattern* self) {
-    DestroyPattern(Checked(self, "~Pattern", "this"));
+void APS5_VABI _ZN7WebCore7PatternD1Ev(void* self) {
+    Destroy(self);
 }
 
-void APS5_VABI _ZN7WebCore7PatternD2Ev(Pattern* self) {
-    DestroyPattern(Checked(self, "~Pattern", "this"));
+void APS5_VABI _ZN7WebCore7PatternD2Ev(void* self) {
+    Destroy(self);
 }
 
 }
