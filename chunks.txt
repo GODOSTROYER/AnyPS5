@@ -1,0 +1,1205 @@
+## A1 Normalizer2Impl code-point queries + Hangul [A] (22)
+  icu_68::Hangul::decompose(int, char16_t*)  [LegacyExports.cpp:844] NID=3vTFnRNfm3g sym=_ZN6icu_686Hangul9decomposeEiPDs
+  icu_68::Hangul::getRawDecomposition(int, char16_t*)  [LegacyExports.cpp:7878] NID=q9h1hIyWddg sym=_ZN6icu_686Hangul19getRawDecompositionEiPDs
+  icu_68::Hangul::isHangul(int)  [LegacyExports.cpp:7312] NID=mJCcORDh770 sym=_ZN6icu_686Hangul8isHangulEi
+  icu_68::Hangul::isHangulLV(int)  [LegacyExports.cpp:2007] NID=Bfv9xhnKHpc sym=_ZN6icu_686Hangul10isHangulLVEi
+  icu_68::Hangul::isJamo(int)  [LegacyExports.cpp:1761] NID=AATyPI2mYE0 sym=_ZN6icu_686Hangul6isJamoEi
+  icu_68::Hangul::isJamoL(int)  [LegacyExports.cpp:8028] NID=rPxOsbwzIkI sym=_ZN6icu_686Hangul7isJamoLEi
+  icu_68::Hangul::isJamoT(int)  [LegacyExports.cpp:8571] NID=vG8EIliqpe8 sym=_ZN6icu_686Hangul7isJamoTEi
+  icu_68::Hangul::isJamoV(int)  [LegacyExports.cpp:6128] NID=eO9itAaSY5A sym=_ZN6icu_686Hangul7isJamoVEi
+  icu_68::Normalizer2Impl::getCCFromYesOrMaybeCP(int) const  [LegacyExports.cpp:1350] NID=7Kxay85raLs sym=_ZNK6icu_6815Normalizer2Impl21getCCFromYesOrMaybeCPEi
+  icu_68::Normalizer2Impl::getCanonValue(int) const  [LegacyExports.cpp:4760]
+  icu_68::Normalizer2Impl::getFCD16(int) const  [LegacyExports.cpp:1440] NID=82gGpLMB0cI sym=_ZNK6icu_6815Normalizer2Impl8getFCD16Ei
+  icu_68::Normalizer2Impl::getFCD16FromNormData(int) const  [LegacyExports.cpp:1649]
+  icu_68::Normalizer2Impl::getNorm16(int) const  [LegacyExports.cpp:30] NID=++DD8eRY6mw sym=_ZNK6icu_6815Normalizer2Impl9getNorm16Ei
+  icu_68::Normalizer2Impl::getRawNorm16(int) const  [LegacyExports.cpp:1483] NID=8SDSnWjCMB8 sym=_ZNK6icu_6815Normalizer2Impl12getRawNorm16Ei
+  icu_68::Normalizer2Impl::hangulLVT() const  [LegacyExports.cpp:1657] NID=9Ng5mQNCtBY sym=_ZNK6icu_6815Normalizer2Impl9hangulLVTEv
+  icu_68::Normalizer2Impl::hasFCDBoundaryAfter(int) const  [LegacyExports.cpp:3622] NID=MG-v0P-a1MM sym=_ZNK6icu_6815Normalizer2Impl19hasFCDBoundaryAfterEi
+  icu_68::Normalizer2Impl::hasFCDBoundaryBefore(int) const  [LegacyExports.cpp:730] NID=38A9UlubjGw sym=_ZNK6icu_6815Normalizer2Impl20hasFCDBoundaryBeforeEi
+  icu_68::Normalizer2Impl::isCanonSegmentStarter(int) const  [LegacyExports.cpp:1766]
+  icu_68::Normalizer2Impl::isCompInert(int, signed char) const  [LegacyExports.cpp:6488] NID=gqDyuDxmt+c sym=_ZNK6icu_6815Normalizer2Impl11isCompInertEia
+  icu_68::Normalizer2Impl::isDecompInert(int) const  [LegacyExports.cpp:2959] NID=Hn+eP-10c44 sym=_ZNK6icu_6815Normalizer2Impl13isDecompInertEi
+  icu_68::Normalizer2Impl::isFCDInert(int) const  [LegacyExports.cpp:6234] NID=fEZxDVV5vS4 sym=_ZNK6icu_6815Normalizer2Impl10isFCDInertEi
+  icu_68::Normalizer2Impl::singleLeadMightHaveNonZeroFCD16(int) const  [LegacyExports.cpp:8737] NID=wR3MAUetM9M sym=_ZNK6icu_6815Normalizer2Impl31singleLeadMightHaveNonZeroFCD16Ei
+## A2 Normalizer2Impl UTF-16/UTF-8 range queries + normalizer factories [A] (22)
+  icu_68::FilteredNormalizer2::getCombiningClass(int) const  [LegacyExports.cpp:5767]
+  icu_68::FilteredNormalizer2::hasBoundaryAfter(int) const  [LegacyExports.cpp:3481]
+  icu_68::FilteredNormalizer2::isNormalizedUTF8(icu_68::StringPiece, UErrorCode&) const  [LegacyExports.cpp:5090]
+  icu_68::Normalizer2::getInstance(char const*, char const*, UNormalization2Mode, UErrorCode&)  [LegacyExports.cpp:2307]
+  icu_68::Normalizer2::getNFKCInstance(UErrorCode&)  [LegacyExports.cpp:3864]
+  icu_68::Normalizer2::getNFKDInstance(UErrorCode&)  [LegacyExports.cpp:5572]
+  icu_68::Normalizer2Factory::getFCCInstance(UErrorCode&)  [LegacyExports.cpp:3348]
+  icu_68::Normalizer2Factory::getFCDInstance(UErrorCode&)  [LegacyExports.cpp:2042]
+  icu_68::Normalizer2Factory::getNFCImpl(UErrorCode&)  [LegacyExports.cpp:1637]
+  icu_68::Normalizer2Impl::composeQuickCheck(char16_t const*, char16_t const*, signed char, UNormalizationCheckResult*) const  [LegacyExports.cpp:3979]
+  icu_68::Normalizer2Impl::findNextCompBoundary(char16_t const*, char16_t const*, signed char) const  [LegacyExports.cpp:404]
+  icu_68::Normalizer2Impl::findNextFCDBoundary(char16_t const*, char16_t const*) const  [LegacyExports.cpp:2250]
+  icu_68::Normalizer2Impl::findPreviousCompBoundary(char16_t const*, char16_t const*, signed char) const  [LegacyExports.cpp:5852]
+  icu_68::Normalizer2Impl::findPreviousFCDBoundary(char16_t const*, char16_t const*) const  [LegacyExports.cpp:3967]
+  icu_68::Normalizer2Impl::getPreviousTrailCC(char16_t const*, char16_t const*) const  [LegacyExports.cpp:784]
+  icu_68::Normalizer2Impl::getPreviousTrailCC(unsigned char const*, unsigned char const*) const  [LegacyExports.cpp:8915]
+  icu_68::Normalizer2Impl::hasCompBoundaryAfter(char16_t const*, char16_t const*, signed char) const  [LegacyExports.cpp:2067]
+  icu_68::Normalizer2Impl::hasCompBoundaryAfter(unsigned char const*, unsigned char const*, signed char) const  [LegacyExports.cpp:7707]
+  icu_68::Normalizer2Impl::hasCompBoundaryBefore(char16_t const*, char16_t const*) const  [LegacyExports.cpp:8863]
+  icu_68::Normalizer2Impl::hasCompBoundaryBefore(unsigned char const*, unsigned char const*) const  [LegacyExports.cpp:9126]
+  icu_68::Normalizer2Impl::nextFCD16(char16_t const*&, char16_t const*) const  [LegacyExports.cpp:2892] NID=HAuBG+Yzjus sym=_ZNK6icu_6815Normalizer2Impl9nextFCD16ERPKDsS2_
+  icu_68::Normalizer2Impl::previousFCD16(char16_t const*, char16_t const*&) const  [LegacyExports.cpp:1506] NID=8aU3NyhPctc sym=_ZNK6icu_6815Normalizer2Impl13previousFCD16EPKDsRS2_
+## A3 Char16Ptr/ConstChar16Ptr/StringPiece inline [A] (33)
+  icu_68::Char16Ptr::Char16Ptr(char16_t*)  [LegacyExports.cpp:3689] NID=N-TkAdsDzsE sym=_ZN6icu_689Char16PtrC2EPDs
+  icu_68::Char16Ptr::Char16Ptr(char16_t*)  [LegacyExports.cpp:4935] NID=VZrw4AgQkn0 sym=_ZN6icu_689Char16PtrC1EPDs
+  icu_68::Char16Ptr::Char16Ptr(decltype(nullptr))  [LegacyExports.cpp:5128] NID=X88JXOmaenc sym=_ZN6icu_689Char16PtrC1EDn
+  icu_68::Char16Ptr::Char16Ptr(decltype(nullptr))  [LegacyExports.cpp:8301] NID=tF+U1Hj7iZM sym=_ZN6icu_689Char16PtrC2EDn
+  icu_68::Char16Ptr::Char16Ptr(unsigned short*)  [LegacyExports.cpp:3983] NID=PLZ-4VHBXKs sym=_ZN6icu_689Char16PtrC1EPt
+  icu_68::Char16Ptr::Char16Ptr(unsigned short*)  [LegacyExports.cpp:7715] NID=p0Bb5fo1gx8 sym=_ZN6icu_689Char16PtrC2EPt
+  icu_68::Char16Ptr::get() const  [LegacyExports.cpp:716] NID=31HKveo6ZNc sym=_ZNK6icu_689Char16Ptr3getEv
+  icu_68::Char16Ptr::operator char16_t*() const  [LegacyExports.cpp:4755] NID=U4pmG6z6WyQ sym=_ZNK6icu_689Char16PtrcvPDsEv
+  icu_68::Char16Ptr::~Char16Ptr()  [LegacyExports.cpp:6110] NID=eG3TTN63xt8 sym=_ZN6icu_689Char16PtrD1Ev
+  icu_68::Char16Ptr::~Char16Ptr()  [LegacyExports.cpp:6465] NID=gjZlhVBy6mg sym=_ZN6icu_689Char16PtrD2Ev
+  icu_68::ConstChar16Ptr::ConstChar16Ptr(char16_t const*)  [LegacyExports.cpp:3827] NID=OCWP8GdBkA0 sym=_ZN6icu_6814ConstChar16PtrC2EPKDs
+  icu_68::ConstChar16Ptr::ConstChar16Ptr(char16_t const*)  [LegacyExports.cpp:4910] NID=VMWgNeCyEtQ sym=_ZN6icu_6814ConstChar16PtrC1EPKDs
+  icu_68::ConstChar16Ptr::ConstChar16Ptr(decltype(nullptr))  [LegacyExports.cpp:6635] NID=hkPuxPeBvRM sym=_ZN6icu_6814ConstChar16PtrC1EDn
+  icu_68::ConstChar16Ptr::ConstChar16Ptr(decltype(nullptr))  [LegacyExports.cpp:7251] NID=m-KXH7hf4ME sym=_ZN6icu_6814ConstChar16PtrC2EDn
+  icu_68::ConstChar16Ptr::ConstChar16Ptr(unsigned short const*)  [LegacyExports.cpp:4156] NID=QDhlB11wVSk sym=_ZN6icu_6814ConstChar16PtrC2EPKt
+  icu_68::ConstChar16Ptr::ConstChar16Ptr(unsigned short const*)  [LegacyExports.cpp:4864] NID=UzhfWiLVNTg sym=_ZN6icu_6814ConstChar16PtrC1EPKt
+  icu_68::ConstChar16Ptr::get() const  [LegacyExports.cpp:1941] NID=BMGP+0SSwsw sym=_ZNK6icu_6814ConstChar16Ptr3getEv
+  icu_68::ConstChar16Ptr::operator char16_t const*() const  [LegacyExports.cpp:5618] NID=azmprWFOXT4 sym=_ZNK6icu_6814ConstChar16PtrcvPKDsEv
+  icu_68::ConstChar16Ptr::~ConstChar16Ptr()  [LegacyExports.cpp:8061] NID=rleKF2T+tSs sym=_ZN6icu_6814ConstChar16PtrD2Ev
+  icu_68::ConstChar16Ptr::~ConstChar16Ptr()  [LegacyExports.cpp:8601] NID=vQ2tKAFtwnw sym=_ZN6icu_6814ConstChar16PtrD1Ev
+  icu_68::StringPiece::StringPiece()  [LegacyExports.cpp:5233] NID=XlTthkPHamM sym=_ZN6icu_6811StringPieceC1Ev
+  icu_68::StringPiece::StringPiece()  [LegacyExports.cpp:7287] NID=m9xuHynWoMI sym=_ZN6icu_6811StringPieceC2Ev
+  icu_68::StringPiece::StringPiece(char const*, int)  [LegacyExports.cpp:1050] NID=5UYbef67h-o sym=_ZN6icu_6811StringPieceC2EPKci
+  icu_68::StringPiece::StringPiece(char const*, int)  [LegacyExports.cpp:7103] NID=knTLx66tdGw sym=_ZN6icu_6811StringPieceC1EPKci
+  icu_68::StringPiece::StringPiece(decltype(nullptr))  [LegacyExports.cpp:197] NID=-8vX2t8cKRw sym=_ZN6icu_6811StringPieceC2EDn
+  icu_68::StringPiece::StringPiece(decltype(nullptr))  [LegacyExports.cpp:9301] NID=zvP6iihpPvk sym=_ZN6icu_6811StringPieceC1EDn
+  icu_68::StringPiece::clear()  [LegacyExports.cpp:2364] NID=DoOfWIzlOxA sym=_ZN6icu_6811StringPiece5clearEv
+  icu_68::StringPiece::data() const  [LegacyExports.cpp:1604] NID=99itJwBBSz0 sym=_ZNK6icu_6811StringPiece4dataEv
+  icu_68::StringPiece::length() const  [LegacyExports.cpp:800] NID=3Ty3zLmTy6E sym=_ZNK6icu_6811StringPiece6lengthEv
+  icu_68::StringPiece::remove_prefix(int)  [LegacyExports.cpp:5815] NID=cDpdouY0XmU sym=_ZN6icu_6811StringPiece13remove_prefixEi
+  icu_68::StringPiece::set(char const*, int)  [LegacyExports.cpp:1132] NID=5yoxeYXrdUE sym=_ZN6icu_6811StringPiece3setEPKci
+  icu_68::StringPiece::size() const  [LegacyExports.cpp:6728] NID=iRoy3qT+RDw sym=_ZNK6icu_6811StringPiece4sizeEv
+  icu_68::StringPiece::substr(int, int) const  [LegacyExports.cpp:2002] NID=BegIPDqtqKE sym=_ZNK6icu_6811StringPiece6substrEii
+## A4 Hashtable inline over guest UHashtable [A] (25)
+  icu_68::Hashtable::Hashtable()  [LegacyExports.cpp:6189] NID=et+mwnPvIuo sym=_ZN6icu_689HashtableC2Ev
+  icu_68::Hashtable::Hashtable()  [LegacyExports.cpp:8828] NID=xIlJnQmf360 sym=_ZN6icu_689HashtableC1Ev
+  icu_68::Hashtable::Hashtable(UErrorCode&)  [LegacyExports.cpp:3382] NID=Kos3ziZAkOs sym=_ZN6icu_689HashtableC1ER10UErrorCode
+  icu_68::Hashtable::Hashtable(UErrorCode&)  [LegacyExports.cpp:7459] NID=n9vuh0BbMNM sym=_ZN6icu_689HashtableC2ER10UErrorCode
+  icu_68::Hashtable::Hashtable(signed char (*)(UElement, UElement), signed char (*)(UElement, UElement), UErrorCode&)  [LegacyExports.cpp:7868] NID=q6dkQwjI3e4 sym=_ZN6icu_689HashtableC2EPFa8UElementS1_ES3_R10UErrorCode
+  icu_68::Hashtable::Hashtable(signed char, UErrorCode&)  [LegacyExports.cpp:597] NID=2BbwkVOovdE sym=_ZN6icu_689HashtableC2EaR10UErrorCode
+  icu_68::Hashtable::Hashtable(signed char, UErrorCode&)  [LegacyExports.cpp:7977] NID=r-f6QCLZd44 sym=_ZN6icu_689HashtableC1EaR10UErrorCode
+  icu_68::Hashtable::Hashtable(signed char, int, UErrorCode&)  [LegacyExports.cpp:2607] NID=FSNu0u7QyRY sym=_ZN6icu_689HashtableC2EaiR10UErrorCode
+  icu_68::Hashtable::Hashtable(signed char, int, UErrorCode&)  [LegacyExports.cpp:3330] NID=KK7uwBYGCVA sym=_ZN6icu_689HashtableC1EaiR10UErrorCode
+  icu_68::Hashtable::count() const  [LegacyExports.cpp:4682] NID=TZ96eGr55CM sym=_ZNK6icu_689Hashtable5countEv
+  icu_68::Hashtable::equals(icu_68::Hashtable const&) const  [LegacyExports.cpp:9087] NID=yXIXf6YY3S8 sym=_ZNK6icu_689Hashtable6equalsERKS0_
+  icu_68::Hashtable::find(icu_68::UnicodeString const&) const  [LegacyExports.cpp:6133] NID=eVEtag9hF48 sym=_ZNK6icu_689Hashtable4findERKNS_13UnicodeStringE
+  icu_68::Hashtable::get(icu_68::UnicodeString const&) const  [LegacyExports.cpp:7360] NID=mdtYM8TgyW8 sym=_ZNK6icu_689Hashtable3getERKNS_13UnicodeStringE
+  icu_68::Hashtable::geti(icu_68::UnicodeString const&) const  [LegacyExports.cpp:487] NID=1LicYZSc3Q8 sym=_ZNK6icu_689Hashtable4getiERKNS_13UnicodeStringE
+  icu_68::Hashtable::init(int (*)(UElement), signed char (*)(UElement, UElement), signed char (*)(UElement, UElement), UErrorCode&)  [LegacyExports.cpp:126] NID=+nYb6g2zJHw sym=_ZN6icu_689Hashtable4initEPFi8UElementEPFaS1_S1_ES5_R10UErrorCode
+  icu_68::Hashtable::initSize(int (*)(UElement), signed char (*)(UElement, UElement), signed char (*)(UElement, UElement), int, UErrorCode&)  [LegacyExports.cpp:6211] NID=f3JhVGEqIg4 sym=_ZN6icu_689Hashtable8initSizeEPFi8UElementEPFaS1_S1_ES5_iR10UErrorCode
+  icu_68::Hashtable::nextElement(int&) const  [LegacyExports.cpp:6216] NID=f41fHpibqds sym=_ZNK6icu_689Hashtable11nextElementERi
+  icu_68::Hashtable::remove(icu_68::UnicodeString const&)  [LegacyExports.cpp:6954] NID=jMHXk7GsPMc sym=_ZN6icu_689Hashtable6removeERKNS_13UnicodeStringE
+  icu_68::Hashtable::removeAll()  [LegacyExports.cpp:8858] NID=xOWFCWYRUr4 sym=_ZN6icu_689Hashtable9removeAllEv
+  icu_68::Hashtable::removei(icu_68::UnicodeString const&)  [LegacyExports.cpp:4245] NID=QryKIm1pddE sym=_ZN6icu_689Hashtable7removeiERKNS_13UnicodeStringE
+  icu_68::Hashtable::setKeyComparator(signed char (*)(UElement, UElement))  [LegacyExports.cpp:7587] NID=nzyF18FmY94 sym=_ZN6icu_689Hashtable16setKeyComparatorEPFa8UElementS1_E
+  icu_68::Hashtable::setValueComparator(signed char (*)(UElement, UElement))  [LegacyExports.cpp:5820] NID=cF8dbaDCzuc sym=_ZN6icu_689Hashtable18setValueComparatorEPFa8UElementS1_E
+  icu_68::Hashtable::setValueDeleter(void (*)(void*))  [LegacyExports.cpp:4901] NID=VD5o6kIMIEY sym=_ZN6icu_689Hashtable15setValueDeleterEPFvPvE
+  icu_68::Hashtable::~Hashtable()  [LegacyExports.cpp:1977] NID=BVS3-N8Xakw sym=_ZN6icu_689HashtableD2Ev
+  icu_68::Hashtable::~Hashtable()  [LegacyExports.cpp:5005] NID=WJiWy3g2SOg sym=_ZN6icu_689HashtableD1Ev
+## A5 ResourceTracer no-ops + uprv_free + utrie_swap [A] (16)
+  icu_68::ResourceTracer::ResourceTracer()  [LegacyExports.cpp:579] NID=1w4mtKgopd0 sym=_ZN6icu_6814ResourceTracerC1Ev
+  icu_68::ResourceTracer::ResourceTracer()  [LegacyExports.cpp:2311] NID=DRqTDtjF-YY sym=_ZN6icu_6814ResourceTracerC2Ev
+  icu_68::ResourceTracer::ResourceTracer(icu_68::ResourceTracer const&, char const*)  [LegacyExports.cpp:3364] NID=KaAs04Omkgg sym=_ZN6icu_6814ResourceTracerC1ERKS0_PKc
+  icu_68::ResourceTracer::ResourceTracer(icu_68::ResourceTracer const&, char const*)  [LegacyExports.cpp:7387] NID=mnKq6wtnV9c sym=_ZN6icu_6814ResourceTracerC2ERKS0_PKc
+  icu_68::ResourceTracer::ResourceTracer(icu_68::ResourceTracer const&, int)  [LegacyExports.cpp:6260] NID=fUvoA5dXReA sym=_ZN6icu_6814ResourceTracerC2ERKS0_i
+  icu_68::ResourceTracer::ResourceTracer(void const*)  [LegacyExports.cpp:3369] NID=KfkJGR3kv5Y sym=_ZN6icu_6814ResourceTracerC2EPKv
+  icu_68::ResourceTracer::ResourceTracer(void const*)  [LegacyExports.cpp:8151] NID=sQCJorTXRiM sym=_ZN6icu_6814ResourceTracerC1EPKv
+  icu_68::ResourceTracer::ResourceTracer(void const*, char const*)  [LegacyExports.cpp:1959] NID=BPzTxU+gLrU sym=_ZN6icu_6814ResourceTracerC1EPKvPKc
+  icu_68::ResourceTracer::ResourceTracer(void const*, char const*)  [LegacyExports.cpp:6100] NID=eEOAYyLG2lw sym=_ZN6icu_6814ResourceTracerC2EPKvPKc
+  icu_68::ResourceTracer::ResourceTracer(void const*, int)  [LegacyExports.cpp:4877] NID=V6IEgX6fu0I sym=_ZN6icu_6814ResourceTracerC1EPKvi
+  icu_68::ResourceTracer::ResourceTracer(void const*, int)  [LegacyExports.cpp:6229] NID=fBwrH3d3J5k sym=_ZN6icu_6814ResourceTracerC2EPKvi
+  icu_68::ResourceTracer::maybeTrace(char const*) const  [LegacyExports.cpp:7745] NID=pHqoa2qR10c sym=_ZNK6icu_6814ResourceTracer10maybeTraceEPKc
+  icu_68::ResourceTracer::trace(char const*) const  [LegacyExports.cpp:1809] NID=ANyrhk+mOQ0 sym=_ZNK6icu_6814ResourceTracer5traceEPKc
+  icu_68::ResourceTracer::traceOpen() const  [LegacyExports.cpp:3194] NID=JM5BQOowh9E sym=_ZNK6icu_6814ResourceTracer9traceOpenEv
+  uprv_free  [LegacyExports.cpp:3325] NID=KJtZG+ElX+k sym=uprv_free
+  utrie_swap  [LegacyExports.cpp:7365] NID=meZ2WMyv4mk sym=utrie_swap
+## A6* pointer-failure partials: ucfpos/ufieldpositer/ucsdet/uscript/unorm2/uset/uhash [A-policy] (25)
+  ucfpos_close  [ConstrainedFieldPosition.cpp:91]
+  ucfpos_constrainCategory  [ConstrainedFieldPosition.cpp:99]
+  ucfpos_constrainField  [ConstrainedFieldPosition.cpp:106]
+  ucfpos_getCategory  [ConstrainedFieldPosition.cpp:114]
+  ucfpos_getField  [ConstrainedFieldPosition.cpp:119]
+  ucfpos_getIndexes  [ConstrainedFieldPosition.cpp:124]
+  ucfpos_open  [ConstrainedFieldPosition.cpp:76]
+  ucsdet_detectAll  [CharsetDetection.cpp:59] touched-by=[28230]
+  ucsdet_getConfidence  [CharsetDetection.cpp:87]
+  ucsdet_getName  [CharsetDetection.cpp:77]
+  ucsdet_open  [CharsetDetection.cpp:36]
+  ucsdet_setText  [CharsetDetection.cpp:49]
+  ufieldpositer_close  [FieldPositionIterator.cpp:37]
+  ufieldpositer_next  [FieldPositionIterator.cpp:63] touched-by=[24402, 26173]
+  ufieldpositer_open  [FieldPositionIterator.cpp:44]
+  uhash_compareCaselessUnicodeString  [UnicodeStringHash.cpp:82]
+  uhash_hashCaselessUnicodeString  [UnicodeStringHash.cpp:71]
+  unorm2_close  [Normalization.cpp:112]
+  unorm2_getInstance  [Normalization.cpp:145]
+  uscript_getCode  [ScriptCode.cpp:65]
+  uscript_getSampleString  [Script.cpp:82]
+  uscript_getScript  [Script.cpp:17]
+  uscript_getScriptExtensions  [Script.cpp:43]
+  uset_close  [Set.cpp:81]
+  uset_getItem  [Set.cpp:113]
+## A7* pointer-failure partials: u_* UTF-16 string helpers [A-policy] (24)
+  u_countChar32  [Utf16.cpp:99]
+  u_getBinaryPropertySet  [Set.cpp:51]
+  u_getDefaultConverter  [ConverterHelpers.cpp:161]
+  u_memchr  [Utf16Search.cpp:114]
+  u_memcpy  [Copy.cpp:81] touched-by=[22390]
+  u_memmove  [Utf16Search.cpp:95] touched-by=[22390]
+  u_memrchr  [Utf16Search.cpp:120]
+  u_memrchr32  [Tokenize.cpp:101] touched-by=[22390]
+  u_memset  [Utf16Search.cpp:105] touched-by=[22390]
+  u_strcat  [Copy.cpp:57]
+  u_strchr  [Utf16Search.cpp:126]
+  u_strcmpCodePointOrder  [Utf16Search.cpp:150]
+  u_strcpy  [Copy.cpp:37]
+  u_strcspn  [Tokenize.cpp:59] touched-by=[22390]
+  u_strncat  [Copy.cpp:68]
+  u_strncmpCodePointOrder  [Utf16Search.cpp:154]
+  u_strncpy  [Copy.cpp:46]
+  u_strpbrk  [Tokenize.cpp:66] touched-by=[22390]
+  u_strrchr  [Utf16Search.cpp:132]
+  u_strspn  [Tokenize.cpp:52] touched-by=[22390]
+  u_strtok_r  [Tokenize.cpp:73] touched-by=[22390]
+  u_uastrcpy  [Invariant.cpp:120] touched-by=[14144, 14340, 14443]
+  u_uastrncpy  [Invariant.cpp:125] touched-by=[14144, 14340, 14443]
+  u_unescape  [Unescape.cpp:149]
+## B0 Normalizer2Impl norm16 predicates (68 vs 78 norm16 encoding) [B] (31)
+  icu_68::Normalizer2Impl::getAlgorithmicDelta(unsigned short) const  [LegacyExports.cpp:5069] NID=Wl4iFeKAqww sym=_ZNK6icu_6815Normalizer2Impl19getAlgorithmicDeltaEt
+  icu_68::Normalizer2Impl::getCC(unsigned short) const  [LegacyExports.cpp:8092] NID=s+voBeuCyhU sym=_ZNK6icu_6815Normalizer2Impl5getCCEt
+  icu_68::Normalizer2Impl::getCCFromNoNo(unsigned short) const  [LegacyExports.cpp:6666] NID=hvfhKH5KSuk sym=_ZNK6icu_6815Normalizer2Impl13getCCFromNoNoEt
+  icu_68::Normalizer2Impl::getCCFromNormalYesOrMaybe(unsigned short)  [LegacyExports.cpp:5546] NID=aRnEag4dBFs sym=_ZN6icu_6815Normalizer2Impl25getCCFromNormalYesOrMaybeEt
+  icu_68::Normalizer2Impl::getCCFromYesOrMaybe(unsigned short)  [LegacyExports.cpp:735] NID=39DeDVjJXQ8 sym=_ZN6icu_6815Normalizer2Impl19getCCFromYesOrMaybeEt
+  icu_68::Normalizer2Impl::getCompositionsList(unsigned short) const  [LegacyExports.cpp:1885] NID=Aw-0bgw1rpY sym=_ZNK6icu_6815Normalizer2Impl19getCompositionsListEt
+  icu_68::Normalizer2Impl::getCompositionsListForComposite(unsigned short) const  [LegacyExports.cpp:3228] NID=Jf4entCVZCU sym=_ZNK6icu_6815Normalizer2Impl31getCompositionsListForCompositeEt
+  icu_68::Normalizer2Impl::getCompositionsListForDecompYes(unsigned short) const  [LegacyExports.cpp:4896] NID=VCXSaiAKRng sym=_ZNK6icu_6815Normalizer2Impl31getCompositionsListForDecompYesEt
+  icu_68::Normalizer2Impl::getCompositionsListForMaybe(unsigned short) const  [LegacyExports.cpp:658] NID=2WjCdmKwlOA sym=_ZNK6icu_6815Normalizer2Impl27getCompositionsListForMaybeEt
+  icu_68::Normalizer2Impl::getMapping(unsigned short) const  [LegacyExports.cpp:7779] NID=pZfzCXDEAlk sym=_ZNK6icu_6815Normalizer2Impl10getMappingEt
+  icu_68::Normalizer2Impl::getTrailCCFromCompYesAndZeroCC(unsigned short) const  [LegacyExports.cpp:8115] NID=s5Wprcn+jqU sym=_ZNK6icu_6815Normalizer2Impl30getTrailCCFromCompYesAndZeroCCEt
+  icu_68::Normalizer2Impl::hasCompBoundaryBefore(int, unsigned short) const  [LegacyExports.cpp:8819] NID=xC9LUxhrTe8 sym=_ZNK6icu_6815Normalizer2Impl21hasCompBoundaryBeforeEit
+  icu_68::Normalizer2Impl::isAlgorithmicNoNo(unsigned short) const  [LegacyExports.cpp:5580] NID=afKRYaytCMU sym=_ZNK6icu_6815Normalizer2Impl17isAlgorithmicNoNoEt
+  icu_68::Normalizer2Impl::isCompNo(unsigned short) const  [LegacyExports.cpp:8011] NID=rIVQ5YCe+Nw sym=_ZNK6icu_6815Normalizer2Impl8isCompNoEt
+  icu_68::Normalizer2Impl::isCompYesAndZeroCC(unsigned short) const  [LegacyExports.cpp:8897] NID=xjWTXQmF+EQ sym=_ZNK6icu_6815Normalizer2Impl18isCompYesAndZeroCCEt
+  icu_68::Normalizer2Impl::isDecompNoAlgorithmic(unsigned short) const  [LegacyExports.cpp:7565] NID=nwaDKQ6VAjU sym=_ZNK6icu_6815Normalizer2Impl21isDecompNoAlgorithmicEt
+  icu_68::Normalizer2Impl::isDecompYes(unsigned short) const  [LegacyExports.cpp:5801] NID=c48UYNX3GaE sym=_ZNK6icu_6815Normalizer2Impl11isDecompYesEt
+  icu_68::Normalizer2Impl::isDecompYesAndZeroCC(unsigned short) const  [LegacyExports.cpp:4373] NID=RcrMekJ6rHg sym=_ZNK6icu_6815Normalizer2Impl20isDecompYesAndZeroCCEt
+  icu_68::Normalizer2Impl::isHangulLV(unsigned short) const  [LegacyExports.cpp:8396] NID=uA2aJgvkoug sym=_ZNK6icu_6815Normalizer2Impl10isHangulLVEt
+  icu_68::Normalizer2Impl::isHangulLVT(unsigned short) const  [LegacyExports.cpp:1154] NID=6-tsk3uHsz0 sym=_ZNK6icu_6815Normalizer2Impl11isHangulLVTEt
+  icu_68::Normalizer2Impl::isInert(unsigned short)  [LegacyExports.cpp:5184] NID=XW3wEZX81lU sym=_ZN6icu_6815Normalizer2Impl7isInertEt
+  icu_68::Normalizer2Impl::isJamoL(unsigned short)  [LegacyExports.cpp:5514] NID=aIzYHS-alR0 sym=_ZN6icu_6815Normalizer2Impl7isJamoLEt
+  icu_68::Normalizer2Impl::isJamoVT(unsigned short)  [LegacyExports.cpp:5532] NID=aOCdDIgiKPs sym=_ZN6icu_6815Normalizer2Impl8isJamoVTEt
+  icu_68::Normalizer2Impl::isMaybe(unsigned short) const  [LegacyExports.cpp:4839] NID=UhSI5QqNY7M sym=_ZNK6icu_6815Normalizer2Impl7isMaybeEt
+  icu_68::Normalizer2Impl::isMaybeOrNonZeroCC(unsigned short) const  [LegacyExports.cpp:6982] NID=jZCJMynlpc0 sym=_ZNK6icu_6815Normalizer2Impl18isMaybeOrNonZeroCCEt
+  icu_68::Normalizer2Impl::isMostDecompYesAndZeroCC(unsigned short) const  [LegacyExports.cpp:6963] NID=jPIjK59Zpy8 sym=_ZNK6icu_6815Normalizer2Impl24isMostDecompYesAndZeroCCEt
+  icu_68::Normalizer2Impl::isTrailCC01ForCompBoundaryAfter(unsigned short) const  [LegacyExports.cpp:4499] NID=SOHunSDwYwA sym=_ZNK6icu_6815Normalizer2Impl31isTrailCC01ForCompBoundaryAfterEt
+  icu_68::Normalizer2Impl::mapAlgorithmic(int, unsigned short) const  [LegacyExports.cpp:5829] NID=cOMswmrp86c sym=_ZNK6icu_6815Normalizer2Impl14mapAlgorithmicEit
+  icu_68::Normalizer2Impl::norm16HasCompBoundaryAfter(unsigned short, signed char) const  [LegacyExports.cpp:758] NID=3Ig7wunK6yU sym=_ZNK6icu_6815Normalizer2Impl26norm16HasCompBoundaryAfterEta
+  icu_68::Normalizer2Impl::norm16HasCompBoundaryBefore(unsigned short) const  [LegacyExports.cpp:7819] NID=pr2ZxWaYW28 sym=_ZNK6icu_6815Normalizer2Impl27norm16HasCompBoundaryBeforeEt
+  icu_68::Normalizer2Impl::norm16HasDecompBoundaryAfter(unsigned short) const  [LegacyExports.cpp:1778]
+## B1 UnicodeString inline I (ctors, setTo, append, insert, remove, replace) [B/F1] (64)
+  icu_68::UnicodeString::UnicodeString()  [LegacyExports.cpp:2418] NID=E47-qFyG7HQ sym=_ZN6icu_6813UnicodeStringC1Ev
+  icu_68::UnicodeString::UnicodeString()  [LegacyExports.cpp:4288] NID=R1y2--hQVMY sym=_ZN6icu_6813UnicodeStringC2Ev
+  icu_68::UnicodeString::UnicodeString(decltype(nullptr))  [LegacyExports.cpp:237] NID=-ONE6xozIpM sym=_ZN6icu_6813UnicodeStringC2EDn
+  icu_68::UnicodeString::UnicodeString(decltype(nullptr))  [LegacyExports.cpp:8101] NID=s0aR0qaOgvo sym=_ZN6icu_6813UnicodeStringC1EDn
+  icu_68::UnicodeString::UnicodeString(decltype(nullptr), int)  [LegacyExports.cpp:936] NID=4aggYAZbAqU sym=_ZN6icu_6813UnicodeStringC1EDni
+  icu_68::UnicodeString::UnicodeString(decltype(nullptr), int)  [LegacyExports.cpp:3122] NID=Iv2gq6GySGc sym=_ZN6icu_6813UnicodeStringC2EDni
+  icu_68::UnicodeString::UnicodeString(decltype(nullptr), int, int)  [LegacyExports.cpp:7024] NID=jx+I+WDoPk8 sym=_ZN6icu_6813UnicodeStringC2EDnii
+  icu_68::UnicodeString::UnicodeString(unsigned short const*)  [LegacyExports.cpp:367] NID=0GHxanfamVA sym=_ZN6icu_6813UnicodeStringC2EPKt
+  icu_68::UnicodeString::UnicodeString(unsigned short const*)  [LegacyExports.cpp:1263] NID=6jtnn2CzF7M sym=_ZN6icu_6813UnicodeStringC1EPKt
+  icu_68::UnicodeString::UnicodeString(unsigned short const*, int)  [LegacyExports.cpp:358] NID=0AObz1ibcXg sym=_ZN6icu_6813UnicodeStringC2EPKti
+  icu_68::UnicodeString::UnicodeString(unsigned short const*, int)  [LegacyExports.cpp:3485] NID=LHz+LvKSpC8 sym=_ZN6icu_6813UnicodeStringC1EPKti
+  icu_68::UnicodeString::UnicodeString(unsigned short*, int, int)  [LegacyExports.cpp:5015] NID=WMwz6jbOdME sym=_ZN6icu_6813UnicodeStringC2EPtii
+  icu_68::UnicodeString::UnicodeString(unsigned short*, int, int)  [LegacyExports.cpp:6172] NID=eiAWR56A7xE sym=_ZN6icu_6813UnicodeStringC1EPtii
+  icu_68::UnicodeString::append(char16_t const*, int, int)  [LegacyExports.cpp:1326] NID=7AhaW9gPUnM sym=_ZN6icu_6813UnicodeString6appendEPKDsii
+  icu_68::UnicodeString::append(char16_t)  [LegacyExports.cpp:4087] NID=PrTDL68Pdfg sym=_ZN6icu_6813UnicodeString6appendEDs
+  icu_68::UnicodeString::append(icu_68::ConstChar16Ptr, int)  [LegacyExports.cpp:4969] NID=W+WBFLm9J-A sym=_ZN6icu_6813UnicodeString6appendENS_14ConstChar16PtrEi
+  icu_68::UnicodeString::append(icu_68::UnicodeString const&)  [LegacyExports.cpp:2660] NID=Fdkc1XcCFNs sym=_ZN6icu_6813UnicodeString6appendERKS0_
+  icu_68::UnicodeString::append(icu_68::UnicodeString const&, int, int)  [LegacyExports.cpp:2998] NID=IFs3Q-7NeWA sym=_ZN6icu_6813UnicodeString6appendERKS0_ii
+  icu_68::UnicodeString::findAndReplace(icu_68::UnicodeString const&, icu_68::UnicodeString const&)  [LegacyExports.cpp:8558] NID=vESt8BsBw6s sym=_ZN6icu_6813UnicodeString14findAndReplaceERKS0_S2_
+  icu_68::UnicodeString::findAndReplace(int, int, icu_68::UnicodeString const&, icu_68::UnicodeString const&)  [LegacyExports.cpp:6146] NID=eafBBm3dS7M sym=_ZN6icu_6813UnicodeString14findAndReplaceEiiRKS0_S2_
+  icu_68::UnicodeString::getArrayStart()  [LegacyExports.cpp:4427] NID=S1K09W3LZCM sym=_ZN6icu_6813UnicodeString13getArrayStartEv
+  icu_68::UnicodeString::getArrayStart() const  [LegacyExports.cpp:1573] NID=90djDyTuFX0 sym=_ZNK6icu_6813UnicodeString13getArrayStartEv
+  icu_68::UnicodeString::getBuffer() const  [LegacyExports.cpp:8481] NID=uioVIhZPdZY sym=_ZNK6icu_6813UnicodeString9getBufferEv
+  icu_68::UnicodeString::insert(int, char16_t const*, int, int)  [LegacyExports.cpp:8919] NID=xpdCYsHYfh0 sym=_ZN6icu_6813UnicodeString6insertEiPKDsii
+  icu_68::UnicodeString::insert(int, char16_t)  [LegacyExports.cpp:1454] NID=8AZHHqP1m2U sym=_ZN6icu_6813UnicodeString6insertEiDs
+  icu_68::UnicodeString::insert(int, icu_68::ConstChar16Ptr, int)  [LegacyExports.cpp:9272] NID=zp6cAKKM0MI sym=_ZN6icu_6813UnicodeString6insertEiNS_14ConstChar16PtrEi
+  icu_68::UnicodeString::insert(int, icu_68::UnicodeString const&)  [LegacyExports.cpp:4974] NID=W2pzEcCD4Qc sym=_ZN6icu_6813UnicodeString6insertEiRKS0_
+  icu_68::UnicodeString::insert(int, icu_68::UnicodeString const&, int, int)  [LegacyExports.cpp:584] NID=26aHn8ffkHU sym=_ZN6icu_6813UnicodeString6insertEiRKS0_ii
+  icu_68::UnicodeString::insert(int, int)  [LegacyExports.cpp:3127] NID=IwvVv7Ymdpg sym=_ZN6icu_6813UnicodeString6insertEii
+  icu_68::UnicodeString::operator!=(icu_68::UnicodeString const&) const  [LegacyExports.cpp:8694] NID=w5koSZnpf68 sym=_ZNK6icu_6813UnicodeStringneERKS0_
+  icu_68::UnicodeString::operator+=(char16_t)  [LegacyExports.cpp:2413] NID=E0LkqGLRnSo sym=_ZN6icu_6813UnicodeStringpLEDs
+  icu_68::UnicodeString::operator+=(icu_68::UnicodeString const&)  [LegacyExports.cpp:3684] NID=N+M61OMzIYw sym=_ZN6icu_6813UnicodeStringpLERKS0_
+  icu_68::UnicodeString::operator+=(int)  [LegacyExports.cpp:3772] NID=NkfQovJsvVw sym=_ZN6icu_6813UnicodeStringpLEi
+  icu_68::UnicodeString::operator<(icu_68::UnicodeString const&) const  [LegacyExports.cpp:525] NID=1fje2PbqEEA sym=_ZNK6icu_6813UnicodeStringltERKS0_
+  icu_68::UnicodeString::operator<=(icu_68::UnicodeString const&) const  [LegacyExports.cpp:7505] NID=nTjK8xIr+sI sym=_ZNK6icu_6813UnicodeStringleERKS0_
+  icu_68::UnicodeString::operator=(char16_t)  [LegacyExports.cpp:3083] NID=IcfE79RIR4E sym=_ZN6icu_6813UnicodeStringaSEDs
+  icu_68::UnicodeString::operator=(int)  [LegacyExports.cpp:4041] NID=PctbuBEKWXE sym=_ZN6icu_6813UnicodeStringaSEi
+  icu_68::UnicodeString::operator>(icu_68::UnicodeString const&) const  [LegacyExports.cpp:6652] NID=hpeVcUchyIY sym=_ZNK6icu_6813UnicodeStringgtERKS0_
+  icu_68::UnicodeString::operator>=(icu_68::UnicodeString const&) const  [LegacyExports.cpp:1800] NID=AMFbHTY2CMk sym=_ZNK6icu_6813UnicodeStringgeERKS0_
+  icu_68::UnicodeString::operator[](int) const  [LegacyExports.cpp:6023] NID=dhGA36ttUs8 sym=_ZNK6icu_6813UnicodeStringixEi
+  icu_68::UnicodeString::remove()  [LegacyExports.cpp:8928] NID=xrnmEo+rNiU sym=_ZN6icu_6813UnicodeString6removeEv
+  icu_68::UnicodeString::remove(int, int)  [LegacyExports.cpp:6479] NID=gp70KgAS4PI sym=_ZN6icu_6813UnicodeString6removeEii
+  icu_68::UnicodeString::removeBetween(int, int)  [LegacyExports.cpp:8164] NID=sVN9UvNqz3k sym=_ZN6icu_6813UnicodeString13removeBetweenEii
+  icu_68::UnicodeString::replace(int, int, char16_t const*, int, int)  [LegacyExports.cpp:3707] NID=N7JkETORE2E sym=_ZN6icu_6813UnicodeString7replaceEiiPKDsii
+  icu_68::UnicodeString::replace(int, int, char16_t)  [LegacyExports.cpp:5842] NID=cRYZglTPBuQ sym=_ZN6icu_6813UnicodeString7replaceEiiDs
+  icu_68::UnicodeString::replace(int, int, icu_68::ConstChar16Ptr, int)  [LegacyExports.cpp:7814] NID=pqEL7xamJEs sym=_ZN6icu_6813UnicodeString7replaceEiiNS_14ConstChar16PtrEi
+  icu_68::UnicodeString::replace(int, int, icu_68::UnicodeString const&)  [LegacyExports.cpp:2760] NID=GPJmzssza-M sym=_ZN6icu_6813UnicodeString7replaceEiiRKS0_
+  icu_68::UnicodeString::replace(int, int, icu_68::UnicodeString const&, int, int)  [LegacyExports.cpp:4814] NID=UYE9h9WG+UI sym=_ZN6icu_6813UnicodeString7replaceEiiRKS0_ii
+  icu_68::UnicodeString::replaceBetween(int, int, icu_68::UnicodeString const&)  [LegacyExports.cpp:2181] NID=CeRYvzs4RtY sym=_ZN6icu_6813UnicodeString14replaceBetweenEiiRKS0_
+  icu_68::UnicodeString::replaceBetween(int, int, icu_68::UnicodeString const&, int, int)  [LegacyExports.cpp:2602] NID=FPfmwCfcBV4 sym=_ZN6icu_6813UnicodeString14replaceBetweenEiiRKS0_ii
+  icu_68::UnicodeString::retainBetween(int, int)  [LegacyExports.cpp:8516] NID=uwah6RiPSLg sym=_ZN6icu_6813UnicodeString13retainBetweenEii
+  icu_68::UnicodeString::reverse()  [LegacyExports.cpp:5724] NID=bb5xsagH+cs sym=_ZN6icu_6813UnicodeString7reverseEv
+  icu_68::UnicodeString::reverse(int, int)  [LegacyExports.cpp:7168] NID=lNz2pz61tRQ sym=_ZN6icu_6813UnicodeString7reverseEii
+  icu_68::UnicodeString::setArray(char16_t*, int, int)  [LegacyExports.cpp:8814] NID=xBsk4a8QjNY sym=_ZN6icu_6813UnicodeString8setArrayEPDsii
+  icu_68::UnicodeString::setLength(int)  [LegacyExports.cpp:676] NID=2lgT4AMFVfk sym=_ZN6icu_6813UnicodeString9setLengthEi
+  icu_68::UnicodeString::setShortLength(int)  [LegacyExports.cpp:7908] NID=qPVPvgCLdLw sym=_ZN6icu_6813UnicodeString14setShortLengthEi
+  icu_68::UnicodeString::setTo(char16_t const*, int)  [LegacyExports.cpp:3335] NID=KKuSC7kIBKM sym=_ZN6icu_6813UnicodeString5setToEPKDsi
+  icu_68::UnicodeString::setTo(icu_68::UnicodeString const&)  [LegacyExports.cpp:7647] NID=oL+GQoE8gsY sym=_ZN6icu_6813UnicodeString5setToERKS0_
+  icu_68::UnicodeString::setTo(icu_68::UnicodeString const&, int)  [LegacyExports.cpp:5216] NID=XfxCiapy168 sym=_ZN6icu_6813UnicodeString5setToERKS0_i
+  icu_68::UnicodeString::setTo(icu_68::UnicodeString const&, int, int)  [LegacyExports.cpp:602] NID=2FzdaDz8zYg sym=_ZN6icu_6813UnicodeString5setToERKS0_ii
+  icu_68::UnicodeString::setTo(int)  [LegacyExports.cpp:2102] NID=CGiYasyLWgc sym=_ZN6icu_6813UnicodeString5setToEi
+  icu_68::UnicodeString::setToEmpty()  [LegacyExports.cpp:3104] NID=IgQF+ZfzGuE sym=_ZN6icu_6813UnicodeString10setToEmptyEv
+  icu_68::UnicodeString::setZeroLength()  [LegacyExports.cpp:6374] NID=g9PTo9Ucd-0 sym=_ZN6icu_6813UnicodeString13setZeroLengthEv
+  icu_68::UnicodeString::truncate(int)  [LegacyExports.cpp:2853] NID=GspQ6dz1PU8 sym=_ZN6icu_6813UnicodeString8truncateEi
+## B2 UnicodeString inline II (compare, search, extract, accessors) [B/F1] (70)
+  icu_68::UnicodeString::caseCompare(icu_68::ConstChar16Ptr, int, unsigned int) const  [LegacyExports.cpp:1185] NID=6E6JYwebVac sym=_ZNK6icu_6813UnicodeString11caseCompareENS_14ConstChar16PtrEij
+  icu_68::UnicodeString::caseCompare(icu_68::UnicodeString const&, unsigned int) const  [LegacyExports.cpp:3024] NID=INbKhQczj9s sym=_ZNK6icu_6813UnicodeString11caseCompareERKS0_j
+  icu_68::UnicodeString::caseCompare(int, int, char16_t const*, int, int, unsigned int) const  [LegacyExports.cpp:3117] NID=IujaBegS7U8 sym=_ZNK6icu_6813UnicodeString11caseCompareEiiPKDsiij
+  icu_68::UnicodeString::caseCompare(int, int, char16_t const*, unsigned int) const  [LegacyExports.cpp:9259] NID=zmmG6Otbj70 sym=_ZNK6icu_6813UnicodeString11caseCompareEiiPKDsj
+  icu_68::UnicodeString::caseCompare(int, int, icu_68::UnicodeString const&, int, int, unsigned int) const  [LegacyExports.cpp:4886] NID=VBisVJCbwCE sym=_ZNK6icu_6813UnicodeString11caseCompareEiiRKS0_iij
+  icu_68::UnicodeString::caseCompare(int, int, icu_68::UnicodeString const&, unsigned int) const  [LegacyExports.cpp:8066] NID=rnQLHC631T0 sym=_ZNK6icu_6813UnicodeString11caseCompareEiiRKS0_j
+  icu_68::UnicodeString::caseCompareBetween(int, int, icu_68::UnicodeString const&, int, int, unsigned int) const  [LegacyExports.cpp:6493] NID=gqYjlq8Fm2w sym=_ZNK6icu_6813UnicodeString18caseCompareBetweenEiiRKS0_iij
+  icu_68::UnicodeString::charAt(int) const  [LegacyExports.cpp:6369] NID=g8rg2BKjQ78 sym=_ZNK6icu_6813UnicodeString6charAtEi
+  icu_68::UnicodeString::compare(icu_68::UnicodeString const&) const  [LegacyExports.cpp:2597] NID=FLdhwv6GhXc sym=_ZNK6icu_6813UnicodeString7compareERKS0_
+  icu_68::UnicodeString::compare(int, int, char16_t const*) const  [LegacyExports.cpp:5133] NID=X8omkSsHJU4 sym=_ZNK6icu_6813UnicodeString7compareEiiPKDs
+  icu_68::UnicodeString::compare(int, int, char16_t const*, int, int) const  [LegacyExports.cpp:7625] NID=oEn8JIW94ss sym=_ZNK6icu_6813UnicodeString7compareEiiPKDsii
+  icu_68::UnicodeString::compare(int, int, icu_68::UnicodeString const&) const  [LegacyExports.cpp:7666] NID=oMgedF8R0nw sym=_ZNK6icu_6813UnicodeString7compareEiiRKS0_
+  icu_68::UnicodeString::compare(int, int, icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:7552] NID=nsQsk5TUH2M sym=_ZNK6icu_6813UnicodeString7compareEiiRKS0_ii
+  icu_68::UnicodeString::compareBetween(int, int, icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:681] NID=2nhGEJ9Wms4 sym=_ZNK6icu_6813UnicodeString14compareBetweenEiiRKS0_ii
+  icu_68::UnicodeString::compareCodePointOrder(icu_68::ConstChar16Ptr, int) const  [LegacyExports.cpp:6392] NID=gIBOGIUVhFo sym=_ZNK6icu_6813UnicodeString21compareCodePointOrderENS_14ConstChar16PtrEi
+  icu_68::UnicodeString::compareCodePointOrder(icu_68::UnicodeString const&) const  [LegacyExports.cpp:8198] NID=sj9YiLphihc sym=_ZNK6icu_6813UnicodeString21compareCodePointOrderERKS0_
+  icu_68::UnicodeString::compareCodePointOrder(int, int, char16_t const*) const  [LegacyExports.cpp:2219] NID=CncgR7C-UUY sym=_ZNK6icu_6813UnicodeString21compareCodePointOrderEiiPKDs
+  icu_68::UnicodeString::compareCodePointOrder(int, int, char16_t const*, int, int) const  [LegacyExports.cpp:1127] NID=5tc+6cE9fAc sym=_ZNK6icu_6813UnicodeString21compareCodePointOrderEiiPKDsii
+  icu_68::UnicodeString::compareCodePointOrder(int, int, icu_68::UnicodeString const&) const  [LegacyExports.cpp:5523] NID=aLhXGPn5dTg sym=_ZNK6icu_6813UnicodeString21compareCodePointOrderEiiRKS0_
+  icu_68::UnicodeString::compareCodePointOrder(int, int, icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:8357] NID=tiMMuYmTWRo sym=_ZNK6icu_6813UnicodeString21compareCodePointOrderEiiRKS0_ii
+  icu_68::UnicodeString::compareCodePointOrderBetween(int, int, icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:3041] NID=IQ-21YxarGo sym=_ZNK6icu_6813UnicodeString28compareCodePointOrderBetweenEiiRKS0_ii
+  icu_68::UnicodeString::doCaseCompare(int, int, icu_68::UnicodeString const&, int, int, unsigned int) const  [LegacyExports.cpp:3888] NID=OYIsVY8rPo0 sym=_ZNK6icu_6813UnicodeString13doCaseCompareEiiRKS0_iij
+  icu_68::UnicodeString::doCharAt(int) const  [LegacyExports.cpp:2350] NID=Dh08HOJ-BSc sym=_ZNK6icu_6813UnicodeString8doCharAtEi
+  icu_68::UnicodeString::doCompare(int, int, icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:372] NID=0ICGFGAjfzc sym=_ZNK6icu_6813UnicodeString9doCompareEiiRKS0_ii
+  icu_68::UnicodeString::doCompareCodePointOrder(int, int, icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:2135] NID=CRL6FxbZiVs sym=_ZNK6icu_6813UnicodeString23doCompareCodePointOrderEiiRKS0_ii
+  icu_68::UnicodeString::doExtract(int, int, icu_68::UnicodeString&) const  [LegacyExports.cpp:6387] NID=gGpuGGWevhE sym=_ZNK6icu_6813UnicodeString9doExtractEiiRS0_
+  icu_68::UnicodeString::endsWith(char16_t const*, int, int) const  [LegacyExports.cpp:3949] NID=P8db3-BSRYE sym=_ZNK6icu_6813UnicodeString8endsWithEPKDsii
+  icu_68::UnicodeString::endsWith(icu_68::ConstChar16Ptr, int) const  [LegacyExports.cpp:6312] NID=fsZaxc2Qa4A sym=_ZNK6icu_6813UnicodeString8endsWithENS_14ConstChar16PtrEi
+  icu_68::UnicodeString::endsWith(icu_68::UnicodeString const&) const  [LegacyExports.cpp:4809] NID=UWKN5mHFHg0 sym=_ZNK6icu_6813UnicodeString8endsWithERKS0_
+  icu_68::UnicodeString::endsWith(icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:6330] NID=fwimOLDS3ds sym=_ZNK6icu_6813UnicodeString8endsWithERKS0_ii
+  icu_68::UnicodeString::extract(int, int, char*, char const*) const  [LegacyExports.cpp:1321] NID=77xMg+CSeHs sym=_ZNK6icu_6813UnicodeString7extractEiiPcPKc
+  icu_68::UnicodeString::extract(int, int, icu_68::Char16Ptr, int) const  [LegacyExports.cpp:7130] NID=kvdoVHFQSYk sym=_ZNK6icu_6813UnicodeString7extractEiiNS_9Char16PtrEi
+  icu_68::UnicodeString::extract(int, int, icu_68::UnicodeString&) const  [LegacyExports.cpp:1696] NID=9YMKGv-fNys sym=_ZNK6icu_6813UnicodeString7extractEiiRS0_
+  icu_68::UnicodeString::extractBetween(int, int, char16_t*, int) const  [LegacyExports.cpp:9199] NID=zWXkbTqqg58 sym=_ZNK6icu_6813UnicodeString14extractBetweenEiiPDsi
+  icu_68::UnicodeString::getCapacity() const  [LegacyExports.cpp:2650] NID=FcSOmvkUdPE sym=_ZNK6icu_6813UnicodeString11getCapacityEv
+  icu_68::UnicodeString::getShortLength() const  [LegacyExports.cpp:4278] NID=R-IGqgPKnmA sym=_ZNK6icu_6813UnicodeString14getShortLengthEv
+  icu_68::UnicodeString::hasShortLength() const  [LegacyExports.cpp:267] NID=-fPpQmob8eM sym=_ZNK6icu_6813UnicodeString14hasShortLengthEv
+  icu_68::UnicodeString::hashCode() const  [LegacyExports.cpp:740] NID=3DhL2Ls0eLg sym=_ZNK6icu_6813UnicodeString8hashCodeEv
+  icu_68::UnicodeString::indexOf(char16_t const*, int, int) const  [LegacyExports.cpp:5020] NID=WQ1d+mSnIns sym=_ZNK6icu_6813UnicodeString7indexOfEPKDsii
+  icu_68::UnicodeString::indexOf(char16_t, int) const  [LegacyExports.cpp:6194] NID=eudabMqhPko sym=_ZNK6icu_6813UnicodeString7indexOfEDsi
+  icu_68::UnicodeString::indexOf(char16_t, int, int) const  [LegacyExports.cpp:8945] NID=xzLgzGOHQto sym=_ZNK6icu_6813UnicodeString7indexOfEDsii
+  icu_68::UnicodeString::indexOf(icu_68::ConstChar16Ptr, int, int, int) const  [LegacyExports.cpp:2302] NID=DRijPfVa8KE sym=_ZNK6icu_6813UnicodeString7indexOfENS_14ConstChar16PtrEiii
+  icu_68::UnicodeString::indexOf(icu_68::UnicodeString const&) const  [LegacyExports.cpp:4567] NID=SouzWxGpDvc sym=_ZNK6icu_6813UnicodeString7indexOfERKS0_
+  icu_68::UnicodeString::indexOf(icu_68::UnicodeString const&, int) const  [LegacyExports.cpp:3310] NID=KDgIQCEOWRc sym=_ZNK6icu_6813UnicodeString7indexOfERKS0_i
+  icu_68::UnicodeString::indexOf(icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:4661] NID=TPYvKkkXlVg sym=_ZNK6icu_6813UnicodeString7indexOfERKS0_ii
+  icu_68::UnicodeString::indexOf(icu_68::UnicodeString const&, int, int, int, int) const  [LegacyExports.cpp:725] NID=33UUTsNxvJY sym=_ZNK6icu_6813UnicodeString7indexOfERKS0_iiii
+  icu_68::UnicodeString::indexOf(int) const  [LegacyExports.cpp:2107] NID=CHZEbSUX4o4 sym=_ZNK6icu_6813UnicodeString7indexOfEi
+  icu_68::UnicodeString::indexOf(int, int) const  [LegacyExports.cpp:4283] NID=R1umz1ZjrK0 sym=_ZNK6icu_6813UnicodeString7indexOfEii
+  icu_68::UnicodeString::indexOf(int, int, int) const  [LegacyExports.cpp:1744] NID=9sXRmxOZtsY sym=_ZNK6icu_6813UnicodeString7indexOfEiii
+  icu_68::UnicodeString::isBogus() const  [LegacyExports.cpp:3859] NID=OIl3XSM6Vv8 sym=_ZNK6icu_6813UnicodeString7isBogusEv
+  icu_68::UnicodeString::isBufferWritable() const  [LegacyExports.cpp:4129] NID=Q6TLj9e9k6E sym=_ZNK6icu_6813UnicodeString16isBufferWritableEv
+  icu_68::UnicodeString::isEmpty() const  [LegacyExports.cpp:861] NID=40y5c743WCw sym=_ZNK6icu_6813UnicodeString7isEmptyEv
+  icu_68::UnicodeString::isWritable() const  [LegacyExports.cpp:1018] NID=5KHYziMl9Bs sym=_ZNK6icu_6813UnicodeString10isWritableEv
+  icu_68::UnicodeString::lastIndexOf(char16_t const*, int, int) const  [LegacyExports.cpp:1203] NID=6FXFOERWLU8 sym=_ZNK6icu_6813UnicodeString11lastIndexOfEPKDsii
+  icu_68::UnicodeString::lastIndexOf(char16_t) const  [LegacyExports.cpp:3158] NID=JAWRJyANNUg sym=_ZNK6icu_6813UnicodeString11lastIndexOfEDs
+  icu_68::UnicodeString::lastIndexOf(char16_t, int) const  [LegacyExports.cpp:623] NID=2NJ2U+r8APM sym=_ZNK6icu_6813UnicodeString11lastIndexOfEDsi
+  icu_68::UnicodeString::lastIndexOf(char16_t, int, int) const  [LegacyExports.cpp:8417] NID=uFVdaafMFT0 sym=_ZNK6icu_6813UnicodeString11lastIndexOfEDsii
+  icu_68::UnicodeString::lastIndexOf(icu_68::ConstChar16Ptr, int, int, int) const  [LegacyExports.cpp:3189] NID=JKhKXK6TANE sym=_ZNK6icu_6813UnicodeString11lastIndexOfENS_14ConstChar16PtrEiii
+  icu_68::UnicodeString::lastIndexOf(icu_68::UnicodeString const&) const  [LegacyExports.cpp:8133] NID=sHOLNouGWu0 sym=_ZNK6icu_6813UnicodeString11lastIndexOfERKS0_
+  icu_68::UnicodeString::lastIndexOf(icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:7675] NID=oX+5pXLxgGk sym=_ZNK6icu_6813UnicodeString11lastIndexOfERKS0_ii
+  icu_68::UnicodeString::lastIndexOf(icu_68::UnicodeString const&, int, int, int, int) const  [LegacyExports.cpp:3993] NID=PN-GmlJsZD4 sym=_ZNK6icu_6813UnicodeString11lastIndexOfERKS0_iiii
+  icu_68::UnicodeString::lastIndexOf(int) const  [LegacyExports.cpp:4585] NID=SswKj9uvsFY sym=_ZNK6icu_6813UnicodeString11lastIndexOfEi
+  icu_68::UnicodeString::lastIndexOf(int, int) const  [LegacyExports.cpp:2964] NID=HnFsbVl+5HQ sym=_ZNK6icu_6813UnicodeString11lastIndexOfEii
+  icu_68::UnicodeString::length() const  [LegacyExports.cpp:3572] NID=M1eUUTg+Ftc sym=_ZNK6icu_6813UnicodeString6lengthEv
+  icu_68::UnicodeString::pinIndices(int&, int&) const  [LegacyExports.cpp:1875] NID=At5PrLwwLIE sym=_ZNK6icu_6813UnicodeString10pinIndicesERiS1_
+  icu_68::UnicodeString::startsWith(char16_t const*, int, int) const  [LegacyExports.cpp:5979] NID=dOyJ-4H4j3o sym=_ZNK6icu_6813UnicodeString10startsWithEPKDsii
+  icu_68::UnicodeString::startsWith(icu_68::ConstChar16Ptr, int) const  [LegacyExports.cpp:2867] NID=Gyq97Ojep04 sym=_ZNK6icu_6813UnicodeString10startsWithENS_14ConstChar16PtrEi
+  icu_68::UnicodeString::startsWith(icu_68::UnicodeString const&) const  [LegacyExports.cpp:6527] NID=h6L3lSaKl0k sym=_ZNK6icu_6813UnicodeString10startsWithERKS0_
+  icu_68::UnicodeString::startsWith(icu_68::UnicodeString const&, int, int) const  [LegacyExports.cpp:8468] NID=ufrcocK7QxI sym=_ZNK6icu_6813UnicodeString10startsWithERKS0_ii
+  icu_68::UnicodeString::tempSubStringBetween(int, int) const  [LegacyExports.cpp:188] NID=-1flXphRNrw sym=_ZNK6icu_6813UnicodeString20tempSubStringBetweenEii
+## B3 UnicodeString codepage/case members [B/F1] (25)
+  icu_68::Edits::Iterator::toString(icu_68::UnicodeString&) const  [LegacyExports.cpp:5025]
+  icu_68::FullCaseFoldingIterator::FullCaseFoldingIterator()  [LegacyExports.cpp:8156]
+  icu_68::FullCaseFoldingIterator::FullCaseFoldingIterator()  [LegacyExports.cpp:849]
+  icu_68::FullCaseFoldingIterator::next(icu_68::UnicodeString&)  [LegacyExports.cpp:7995]
+  icu_68::Hashtable::puti(icu_68::UnicodeString const&, int, UErrorCode&)  [LegacyExports.cpp:3667] NID=Mgt7OGGL2ks sym=_ZN6icu_689Hashtable4putiERKNS_13UnicodeStringEiR10UErrorCode
+  icu_68::UnicodeString::UnicodeString(char const*)  [LegacyExports.cpp:4704]
+  icu_68::UnicodeString::UnicodeString(char const*)  [LegacyExports.cpp:615]
+  icu_68::UnicodeString::UnicodeString(char const*, char const*)  [LegacyExports.cpp:5519]
+  icu_68::UnicodeString::UnicodeString(char const*, char const*)  [LegacyExports.cpp:2199]
+  icu_68::UnicodeString::UnicodeString(char const*, int)  [LegacyExports.cpp:9049]
+  icu_68::UnicodeString::UnicodeString(char const*, int)  [LegacyExports.cpp:8772]
+  icu_68::UnicodeString::UnicodeString(char const*, int, UConverter*, UErrorCode&)  [LegacyExports.cpp:5589]
+  icu_68::UnicodeString::UnicodeString(char const*, int, UConverter*, UErrorCode&)  [LegacyExports.cpp:5238]
+  icu_68::UnicodeString::UnicodeString(char const*, int, char const*)  [LegacyExports.cpp:1933]
+  icu_68::UnicodeString::UnicodeString(char const*, int, char const*)  [LegacyExports.cpp:8160]
+  icu_68::UnicodeString::caseMap(int, unsigned int, icu_68::BreakIterator*, int (*)(int, unsigned int, icu_68::BreakIterator*, char16_t*, int, char16_t const*, int, icu_68::Edits*, UErrorCode&))  [LegacyExports.cpp:5674]
+  icu_68::UnicodeString::doCaseCompare(int, int, char16_t const*, int, int, unsigned int) const  [LegacyExports.cpp:7300]
+  icu_68::UnicodeString::doCodepageCreate(char const*, int, UConverter*, UErrorCode&)  [LegacyExports.cpp:780]
+  icu_68::UnicodeString::doCodepageCreate(char const*, int, char const*)  [LegacyExports.cpp:6720]
+  icu_68::UnicodeString::doExtract(int, int, char*, int, UConverter*, UErrorCode&) const  [LegacyExports.cpp:7229]
+  icu_68::UnicodeString::extract(char*, int, UConverter*, UErrorCode&) const  [LegacyExports.cpp:8143]
+  icu_68::UnicodeString::extract(int, int, char*, unsigned int) const  [LegacyExports.cpp:8041]
+  icu_68::UnicodeString::extract(int, int, char*, unsigned int, char const*) const  [LegacyExports.cpp:2748]
+  icu_68::UnicodeString::foldCase(unsigned int)  [LegacyExports.cpp:4258]
+  icu_68::operator+(icu_68::UnicodeString const&, icu_68::UnicodeString const&)  [LegacyExports.cpp:3724]
+## B4 UnicodeString-based normalization (Normalizer statics, FilteredNormalizer2, Normalizer2) [B/F1] (38)
+  icu_68::FilteredNormalizer2::FilteredNormalizer2(icu_68::Normalizer2 const&, icu_68::UnicodeSet const&)  [LegacyExports.cpp:7937] NID=qY9NqOyJp0s sym=_ZN6icu_6819FilteredNormalizer2C1ERKNS_11Normalizer2ERKNS_10UnicodeSetE
+  icu_68::FilteredNormalizer2::FilteredNormalizer2(icu_68::Normalizer2 const&, icu_68::UnicodeSet const&)  [LegacyExports.cpp:8776] NID=wp2Ap+Lg4gk sym=_ZN6icu_6819FilteredNormalizer2C2ERKNS_11Normalizer2ERKNS_10UnicodeSetE
+  icu_68::FilteredNormalizer2::append(icu_68::UnicodeString&, icu_68::UnicodeString const&, UErrorCode&) const  [LegacyExports.cpp:3768]
+  icu_68::FilteredNormalizer2::composePair(int, int) const  [FilteredNormalizerQueries.cpp:21]
+  icu_68::FilteredNormalizer2::getDecomposition(int, icu_68::UnicodeString&) const  [LegacyExports.cpp:1014]
+  icu_68::FilteredNormalizer2::getRawDecomposition(int, icu_68::UnicodeString&) const  [LegacyExports.cpp:2876]
+  icu_68::FilteredNormalizer2::hasBoundaryBefore(int) const  [FilteredNormalizerQueries.cpp:31]
+  icu_68::FilteredNormalizer2::isInert(int) const  [FilteredNormalizerQueries.cpp:26]
+  icu_68::FilteredNormalizer2::isNormalized(icu_68::UnicodeString const&, UErrorCode&) const  [LegacyExports.cpp:3409]
+  icu_68::FilteredNormalizer2::normalize(icu_68::UnicodeString const&, icu_68::UnicodeString&, UErrorCode&) const  [LegacyExports.cpp:7657]
+  icu_68::FilteredNormalizer2::normalize(icu_68::UnicodeString const&, icu_68::UnicodeString&, USetSpanCondition, UErrorCode&) const  [LegacyExports.cpp:7609]
+  icu_68::FilteredNormalizer2::normalizeSecondAndAppend(icu_68::UnicodeString&, icu_68::UnicodeString const&, UErrorCode&) const  [LegacyExports.cpp:193]
+  icu_68::FilteredNormalizer2::normalizeSecondAndAppend(icu_68::UnicodeString&, icu_68::UnicodeString const&, signed char, UErrorCode&) const  [LegacyExports.cpp:3062]
+  icu_68::FilteredNormalizer2::normalizeUTF8(unsigned int, char const*, int, icu_68::ByteSink&, icu_68::Edits*, USetSpanCondition, UErrorCode&) const  [LegacyExports.cpp:8824]
+  icu_68::FilteredNormalizer2::normalizeUTF8(unsigned int, icu_68::StringPiece, icu_68::ByteSink&, icu_68::Edits*, UErrorCode&) const  [LegacyExports.cpp:1164]
+  icu_68::FilteredNormalizer2::quickCheck(icu_68::UnicodeString const&, UErrorCode&) const  [LegacyExports.cpp:335]
+  icu_68::FilteredNormalizer2::spanQuickCheckYes(icu_68::UnicodeString const&, UErrorCode&) const  [LegacyExports.cpp:924]
+  icu_68::FilteredNormalizer2::~FilteredNormalizer2()  [LegacyExports.cpp:81]
+  icu_68::FilteredNormalizer2::~FilteredNormalizer2()  [LegacyExports.cpp:4793]
+  icu_68::FilteredNormalizer2::~FilteredNormalizer2()  [LegacyExports.cpp:4474]
+  icu_68::Normalizer2::Normalizer2()  [LegacyExports.cpp:4440] NID=S4ykVJc3FuQ sym=_ZN6icu_6811Normalizer2C2Ev
+  icu_68::Normalizer2::getRawDecomposition(int, icu_68::UnicodeString&) const  [LegacyExports.cpp:2938]
+  icu_68::Normalizer2::normalize(icu_68::UnicodeString const&, UErrorCode&) const  [LegacyExports.cpp:7652] NID=oLcBypHdLGY sym=_ZNK6icu_6811Normalizer29normalizeERKNS_13UnicodeStringER10UErrorCode
+  icu_68::Normalizer2::normalizeUTF8(unsigned int, icu_68::StringPiece, icu_68::ByteSink&, icu_68::Edits*, UErrorCode&) const  [LegacyExports.cpp:2409]
+  icu_68::Normalizer2::~Normalizer2()  [LegacyExports.cpp:3003]
+  icu_68::Normalizer2::~Normalizer2()  [LegacyExports.cpp:4997]
+  icu_68::Normalizer2::~Normalizer2()  [LegacyExports.cpp:7999]
+  icu_68::Normalizer2Factory::getImpl(icu_68::Normalizer2 const*)  [Normalizer2Accessors.cpp:135]
+  icu_68::Normalizer2Impl::decompose(icu_68::UnicodeString const&, icu_68::UnicodeString&, UErrorCode&) const  [LegacyExports.cpp:6057]
+  icu_68::Normalizer::compare(icu_68::UnicodeString const&, icu_68::UnicodeString const&, unsigned int, UErrorCode&)  [LegacyExports.cpp:3842] NID=OGsAG9sZH5s sym=_ZN6icu_6810Normalizer7compareERKNS_13UnicodeStringES3_jR10UErrorCode
+  icu_68::Normalizer::compose(icu_68::UnicodeString const&, signed char, int, icu_68::UnicodeString&, UErrorCode&)  [LegacyExports.cpp:7086]
+  icu_68::Normalizer::concatenate(icu_68::UnicodeString const&, icu_68::UnicodeString const&, icu_68::UnicodeString&, UNormalizationMode, int, UErrorCode&)  [LegacyExports.cpp:2934]
+  icu_68::Normalizer::decompose(icu_68::UnicodeString const&, signed char, int, icu_68::UnicodeString&, UErrorCode&)  [LegacyExports.cpp:4531]
+  icu_68::Normalizer::isNormalized(icu_68::UnicodeString const&, UNormalizationMode, UErrorCode&)  [LegacyExports.cpp:4064] NID=PjAWvMoUuwY sym=_ZN6icu_6810Normalizer12isNormalizedERKNS_13UnicodeStringE18UNormalizationModeR10UErrorCode
+  icu_68::Normalizer::isNormalized(icu_68::UnicodeString const&, UNormalizationMode, int, UErrorCode&)  [LegacyExports.cpp:2786]
+  icu_68::Normalizer::normalize(icu_68::UnicodeString const&, UNormalizationMode, int, icu_68::UnicodeString&, UErrorCode&)  [LegacyExports.cpp:4563]
+  icu_68::Normalizer::quickCheck(icu_68::UnicodeString const&, UNormalizationMode, UErrorCode&)  [LegacyExports.cpp:5970] NID=dNIT3K4F+dM sym=_ZN6icu_6810Normalizer10quickCheckERKNS_13UnicodeStringE18UNormalizationModeR10UErrorCode
+  icu_68::Normalizer::quickCheck(icu_68::UnicodeString const&, UNormalizationMode, int, UErrorCode&)  [LegacyExports.cpp:5382]
+## B5 ReorderingBuffer + buffer-based Normalizer2Impl algorithms [B/F1] (56)
+  icu_68::Normalizer2Impl::Normalizer2Impl()  [LegacyExports.cpp:1045] NID=5S-OvM8yw9I sym=_ZN6icu_6815Normalizer2ImplC2Ev
+  icu_68::Normalizer2Impl::Normalizer2Impl()  [LegacyExports.cpp:6105] NID=eF1I-yN1kwE sym=_ZN6icu_6815Normalizer2ImplC1Ev
+  icu_68::Normalizer2Impl::addCanonIterPropertyStarts(USetAdder const*, UErrorCode&) const  [LegacyExports.cpp:3605]
+  icu_68::Normalizer2Impl::addComposites(unsigned short const*, icu_68::UnicodeSet&) const  [LegacyExports.cpp:2511]
+  icu_68::Normalizer2Impl::addPropertyStarts(USetAdder const*, UErrorCode&) const  [LegacyExports.cpp:4652]
+  icu_68::Normalizer2Impl::compose(char16_t const*, char16_t const*, signed char, signed char, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:1225]
+  icu_68::Normalizer2Impl::composeAndAppend(char16_t const*, char16_t const*, signed char, signed char, icu_68::UnicodeString&, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:2555]
+  icu_68::Normalizer2Impl::composeUTF8(unsigned int, signed char, unsigned char const*, unsigned char const*, icu_68::ByteSink*, icu_68::Edits*, UErrorCode&) const  [LegacyExports.cpp:7261]
+  icu_68::Normalizer2Impl::copyLowPrefixFromNulTerminated(char16_t const*, int, icu_68::ReorderingBuffer*, UErrorCode&) const  [LegacyExports.cpp:1068]
+  icu_68::Normalizer2Impl::decompose(char16_t const*, char16_t const*, icu_68::ReorderingBuffer*, UErrorCode&) const  [LegacyExports.cpp:3288]
+  icu_68::Normalizer2Impl::decompose(char16_t const*, char16_t const*, icu_68::UnicodeString&, int, UErrorCode&) const  [LegacyExports.cpp:3748]
+  icu_68::Normalizer2Impl::decompose(int, unsigned short, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:8648]
+  icu_68::Normalizer2Impl::decomposeAndAppend(char16_t const*, char16_t const*, signed char, icu_68::UnicodeString&, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:7205]
+  icu_68::Normalizer2Impl::decomposeShort(char16_t const*, char16_t const*, signed char, signed char, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:2589]
+  icu_68::Normalizer2Impl::decomposeShort(unsigned char const*, unsigned char const*, signed char, signed char, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:2740]
+  icu_68::Normalizer2Impl::getCanonStartSet(int) const  [LegacyExports.cpp:4805]
+  icu_68::Normalizer2Impl::getCanonStartSet(int, icu_68::UnicodeSet&) const  [LegacyExports.cpp:2909]
+  icu_68::Normalizer2Impl::hasCompBoundaryAfter(int, signed char) const  [LegacyExports.cpp:1666] NID=9PSkXP76LW4 sym=_ZNK6icu_6815Normalizer2Impl20hasCompBoundaryAfterEia
+  icu_68::Normalizer2Impl::hasCompBoundaryBefore(int) const  [LegacyExports.cpp:6325] NID=fwUP5MVHX1c sym=_ZNK6icu_6815Normalizer2Impl21hasCompBoundaryBeforeEi
+  icu_68::Normalizer2Impl::hasDecompBoundaryAfter(int) const  [LegacyExports.cpp:2515]
+  icu_68::Normalizer2Impl::init(int const*, UCPTrie const*, unsigned short const*, unsigned char const*)  [LegacyExports.cpp:5198]
+  icu_68::Normalizer2Impl::makeCanonIterDataFromNorm16(int, int, unsigned short, icu_68::CanonIterData&, UErrorCode&) const  [LegacyExports.cpp:5001]
+  icu_68::Normalizer2Impl::makeFCD(char16_t const*, char16_t const*, icu_68::ReorderingBuffer*, UErrorCode&) const  [LegacyExports.cpp:1684]
+  icu_68::Normalizer2Impl::makeFCDAndAppend(char16_t const*, char16_t const*, signed char, icu_68::UnicodeString&, icu_68::ReorderingBuffer&, UErrorCode&) const  [LegacyExports.cpp:4572]
+  icu_68::Normalizer2Impl::recompose(icu_68::ReorderingBuffer&, int, signed char) const  [LegacyExports.cpp:8367]
+  icu_68::Normalizer2Impl::~Normalizer2Impl()  [LegacyExports.cpp:5386]
+  icu_68::Normalizer2Impl::~Normalizer2Impl()  [LegacyExports.cpp:7433]
+  icu_68::Normalizer2Impl::~Normalizer2Impl()  [LegacyExports.cpp:5310]
+  icu_68::ReorderingBuffer::ReorderingBuffer(icu_68::Normalizer2Impl const&, icu_68::UnicodeString&)  [LegacyExports.cpp:113] NID=+hhUuDDqd4M sym=_ZN6icu_6816ReorderingBufferC1ERKNS_15Normalizer2ImplERNS_13UnicodeStringE
+  icu_68::ReorderingBuffer::ReorderingBuffer(icu_68::Normalizer2Impl const&, icu_68::UnicodeString&)  [LegacyExports.cpp:6040] NID=djLcL2KXcwI sym=_ZN6icu_6816ReorderingBufferC2ERKNS_15Normalizer2ImplERNS_13UnicodeStringE
+  icu_68::ReorderingBuffer::ReorderingBuffer(icu_68::Normalizer2Impl const&, icu_68::UnicodeString&, UErrorCode&)  [LegacyExports.cpp:3171]
+  icu_68::ReorderingBuffer::ReorderingBuffer(icu_68::Normalizer2Impl const&, icu_68::UnicodeString&, UErrorCode&)  [LegacyExports.cpp:4559]
+  icu_68::ReorderingBuffer::append(char16_t const*, int, signed char, unsigned char, unsigned char, UErrorCode&)  [LegacyExports.cpp:5301]
+  icu_68::ReorderingBuffer::append(int, unsigned char, UErrorCode&)  [LegacyExports.cpp:3809] NID=O335dKhiuAM sym=_ZN6icu_6816ReorderingBuffer6appendEihR10UErrorCode
+  icu_68::ReorderingBuffer::appendBMP(char16_t, unsigned char, UErrorCode&)  [LegacyExports.cpp:3962] NID=PFdxNGHYPVg sym=_ZN6icu_6816ReorderingBuffer9appendBMPEDshR10UErrorCode
+  icu_68::ReorderingBuffer::appendSupplementary(int, unsigned char, UErrorCode&)  [LegacyExports.cpp:5910]
+  icu_68::ReorderingBuffer::appendZeroCC(char16_t const*, char16_t const*, UErrorCode&)  [LegacyExports.cpp:1375]
+  icu_68::ReorderingBuffer::appendZeroCC(int, UErrorCode&)  [LegacyExports.cpp:2401]
+  icu_68::ReorderingBuffer::copyReorderableSuffixTo(icu_68::UnicodeString&) const  [LegacyExports.cpp:7849] NID=q-h+bwoZNu8 sym=_ZNK6icu_6816ReorderingBuffer23copyReorderableSuffixToERNS_13UnicodeStringE
+  icu_68::ReorderingBuffer::equals(char16_t const*, char16_t const*) const  [LegacyExports.cpp:5468]
+  icu_68::ReorderingBuffer::equals(unsigned char const*, unsigned char const*) const  [LegacyExports.cpp:463]
+  icu_68::ReorderingBuffer::getLastCC() const  [LegacyExports.cpp:2541] NID=EqeGKk5+168 sym=_ZNK6icu_6816ReorderingBuffer9getLastCCEv
+  icu_68::ReorderingBuffer::getLimit()  [LegacyExports.cpp:1055] NID=5UgPm09wiZQ sym=_ZN6icu_6816ReorderingBuffer8getLimitEv
+  icu_68::ReorderingBuffer::getStart()  [LegacyExports.cpp:6583] NID=hWOaeNUMlIY sym=_ZN6icu_6816ReorderingBuffer8getStartEv
+  icu_68::ReorderingBuffer::init(int, UErrorCode&)  [LegacyExports.cpp:2774]
+  icu_68::ReorderingBuffer::insert(int, unsigned char)  [LegacyExports.cpp:763]
+  icu_68::ReorderingBuffer::isEmpty() const  [LegacyExports.cpp:2194] NID=Ch+WYJ2Ju0M sym=_ZNK6icu_6816ReorderingBuffer7isEmptyEv
+  icu_68::ReorderingBuffer::length() const  [LegacyExports.cpp:3395] NID=Kr8Q8xo3B8M sym=_ZNK6icu_6816ReorderingBuffer6lengthEv
+  icu_68::ReorderingBuffer::previousCC()  [LegacyExports.cpp:5390]
+  icu_68::ReorderingBuffer::remove()  [LegacyExports.cpp:1023]
+  icu_68::ReorderingBuffer::removeSuffix(int)  [LegacyExports.cpp:5318]
+  icu_68::ReorderingBuffer::resize(int, UErrorCode&)  [LegacyExports.cpp:5614]
+  icu_68::ReorderingBuffer::setIterator()  [LegacyExports.cpp:7570] NID=nwsgqlz1Opg sym=_ZN6icu_6816ReorderingBuffer11setIteratorEv
+  icu_68::ReorderingBuffer::setReorderingLimit(char16_t*)  [LegacyExports.cpp:8340] NID=tT6m4kPCaiw sym=_ZN6icu_6816ReorderingBuffer18setReorderingLimitEPDs
+  icu_68::ReorderingBuffer::skipPrevious()  [LegacyExports.cpp:6498]
+  icu_68::ReorderingBuffer::writeCodePoint(char16_t*, int)  [LegacyExports.cpp:8833] NID=xIpYVsuNBnA sym=_ZN6icu_6816ReorderingBuffer14writeCodePointEPDsi
+## B6 Normalizer iterator object [B/F1+CharacterIterator] (37)
+  icu_68::Normalizer::Normalizer(icu_68::CharacterIterator const&, UNormalizationMode)  [LegacyExports.cpp:6087]
+  icu_68::Normalizer::Normalizer(icu_68::CharacterIterator const&, UNormalizationMode)  [LegacyExports.cpp:4984]
+  icu_68::Normalizer::Normalizer(icu_68::ConstChar16Ptr, int, UNormalizationMode)  [LegacyExports.cpp:4306]
+  icu_68::Normalizer::Normalizer(icu_68::ConstChar16Ptr, int, UNormalizationMode)  [LegacyExports.cpp:9028]
+  icu_68::Normalizer::Normalizer(icu_68::Normalizer const&)  [LegacyExports.cpp:1387]
+  icu_68::Normalizer::Normalizer(icu_68::Normalizer const&)  [LegacyExports.cpp:5450]
+  icu_68::Normalizer::Normalizer(icu_68::UnicodeString const&, UNormalizationMode)  [LegacyExports.cpp:6291]
+  icu_68::Normalizer::Normalizer(icu_68::UnicodeString const&, UNormalizationMode)  [LegacyExports.cpp:6045]
+  icu_68::Normalizer::clearBuffer()  [LegacyExports.cpp:792]
+  icu_68::Normalizer::clone() const  [LegacyExports.cpp:4860]
+  icu_68::Normalizer::current()  [LegacyExports.cpp:1645]
+  icu_68::Normalizer::endIndex() const  [LegacyExports.cpp:3805]
+  icu_68::Normalizer::first()  [LegacyExports.cpp:1293]
+  icu_68::Normalizer::getIndex() const  [LegacyExports.cpp:433]
+  icu_68::Normalizer::getOption(int) const  [LegacyExports.cpp:7308]
+  icu_68::Normalizer::getText(icu_68::UnicodeString&)  [LegacyExports.cpp:3417]
+  icu_68::Normalizer::getUMode() const  [LegacyExports.cpp:4322]
+  icu_68::Normalizer::hashCode() const  [LegacyExports.cpp:2917]
+  icu_68::Normalizer::init()  [LegacyExports.cpp:3494]
+  icu_68::Normalizer::last()  [LegacyExports.cpp:5711]
+  icu_68::Normalizer::next()  [LegacyExports.cpp:8053]
+  icu_68::Normalizer::nextNormalize()  [LegacyExports.cpp:6475]
+  icu_68::Normalizer::operator!=(icu_68::Normalizer const&) const  [LegacyExports.cpp:353] NID=07l6cysr09c sym=_ZNK6icu_6810NormalizerneERKS0_
+  icu_68::Normalizer::operator==(icu_68::Normalizer const&) const  [LegacyExports.cpp:5454]
+  icu_68::Normalizer::previous()  [LegacyExports.cpp:3280]
+  icu_68::Normalizer::previousNormalize()  [LegacyExports.cpp:8375]
+  icu_68::Normalizer::reset()  [LegacyExports.cpp:7729]
+  icu_68::Normalizer::setIndexOnly(int)  [LegacyExports.cpp:3712]
+  icu_68::Normalizer::setMode(UNormalizationMode)  [LegacyExports.cpp:2148]
+  icu_68::Normalizer::setOption(int, signed char)  [LegacyExports.cpp:6444]
+  icu_68::Normalizer::setText(icu_68::CharacterIterator const&, UErrorCode&)  [LegacyExports.cpp:6177]
+  icu_68::Normalizer::setText(icu_68::ConstChar16Ptr, int, UErrorCode&)  [LegacyExports.cpp:1723]
+  icu_68::Normalizer::setText(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:5946]
+  icu_68::Normalizer::startIndex() const  [LegacyExports.cpp:7058]
+  icu_68::Normalizer::~Normalizer()  [LegacyExports.cpp:2564]
+  icu_68::Normalizer::~Normalizer()  [LegacyExports.cpp:3793]
+  icu_68::Normalizer::~Normalizer()  [LegacyExports.cpp:3163]
+## B7 CanonicalIterator [B/F1] (16)
+  icu_68::CanonicalIterator::CanonicalIterator(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:750]
+  icu_68::CanonicalIterator::CanonicalIterator(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:3374]
+  icu_68::CanonicalIterator::cleanPieces()  [LegacyExports.cpp:8284]
+  icu_68::CanonicalIterator::extract(icu_68::Hashtable*, int, char16_t const*, int, int, UErrorCode&)  [LegacyExports.cpp:314]
+  icu_68::CanonicalIterator::getDynamicClassID() const  [LegacyExports.cpp:4835]
+  icu_68::CanonicalIterator::getEquivalents(icu_68::UnicodeString const&, int&, UErrorCode&)  [LegacyExports.cpp:6644]
+  icu_68::CanonicalIterator::getEquivalents2(icu_68::Hashtable*, char16_t const*, int, UErrorCode&)  [LegacyExports.cpp:1692]
+  icu_68::CanonicalIterator::getSource()  [LegacyExports.cpp:6916]
+  icu_68::CanonicalIterator::getStaticClassID()  [LegacyExports.cpp:4581]
+  icu_68::CanonicalIterator::next()  [LegacyExports.cpp:1085]
+  icu_68::CanonicalIterator::permute(icu_68::UnicodeString&, signed char, icu_68::Hashtable*, UErrorCode&)  [LegacyExports.cpp:6596]
+  icu_68::CanonicalIterator::reset()  [LegacyExports.cpp:2669]
+  icu_68::CanonicalIterator::setSource(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:3216]
+  icu_68::CanonicalIterator::~CanonicalIterator()  [LegacyExports.cpp:8169]
+  icu_68::CanonicalIterator::~CanonicalIterator()  [LegacyExports.cpp:7492]
+  icu_68::CanonicalIterator::~CanonicalIterator()  [LegacyExports.cpp:7409]
+## B8 Trie inline (BytesTrie, UCharsTrie, UCharsTrieBuilder) [B/21959] (47)
+  icu_68::BytesTrie::BytesTrie(icu_68::BytesTrie const&)  [LegacyExports.cpp:2645] NID=Fb94eVIlvVQ sym=_ZN6icu_689BytesTrieC1ERKS0_
+  icu_68::BytesTrie::BytesTrie(icu_68::BytesTrie const&)  [LegacyExports.cpp:9078] NID=yT2KrJcVN2w sym=_ZN6icu_689BytesTrieC2ERKS0_
+  icu_68::BytesTrie::BytesTrie(void const*)  [LegacyExports.cpp:2925] NID=HSD+wDNUC4Q sym=_ZN6icu_689BytesTrieC1EPKv
+  icu_68::BytesTrie::BytesTrie(void const*)  [LegacyExports.cpp:4728] NID=TzTAzAs0BSM sym=_ZN6icu_689BytesTrieC2EPKv
+  icu_68::BytesTrie::BytesTrie(void*, void const*)  [LegacyExports.cpp:1145] NID=6+Yy8QFHM0c sym=_ZN6icu_689BytesTrieC2EPvPKv
+  icu_68::BytesTrie::BytesTrie(void*, void const*)  [LegacyExports.cpp:4891] NID=VCQ0G47pkEc sym=_ZN6icu_689BytesTrieC1EPvPKv
+  icu_68::BytesTrie::Iterator::getValue() const  [LegacyExports.cpp:5623] NID=b-Ve4dnYu2Y sym=_ZNK6icu_689BytesTrie8Iterator8getValueEv
+  icu_68::BytesTrie::first(int)  [LegacyExports.cpp:6694] NID=iEfX3KVKXaM sym=_ZN6icu_689BytesTrie5firstEi
+  icu_68::BytesTrie::getState64() const  [LegacyExports.cpp:227] NID=-JE46LEGd1Q sym=_ZNK6icu_689BytesTrie10getState64Ev
+  icu_68::BytesTrie::getValue() const  [LegacyExports.cpp:3914] NID=Og5tvEt3WEA sym=_ZNK6icu_689BytesTrie8getValueEv
+  icu_68::BytesTrie::hasUniqueValue(int&) const  [LegacyExports.cpp:147] NID=+tN1MNhj0w0 sym=_ZNK6icu_689BytesTrie14hasUniqueValueERi
+  icu_68::BytesTrie::reset()  [LegacyExports.cpp:6973] NID=jWRVaFD48fY sym=_ZN6icu_689BytesTrie5resetEv
+  icu_68::BytesTrie::resetToState(icu_68::BytesTrie::State const&)  [LegacyExports.cpp:3581] NID=M5mQPzN5Ra0 sym=_ZN6icu_689BytesTrie12resetToStateERKNS0_5StateE
+  icu_68::BytesTrie::resetToState64(unsigned long)  [LegacyExports.cpp:981] NID=50zuUppOUQQ sym=_ZN6icu_689BytesTrie14resetToState64Em
+  icu_68::BytesTrie::saveState(icu_68::BytesTrie::State&) const  [LegacyExports.cpp:2369] NID=DpVbD395FfQ sym=_ZNK6icu_689BytesTrie9saveStateERNS0_5StateE
+  icu_68::BytesTrie::skipDelta(unsigned char const*)  [LegacyExports.cpp:242] NID=-PUXbMD1aIo sym=_ZN6icu_689BytesTrie9skipDeltaEPKh
+  icu_68::BytesTrie::skipValue(unsigned char const*)  [LegacyExports.cpp:7256] NID=m4C91hyQ52U sym=_ZN6icu_689BytesTrie9skipValueEPKh
+  icu_68::BytesTrie::skipValue(unsigned char const*, int)  [LegacyExports.cpp:6073] NID=e7ZvEjJf4To sym=_ZN6icu_689BytesTrie9skipValueEPKhi
+  icu_68::BytesTrie::stop()  [LegacyExports.cpp:3702] NID=N757y37H3kg sym=_ZN6icu_689BytesTrie4stopEv
+  icu_68::BytesTrie::valueResult(int)  [LegacyExports.cpp:3148] NID=J6sbFQ7s7u4 sym=_ZN6icu_689BytesTrie11valueResultEi
+  icu_68::UCharsTrie::Iterator::getString() const  [LegacyExports.cpp:4138] NID=Q9SoBg-fA5Y sym=_ZNK6icu_6810UCharsTrie8Iterator9getStringEv
+  icu_68::UCharsTrie::Iterator::getValue() const  [LegacyExports.cpp:3320] NID=KIthnNHYOFc sym=_ZNK6icu_6810UCharsTrie8Iterator8getValueEv
+  icu_68::UCharsTrie::Iterator::truncateAndStop()  [LegacyExports.cpp:4232] NID=QjkkOo0rsYg sym=_ZN6icu_6810UCharsTrie8Iterator15truncateAndStopEv
+  icu_68::UCharsTrie::UCharsTrie(char16_t*, char16_t const*)  [LegacyExports.cpp:1671] NID=9PVNcvBLDwM sym=_ZN6icu_6810UCharsTrieC1EPDsPKDs
+  icu_68::UCharsTrie::UCharsTrie(char16_t*, char16_t const*)  [LegacyExports.cpp:2084] NID=CA9+P32+DwY sym=_ZN6icu_6810UCharsTrieC2EPDsPKDs
+  icu_68::UCharsTrie::UCharsTrie(icu_68::ConstChar16Ptr)  [LegacyExports.cpp:6014] NID=deufikfeZZI sym=_ZN6icu_6810UCharsTrieC2ENS_14ConstChar16PtrE
+  icu_68::UCharsTrie::UCharsTrie(icu_68::ConstChar16Ptr)  [LegacyExports.cpp:8426] NID=uJbTUKDL3hE sym=_ZN6icu_6810UCharsTrieC1ENS_14ConstChar16PtrE
+  icu_68::UCharsTrie::UCharsTrie(icu_68::UCharsTrie const&)  [LegacyExports.cpp:3175] NID=JI-0NqOZkRw sym=_ZN6icu_6810UCharsTrieC2ERKS0_
+  icu_68::UCharsTrie::UCharsTrie(icu_68::UCharsTrie const&)  [LegacyExports.cpp:6689] NID=iCqbQACa19M sym=_ZN6icu_6810UCharsTrieC1ERKS0_
+  icu_68::UCharsTrie::first(int)  [LegacyExports.cpp:3007] NID=IIIJruK0CGs sym=_ZN6icu_6810UCharsTrie5firstEi
+  icu_68::UCharsTrie::getState64() const  [LegacyExports.cpp:653] NID=2WP+PRN+Tm8 sym=_ZNK6icu_6810UCharsTrie10getState64Ev
+  icu_68::UCharsTrie::getValue() const  [LegacyExports.cpp:8576] NID=vJ49MTq8T3U sym=_ZNK6icu_6810UCharsTrie8getValueEv
+  icu_68::UCharsTrie::hasUniqueValue(int&) const  [LegacyExports.cpp:5551] NID=aSMFZAc0k2o sym=_ZNK6icu_6810UCharsTrie14hasUniqueValueERi
+  icu_68::UCharsTrie::jumpByDelta(char16_t const*)  [LegacyExports.cpp:9250] NID=zjs5ZIIBqqI sym=_ZN6icu_6810UCharsTrie11jumpByDeltaEPKDs
+  icu_68::UCharsTrie::readNodeValue(char16_t const*, int)  [LegacyExports.cpp:1826] NID=AWzPZ6bpeAU sym=_ZN6icu_6810UCharsTrie13readNodeValueEPKDsi
+  icu_68::UCharsTrie::readValue(char16_t const*, int)  [LegacyExports.cpp:5163] NID=XNUmN6q2chw sym=_ZN6icu_6810UCharsTrie9readValueEPKDsi
+  icu_68::UCharsTrie::reset()  [LegacyExports.cpp:3518] NID=LYLtEUxjh30 sym=_ZN6icu_6810UCharsTrie5resetEv
+  icu_68::UCharsTrie::resetToState(icu_68::UCharsTrie::State const&)  [LegacyExports.cpp:1331] NID=7Al54-CaiIQ sym=_ZN6icu_6810UCharsTrie12resetToStateERKNS0_5StateE
+  icu_68::UCharsTrie::resetToState64(unsigned long)  [LegacyExports.cpp:2790] NID=GWjCpRNGl6E sym=_ZN6icu_6810UCharsTrie14resetToState64Em
+  icu_68::UCharsTrie::saveState(icu_68::UCharsTrie::State&) const  [LegacyExports.cpp:1946] NID=BN+Ns+V0xq4 sym=_ZNK6icu_6810UCharsTrie9saveStateERNS0_5StateE
+  icu_68::UCharsTrie::skipDelta(char16_t const*)  [LegacyExports.cpp:5348] NID=YizUB2G34EY sym=_ZN6icu_6810UCharsTrie9skipDeltaEPKDs
+  icu_68::UCharsTrie::skipNodeValue(char16_t const*, int)  [LegacyExports.cpp:3613] NID=MEBzUOmftn4 sym=_ZN6icu_6810UCharsTrie13skipNodeValueEPKDsi
+  icu_68::UCharsTrie::skipValue(char16_t const*)  [LegacyExports.cpp:2275] NID=DArdMok4CAM sym=_ZN6icu_6810UCharsTrie9skipValueEPKDs
+  icu_68::UCharsTrie::skipValue(char16_t const*, int)  [LegacyExports.cpp:3586] NID=M63i58XoLaM sym=_ZN6icu_6810UCharsTrie9skipValueEPKDsi
+  icu_68::UCharsTrie::stop()  [LegacyExports.cpp:2559] NID=EsB4-0-aEyQ sym=_ZN6icu_6810UCharsTrie4stopEv
+  icu_68::UCharsTrie::valueResult(int)  [LegacyExports.cpp:5202] NID=Xaym0bZsDho sym=_ZN6icu_6810UCharsTrie11valueResultEi
+  icu_68::UCharsTrieBuilder::clear()  [LegacyExports.cpp:7634] NID=oGw+hI-CVD0 sym=_ZN6icu_6817UCharsTrieBuilder5clearEv
+## B9 CharString/Edits/UVector/UVector32/UStack inline [B/21959] (71)
+  icu_68::CharString::CharString()  [LegacyExports.cpp:339] NID=06kWUyne1pI sym=_ZN6icu_6810CharStringC1Ev
+  icu_68::CharString::CharString(char const*, int, UErrorCode&)  [LegacyExports.cpp:3301] NID=KBiJX7uBSwk sym=_ZN6icu_6810CharStringC2EPKciR10UErrorCode
+  icu_68::CharString::CharString(char const*, int, UErrorCode&)  [LegacyExports.cpp:5780] NID=bwporVBRX1U sym=_ZN6icu_6810CharStringC1EPKciR10UErrorCode
+  icu_68::CharString::CharString(icu_68::CharString const&, UErrorCode&)  [LegacyExports.cpp:8511] NID=uw-LwJbM-FI sym=_ZN6icu_6810CharStringC1ERKS0_R10UErrorCode
+  icu_68::CharString::CharString(icu_68::CharString const&, UErrorCode&)  [LegacyExports.cpp:9138] NID=yjKiaXVikr8 sym=_ZN6icu_6810CharStringC2ERKS0_R10UErrorCode
+  icu_68::CharString::CharString(icu_68::StringPiece, UErrorCode&)  [LegacyExports.cpp:5282] NID=Y9jdWI3QUnU sym=_ZN6icu_6810CharStringC1ENS_11StringPieceER10UErrorCode
+  icu_68::CharString::CharString(icu_68::StringPiece, UErrorCode&)  [LegacyExports.cpp:5806] NID=c5WIVD3IdsA sym=_ZN6icu_6810CharStringC2ENS_11StringPieceER10UErrorCode
+  icu_68::CharString::append(icu_68::CharString const&, UErrorCode&)  [LegacyExports.cpp:3818] NID=O4trU+dXByY sym=_ZN6icu_6810CharString6appendERKS0_R10UErrorCode
+  icu_68::CharString::append(icu_68::StringPiece, UErrorCode&)  [LegacyExports.cpp:6907] NID=j5KwqH5Oo60 sym=_ZN6icu_6810CharString6appendENS_11StringPieceER10UErrorCode
+  icu_68::CharString::clear()  [LegacyExports.cpp:6255] NID=fUfa06jVR+c sym=_ZN6icu_6810CharString5clearEv
+  icu_68::CharString::data()  [LegacyExports.cpp:9237] NID=zhMBwQWHeJI sym=_ZN6icu_6810CharString4dataEv
+  icu_68::CharString::data() const  [LegacyExports.cpp:1497] NID=8V2Mt5IsCk4 sym=_ZNK6icu_6810CharString4dataEv
+  icu_68::CharString::isEmpty() const  [LegacyExports.cpp:3998] NID=PPP-EGQo+oo sym=_ZNK6icu_6810CharString7isEmptyEv
+  icu_68::CharString::length() const  [LegacyExports.cpp:2536] NID=Eq7evA9obrg sym=_ZNK6icu_6810CharString6lengthEv
+  icu_68::CharString::operator!=(icu_68::StringPiece) const  [LegacyExports.cpp:1027] NID=5NBMAeDDAR0 sym=_ZNK6icu_6810CharStringneENS_11StringPieceE
+  icu_68::CharString::operator==(icu_68::StringPiece) const  [LegacyExports.cpp:5593] NID=aiiMugfIM7o sym=_ZNK6icu_6810CharStringeqENS_11StringPieceE
+  icu_68::CharString::operator[](int) const  [LegacyExports.cpp:1727] NID=9hMhu0fnYD8 sym=_ZNK6icu_6810CharStringixEi
+  icu_68::CharString::toStringPiece() const  [LegacyExports.cpp:214] NID=-HN1FUTwb-Y sym=_ZNK6icu_6810CharString13toStringPieceEv
+  icu_68::CharString::~CharString()  [LegacyExports.cpp:348] NID=07Vf0tgcA0A sym=_ZN6icu_6810CharStringD2Ev
+  icu_68::CharString::~CharString()  [LegacyExports.cpp:7278] NID=m7fJCHWIHlo sym=_ZN6icu_6810CharStringD1Ev
+  icu_68::Edits::Edits()  [LegacyExports.cpp:1172] NID=68uKzUhNGcw sym=_ZN6icu_685EditsC2Ev
+  icu_68::Edits::Edits()  [LegacyExports.cpp:5719] NID=bZ1DVZdIg90 sym=_ZN6icu_685EditsC1Ev
+  icu_68::Edits::Edits(icu_68::Edits const&)  [LegacyExports.cpp:878] NID=49T6Z4UNfkc sym=_ZN6icu_685EditsC1ERKS0_
+  icu_68::Edits::Edits(icu_68::Edits const&)  [LegacyExports.cpp:4334] NID=RKPntPwRVJ0 sym=_ZN6icu_685EditsC2ERKS0_
+  icu_68::Edits::Iterator::Iterator()  [LegacyExports.cpp:386] NID=0MTJN5cvZGI sym=_ZN6icu_685Edits8IteratorC2Ev
+  icu_68::Edits::Iterator::destinationIndex() const  [LegacyExports.cpp:6675] NID=i37aj1V1lCo sym=_ZNK6icu_685Edits8Iterator16destinationIndexEv
+  icu_68::Edits::Iterator::findDestinationIndex(int, UErrorCode&)  [LegacyExports.cpp:8805] NID=x9VLNbp-0bc sym=_ZN6icu_685Edits8Iterator20findDestinationIndexEiR10UErrorCode
+  icu_68::Edits::Iterator::findSourceIndex(int, UErrorCode&)  [LegacyExports.cpp:5291] NID=YFl7BiM3B6E sym=_ZN6icu_685Edits8Iterator15findSourceIndexEiR10UErrorCode
+  icu_68::Edits::Iterator::hasChange() const  [LegacyExports.cpp:6609] NID=hh5ROMS-IAY sym=_ZNK6icu_685Edits8Iterator9hasChangeEv
+  icu_68::Edits::Iterator::newLength() const  [LegacyExports.cpp:4513] NID=SP9rMasauGo sym=_ZNK6icu_685Edits8Iterator9newLengthEv
+  icu_68::Edits::Iterator::next(UErrorCode&)  [LegacyExports.cpp:7117] NID=krY8IJeESWM sym=_ZN6icu_685Edits8Iterator4nextER10UErrorCode
+  icu_68::Edits::Iterator::oldLength() const  [LegacyExports.cpp:1423] NID=7sukzrX-FQ4 sym=_ZNK6icu_685Edits8Iterator9oldLengthEv
+  icu_68::Edits::Iterator::replacementIndex() const  [LegacyExports.cpp:8292] NID=tCRUBE4pMPk sym=_ZNK6icu_685Edits8Iterator16replacementIndexEv
+  icu_68::Edits::Iterator::sourceIndex() const  [LegacyExports.cpp:5033] NID=WXYlroAVMGY sym=_ZNK6icu_685Edits8Iterator11sourceIndexEv
+  icu_68::Edits::getCoarseChangesIterator() const  [LegacyExports.cpp:8071] NID=rnd4RdgRN6o sym=_ZNK6icu_685Edits24getCoarseChangesIteratorEv
+  icu_68::Edits::getCoarseIterator() const  [LegacyExports.cpp:667] NID=2kDzl5NtoCI sym=_ZNK6icu_685Edits17getCoarseIteratorEv
+  icu_68::Edits::getFineChangesIterator() const  [LegacyExports.cpp:2391] NID=DwlyaFau3Ho sym=_ZNK6icu_685Edits22getFineChangesIteratorEv
+  icu_68::Edits::getFineIterator() const  [LegacyExports.cpp:686] NID=2qCRtOAee+4 sym=_ZNK6icu_685Edits15getFineIteratorEv
+  icu_68::Edits::hasChanges() const  [LegacyExports.cpp:8521] NID=uy004AKIiV8 sym=_ZNK6icu_685Edits10hasChangesEv
+  icu_68::Edits::lastUnit() const  [LegacyExports.cpp:7946] NID=qZpoCMIWjho sym=_ZNK6icu_685Edits8lastUnitEv
+  icu_68::Edits::lengthDelta() const  [LegacyExports.cpp:9069] NID=yH0uHhM3qwE sym=_ZNK6icu_685Edits11lengthDeltaEv
+  icu_68::Edits::numberOfChanges() const  [LegacyExports.cpp:1093] NID=5jXnzyO60HQ sym=_ZNK6icu_685Edits15numberOfChangesEv
+  icu_68::Edits::setLastUnit(int)  [LegacyExports.cpp:9186] NID=zJY1wEUT9to sym=_ZN6icu_685Edits11setLastUnitEi
+  icu_68::UStack::empty() const  [LegacyExports.cpp:7108] NID=knnq9laAo5U sym=_ZNK6icu_686UStack5emptyEv
+  icu_68::UStack::peek() const  [LegacyExports.cpp:7986] NID=r2X-hz282fU sym=_ZNK6icu_686UStack4peekEv
+  icu_68::UStack::peeki() const  [LegacyExports.cpp:2097] NID=CEg4Zlknm8A sym=_ZNK6icu_686UStack5peekiEv
+  icu_68::UStack::push(int, UErrorCode&)  [LegacyExports.cpp:3421] NID=L+V3HR8yPRQ sym=_ZN6icu_686UStack4pushEiR10UErrorCode
+  icu_68::UStack::push(void*, UErrorCode&)  [LegacyExports.cpp:5775] NID=bwB4BWbM6QI sym=_ZN6icu_686UStack4pushEPvR10UErrorCode
+  icu_68::UVector32::addElement(int, UErrorCode&)  [LegacyExports.cpp:2297] NID=DQwurb1sT0M sym=_ZN6icu_689UVector3210addElementEiR10UErrorCode
+  icu_68::UVector32::contains(int) const  [LegacyExports.cpp:7396] NID=mr1Iv7iiMow sym=_ZNK6icu_689UVector328containsEi
+  icu_68::UVector32::elementAti(int) const  [LegacyExports.cpp:2712] NID=G+p7q-YT24Q sym=_ZNK6icu_689UVector3210elementAtiEi
+  icu_68::UVector32::empty() const  [LegacyExports.cpp:1880] NID=AtmDJNcrTd0 sym=_ZNK6icu_689UVector325emptyEv
+  icu_68::UVector32::ensureCapacity(int, UErrorCode&)  [LegacyExports.cpp:7887] NID=qDaMG0PKU+8 sym=_ZN6icu_689UVector3214ensureCapacityEiR10UErrorCode
+  icu_68::UVector32::getBuffer() const  [LegacyExports.cpp:4051] NID=Pe-ta4h9VJ0 sym=_ZNK6icu_689UVector329getBufferEv
+  icu_68::UVector32::isEmpty() const  [LegacyExports.cpp:2823] NID=GfJNDMsBEAo sym=_ZNK6icu_689UVector327isEmptyEv
+  icu_68::UVector32::lastElementi() const  [LegacyExports.cpp:5436] NID=Zirdf28ZMIE sym=_ZNK6icu_689UVector3212lastElementiEv
+  icu_68::UVector32::operator!=(icu_68::UVector32 const&)  [LegacyExports.cpp:707] NID=2y-9xpH0F-s sym=_ZN6icu_689UVector32neERKS0_
+  icu_68::UVector32::peeki() const  [LegacyExports.cpp:7317] NID=mJis0hBrDZ4 sym=_ZNK6icu_689UVector325peekiEv
+  icu_68::UVector32::popFrame(int)  [LegacyExports.cpp:5541] NID=aRlIwBiVVwk sym=_ZN6icu_689UVector328popFrameEi
+  icu_68::UVector32::popi()  [LegacyExports.cpp:1915] NID=BBY8MS3YeVM sym=_ZN6icu_689UVector324popiEv
+  icu_68::UVector32::push(int, UErrorCode&)  [LegacyExports.cpp:4301] NID=R5kS2YcFHgs sym=_ZN6icu_689UVector324pushEiR10UErrorCode
+  icu_68::UVector32::reserveBlock(int, UErrorCode&)  [LegacyExports.cpp:809] NID=3bI32XONrnU sym=_ZN6icu_689UVector3212reserveBlockEiR10UErrorCode
+  icu_68::UVector32::size() const  [LegacyExports.cpp:9036] NID=y7ep3yHJDpU sym=_ZNK6icu_689UVector324sizeEv
+  icu_68::UVector::contains(int) const  [LegacyExports.cpp:3832] NID=OCjPaqrINAc sym=_ZNK6icu_687UVector8containsEi
+  icu_68::UVector::contains(void*) const  [LegacyExports.cpp:5154] NID=XKq967nGz3k sym=_ZNK6icu_687UVector8containsEPv
+  icu_68::UVector::isEmpty() const  [LegacyExports.cpp:458] NID=0ysbJYyPbig sym=_ZNK6icu_687UVector7isEmptyEv
+  icu_68::UVector::lastElement() const  [LegacyExports.cpp:3434] NID=L2qqjRb7Ufg sym=_ZNK6icu_687UVector11lastElementEv
+  icu_68::UVector::lastElementi() const  [LegacyExports.cpp:2468] NID=ENKm2i0IIrw sym=_ZNK6icu_687UVector12lastElementiEv
+  icu_68::UVector::operator!=(icu_68::UVector const&)  [LegacyExports.cpp:9152] NID=yuIik2mcgeM sym=_ZN6icu_687UVectorneERKS0_
+  icu_68::UVector::operator[](int) const  [LegacyExports.cpp:76] NID=+RRw8HqDZeM sym=_ZNK6icu_687UVectorixEi
+  icu_68::UVector::size() const  [LegacyExports.cpp:2280] NID=DCVdYpWxC1I sym=_ZNK6icu_687UVector4sizeEv
+## B10 UObject/ParsePosition/ErrorCode/iterator/sink inline [B/21959] (46)
+  icu_68::Appendable::Appendable()  [LegacyExports.cpp:8656] NID=vo6bvI+oYEw sym=_ZN6icu_6810AppendableC2Ev
+  icu_68::ByteSink::AppendU8(char const*, int)  [LegacyExports.cpp:2685] NID=Fqdkkb9sHiY sym=_ZN6icu_688ByteSink8AppendU8EPKci
+  icu_68::ByteSink::ByteSink()  [LegacyExports.cpp:8279] NID=t1kRYepQFw0 sym=_ZN6icu_688ByteSinkC2Ev
+  icu_68::ByteSinkUtil::appendCodePoint(unsigned char const*, unsigned char const*, int, icu_68::ByteSink&, icu_68::Edits*)  [LegacyExports.cpp:4737] NID=U+K0Kv7v-Hw sym=_ZN6icu_6812ByteSinkUtil15appendCodePointEPKhS2_iRNS_8ByteSinkEPNS_5EditsE
+  icu_68::ByteSinkUtil::appendUnchanged(unsigned char const*, int, icu_68::ByteSink&, unsigned int, icu_68::Edits*, UErrorCode&)  [LegacyExports.cpp:9117] NID=yeiwp5OQZUo sym=_ZN6icu_6812ByteSinkUtil15appendUnchangedEPKhiRNS_8ByteSinkEjPNS_5EditsER10UErrorCode
+  icu_68::CharacterIterator::endIndex() const  [LegacyExports.cpp:1587] NID=91mpdjHGIP4 sym=_ZNK6icu_6817CharacterIterator8endIndexEv
+  icu_68::CharacterIterator::getIndex() const  [LegacyExports.cpp:2862] NID=GyQvtJfBhxk sym=_ZNK6icu_6817CharacterIterator8getIndexEv
+  icu_68::CharacterIterator::getLength() const  [LegacyExports.cpp:8319] NID=tLuHMUUGAbU sym=_ZNK6icu_6817CharacterIterator9getLengthEv
+  icu_68::CharacterIterator::setToEnd()  [LegacyExports.cpp:5010] NID=WL6SpH8LNlA sym=_ZN6icu_6817CharacterIterator8setToEndEv
+  icu_68::CharacterIterator::startIndex() const  [LegacyExports.cpp:4082] NID=PpGttpUbT8k sym=_ZNK6icu_6817CharacterIterator10startIndexEv
+  icu_68::CheckedArrayByteSink::NumberOfBytesAppended() const  [LegacyExports.cpp:4639] NID=TED5T0OpJ6Q sym=_ZNK6icu_6820CheckedArrayByteSink21NumberOfBytesAppendedEv
+  icu_68::CheckedArrayByteSink::NumberOfBytesWritten() const  [LegacyExports.cpp:5189] NID=XWCVSiFPVtI sym=_ZNK6icu_6820CheckedArrayByteSink20NumberOfBytesWrittenEv
+  icu_68::CheckedArrayByteSink::Overflowed() const  [LegacyExports.cpp:8728] NID=wORJc9ExK-U sym=_ZNK6icu_6820CheckedArrayByteSink10OverflowedEv
+  icu_68::ErrorCode::ErrorCode()  [LegacyExports.cpp:745] NID=3Dov9hmHaAk sym=_ZN6icu_689ErrorCodeC2Ev
+  icu_68::ErrorCode::ErrorCode()  [LegacyExports.cpp:281] NID=-nIZEq0wDP8 sym=_ZN6icu_689ErrorCodeC1Ev
+  icu_68::ErrorCode::get() const  [LegacyExports.cpp:8884] NID=xh6w4XzEvrE sym=_ZNK6icu_689ErrorCode3getEv
+  icu_68::ErrorCode::isFailure() const  [LegacyExports.cpp:5059] NID=WhxoT9o30p8 sym=_ZNK6icu_689ErrorCode9isFailureEv
+  icu_68::ErrorCode::isSuccess() const  [LegacyExports.cpp:2612] NID=FVn20-GjG3U sym=_ZNK6icu_689ErrorCode9isSuccessEv
+  icu_68::ErrorCode::operator UErrorCode&()  [LegacyExports.cpp:7098] NID=km+ASLjmiC4 sym=_ZN6icu_689ErrorCodecvR10UErrorCodeEv
+  icu_68::ErrorCode::operator UErrorCode*()  [LegacyExports.cpp:6761] NID=irJxwJwbxlU sym=_ZN6icu_689ErrorCodecvP10UErrorCodeEv
+  icu_68::ErrorCode::set(UErrorCode)  [LegacyExports.cpp:5054] NID=Wf5woiuN9RU sym=_ZN6icu_689ErrorCode3setE10UErrorCode
+  icu_68::ForwardCharacterIterator::operator!=(icu_68::ForwardCharacterIterator const&) const  [LegacyExports.cpp:4046] NID=PdtW+bHNlcU sym=_ZNK6icu_6824ForwardCharacterIteratorneERKS0_
+  icu_68::ForwardCharacterIterator::operator=(icu_68::ForwardCharacterIterator const&)  [LegacyExports.cpp:3452] NID=L9fV3S2-iU8 sym=_ZN6icu_6824ForwardCharacterIteratoraSERKS0_
+  icu_68::ICU_Utility::makeBogusString()  [LegacyExports.cpp:318] NID=0+EP910KiRY sym=_ZN6icu_6811ICU_Utility15makeBogusStringEv
+  icu_68::ParsePosition::ParsePosition()  [LegacyExports.cpp:3643] NID=MQuZ4MzYvZw sym=_ZN6icu_6813ParsePositionC1Ev
+  icu_68::ParsePosition::ParsePosition()  [LegacyExports.cpp:3923] NID=Opz1C8EZDlU sym=_ZN6icu_6813ParsePositionC2Ev
+  icu_68::ParsePosition::ParsePosition(icu_68::ParsePosition const&)  [LegacyExports.cpp:1519] NID=8h9vn9x0sa4 sym=_ZN6icu_6813ParsePositionC1ERKS0_
+  icu_68::ParsePosition::ParsePosition(int)  [LegacyExports.cpp:1159] NID=661mp52xIO4 sym=_ZN6icu_6813ParsePositionC2Ei
+  icu_68::ParsePosition::ParsePosition(int)  [LegacyExports.cpp:4387] NID=RiAyC7qKRko sym=_ZN6icu_6813ParsePositionC1Ei
+  icu_68::ParsePosition::getErrorIndex() const  [LegacyExports.cpp:4576] NID=SpYFGOWB7pM sym=_ZNK6icu_6813ParsePosition13getErrorIndexEv
+  icu_68::ParsePosition::operator!=(icu_68::ParsePosition const&) const  [LegacyExports.cpp:4219] NID=QbGY8o9qIRQ sym=_ZNK6icu_6813ParsePositionneERKS0_
+  icu_68::ParsePosition::operator=(icu_68::ParsePosition const&)  [LegacyExports.cpp:2345] NID=DcHjQjQ3icA sym=_ZN6icu_6813ParsePositionaSERKS0_
+  icu_68::ParsePosition::operator==(icu_68::ParsePosition const&) const  [LegacyExports.cpp:7859] NID=q6+BMQkDeq4 sym=_ZNK6icu_6813ParsePositioneqERKS0_
+  icu_68::ParsePosition::setErrorIndex(int)  [LegacyExports.cpp:8314] NID=tJCcHU3yuD4 sym=_ZN6icu_6813ParsePosition13setErrorIndexEi
+  icu_68::ParsePosition::setIndex(int)  [LegacyExports.cpp:4979] NID=WClCeFjJuRE sym=_ZN6icu_6813ParsePosition8setIndexEi
+  icu_68::Replaceable::Replaceable()  [LegacyExports.cpp:6711] NID=iO1ZBSuY0fA sym=_ZN6icu_6811ReplaceableC2Ev
+  icu_68::Replaceable::charAt(int) const  [LegacyExports.cpp:6409] NID=gKn2ySmvwDo sym=_ZNK6icu_6811Replaceable6charAtEi
+  icu_68::Replaceable::length() const  [LegacyExports.cpp:3241] NID=JpxcMELea4U sym=_ZNK6icu_6811Replaceable6lengthEv
+  icu_68::UMemory::operator delete(void*, void*)  [LegacyExports.cpp:5733] NID=bgX+dtmmGbI sym=_ZN6icu_687UMemorydlEPvS1_
+  icu_68::UMemory::operator new(unsigned long, void*)  [LegacyExports.cpp:5343] NID=YeP4G-rHOIw sym=_ZN6icu_687UMemorynwEmPv
+  icu_68::UObject::UObject()  [LegacyExports.cpp:4069] NID=PklK-cEJBgM sym=_ZN6icu_687UObjectC1Ev
+  icu_68::UObject::UObject()  [LegacyExports.cpp:6932] NID=jCEAhlQoJXY sym=_ZN6icu_687UObjectC2Ev
+  icu_68::UObject::UObject(icu_68::UObject const&)  [LegacyExports.cpp:2224] NID=CoyVOlkpxY4 sym=_ZN6icu_687UObjectC2ERKS0_
+  icu_68::UObject::UObject(icu_68::UObject const&)  [LegacyExports.cpp:4382] NID=RfrqmtAotx4 sym=_ZN6icu_687UObjectC1ERKS0_
+  icu_68::UnicodeStringAppendable::UnicodeStringAppendable(icu_68::UnicodeString&)  [LegacyExports.cpp:2725] NID=G6zL5dfxfyk sym=_ZN6icu_6823UnicodeStringAppendableC2ERNS_13UnicodeStringE
+  icu_68::UnicodeStringAppendable::UnicodeStringAppendable(icu_68::UnicodeString&)  [LegacyExports.cpp:6564] NID=hNM0CNS6Gx4 sym=_ZN6icu_6823UnicodeStringAppendableC1ERNS_13UnicodeStringE
+## B11 Locale object model (data-free part) + LocaleBuilder + LocaleBased [B/stale-overlap] (50)
+  icu_68::Locale::Iterator::Iterator()  [LegacyExports.cpp:1972] NID=BTYflNjQB+E sym=_ZN6icu_686Locale8IteratorC2Ev
+  icu_68::Locale::Locale()  [LegacyExports.cpp:2568]
+  icu_68::Locale::Locale()  [LegacyExports.cpp:7476]
+  icu_68::Locale::Locale(char const*, char const*, char const*, char const*)  [LegacyExports.cpp:3233]
+  icu_68::Locale::Locale(char const*, char const*, char const*, char const*)  [LegacyExports.cpp:135]
+  icu_68::Locale::addLikelySubtags(UErrorCode&)  [LegacyExports.cpp:2532]
+  icu_68::Locale::canonicalize(UErrorCode&)  [LegacyExports.cpp:3847]
+  icu_68::Locale::createCanonical(char const*)  [LegacyExports.cpp:4555]
+  icu_68::Locale::createFromName(char const*)  [LegacyExports.cpp:7413]
+  icu_68::Locale::createKeywords(UErrorCode&) const  [LegacyExports.cpp:3720]
+  icu_68::Locale::createUnicodeKeywords(UErrorCode&) const  [LegacyExports.cpp:5242]
+  icu_68::Locale::forLanguageTag(icu_68::StringPiece, UErrorCode&)  [LegacyExports.cpp:8933]
+  icu_68::Locale::getAvailableLocales(int&)  [LegacyExports.cpp:3851]
+  icu_68::Locale::getDefault()  [LegacyExports.cpp:4700]
+  icu_68::Locale::getISO3Country() const  [LegacyExports.cpp:4504] touched-by=[14340, 14443]
+  icu_68::Locale::getISO3Language() const  [LegacyExports.cpp:3716] touched-by=[14340, 14443]
+  icu_68::Locale::getKeywordValue(char const*, char*, int, UErrorCode&) const  [LegacyExports.cpp:7189]
+  icu_68::Locale::getKeywordValue(icu_68::StringPiece, icu_68::ByteSink&, UErrorCode&) const  [LegacyExports.cpp:9053]
+  icu_68::Locale::getLCID() const  [LegacyExports.cpp:5441]
+  icu_68::Locale::getUnicodeKeywordValue(icu_68::StringPiece, icu_68::ByteSink&, UErrorCode&) const  [LegacyExports.cpp:3185]
+  icu_68::Locale::init(char const*, signed char)  [LegacyExports.cpp:6707]
+  icu_68::Locale::isBogus() const  [LegacyExports.cpp:2340] NID=DbYWYOMtcbQ sym=_ZNK6icu_686Locale7isBogusEv
+  icu_68::Locale::isRightToLeft() const  [LegacyExports.cpp:1600]
+  icu_68::Locale::minimizeSubtags(UErrorCode&)  [LegacyExports.cpp:6912]
+  icu_68::Locale::operator!=(icu_68::Locale const&) const  [LegacyExports.cpp:4190] NID=QJwd1wxTk4o sym=_ZNK6icu_686LocaleneERKS0_
+  icu_68::Locale::setDefault(icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:6978]
+  icu_68::Locale::setFromPOSIXID(char const*)  [LegacyExports.cpp:3391]
+  icu_68::Locale::setKeywordValue(char const*, char const*, UErrorCode&)  [LegacyExports.cpp:8181]
+  icu_68::Locale::setKeywordValue(icu_68::StringPiece, icu_68::StringPiece, UErrorCode&)  [LegacyExports.cpp:9057]
+  icu_68::Locale::setUnicodeKeywordValue(icu_68::StringPiece, icu_68::StringPiece, UErrorCode&)  [LegacyExports.cpp:4351]
+  icu_68::Locale::toLanguageTag(icu_68::ByteSink&, UErrorCode&) const  [LegacyExports.cpp:4318]
+  icu_68::LocaleBased::LocaleBased(char const*, char const*)  [LegacyExports.cpp:775] NID=3M77S7+mqc4 sym=_ZN6icu_6811LocaleBasedC1EPKcS2_
+  icu_68::LocaleBased::LocaleBased(char const*, char const*)  [LegacyExports.cpp:7873] NID=q6fbcLPayIo sym=_ZN6icu_6811LocaleBasedC2EPKcS2_
+  icu_68::LocaleBased::LocaleBased(char*, char*)  [LegacyExports.cpp:1718] NID=9bP-kPBX7UA sym=_ZN6icu_6811LocaleBasedC1EPcS1_
+  icu_68::LocaleBased::LocaleBased(char*, char*)  [LegacyExports.cpp:8219] NID=svSitLIoR0M sym=_ZN6icu_6811LocaleBasedC2EPcS1_
+  icu_68::LocaleBased::getLocale(ULocDataLocaleType, UErrorCode&) const  [LegacyExports.cpp:754]
+  icu_68::LocaleBuilder::addUnicodeLocaleAttribute(icu_68::StringPiece)  [LegacyExports.cpp:412]
+  icu_68::LocaleBuilder::build(UErrorCode&)  [LegacyExports.cpp:7883]
+  icu_68::LocaleBuilder::copyExtensionsFrom(icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:8715]
+  icu_68::LocaleBuilder::removeUnicodeLocaleAttribute(icu_68::StringPiece)  [LegacyExports.cpp:2921]
+  icu_68::LocaleBuilder::setExtension(char, icu_68::StringPiece)  [LegacyExports.cpp:7008]
+  icu_68::LocaleBuilder::setLanguageTag(icu_68::StringPiece)  [LegacyExports.cpp:2336]
+  icu_68::LocaleBuilder::setUnicodeLocaleKeyword(icu_68::StringPiece, icu_68::StringPiece)  [LegacyExports.cpp:6737]
+  icu_68::LocaleMatcher::Builder::Builder()  [LegacyExports.cpp:3591] NID=M7ZBa60MsrQ sym=_ZN6icu_6813LocaleMatcher7BuilderC1Ev
+  icu_68::LocaleMatcher::Builder::Builder()  [LegacyExports.cpp:5296] NID=YG0WJRCFcq0 sym=_ZN6icu_6813LocaleMatcher7BuilderC2Ev
+  icu_68::LocaleMatcher::Builder::setDirection(ULocMatchDirection)  [LegacyExports.cpp:4656] NID=TOB1ZM3vh1Y sym=_ZN6icu_6813LocaleMatcher7Builder12setDirectionE18ULocMatchDirection
+  icu_68::LocaleMatcher::Result::Result(icu_68::Locale const*, icu_68::Locale const*, int, int, signed char)  [LegacyExports.cpp:3837] NID=OEDiYHbBsBw sym=_ZN6icu_6813LocaleMatcher6ResultC1EPKNS_6LocaleES4_iia
+  icu_68::LocaleMatcher::Result::getDesiredIndex() const  [LegacyExports.cpp:6569] NID=hNs5kncUYes sym=_ZNK6icu_6813LocaleMatcher6Result15getDesiredIndexEv
+  icu_68::LocaleMatcher::Result::getSupportedIndex() const  [LegacyExports.cpp:5657] NID=bFT4F+GBZ+k sym=_ZNK6icu_6813LocaleMatcher6Result17getSupportedIndexEv
+  icu_68::LocaleMatcher::Result::getSupportedLocale() const  [LegacyExports.cpp:7702] NID=osoom0ghhoE sym=_ZNK6icu_6813LocaleMatcher6Result18getSupportedLocaleEv
+## B12 UnicodeSet pattern/property + iterator inline [B/stale-overlap] (28)
+  icu_68::UnicodeSet::UnicodeSet(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:8215]
+  icu_68::UnicodeSet::UnicodeSet(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:4108]
+  icu_68::UnicodeSet::applyIntPropertyValue(UProperty, int, UErrorCode&)  [LegacyExports.cpp:7392] touched-by=[26452]
+  icu_68::UnicodeSet::applyPattern(icu_68::RuleCharacterIterator&, icu_68::SymbolTable const*, icu_68::UnicodeString&, unsigned int, icu_68::UnicodeSet& (icu_68::UnicodeSet::*)(int), int, UErrorCode&)  [LegacyExports.cpp:247]
+  icu_68::UnicodeSet::applyPattern(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:2320]
+  icu_68::UnicodeSet::applyPatternIgnoreSpace(icu_68::UnicodeString const&, icu_68::ParsePosition&, icu_68::SymbolTable const*, UErrorCode&)  [LegacyExports.cpp:9113]
+  icu_68::UnicodeSet::applyPropertyAlias(icu_68::UnicodeString const&, icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:1680]
+  icu_68::UnicodeSet::applyPropertyPattern(icu_68::RuleCharacterIterator&, icu_68::UnicodeString&, UErrorCode&)  [LegacyExports.cpp:6924]
+  icu_68::UnicodeSet::applyPropertyPattern(icu_68::UnicodeString const&, icu_68::ParsePosition&, UErrorCode&)  [LegacyExports.cpp:122]
+  icu_68::UnicodeSet::containsAll(icu_68::UnicodeString const&) const  [LegacyExports.cpp:2694]
+  icu_68::UnicodeSet::containsNone(icu_68::UnicodeString const&) const  [LegacyExports.cpp:4092]
+  icu_68::UnicodeSet::containsSome(icu_68::UnicodeSet const&) const  [LegacyExports.cpp:2523] NID=EkI7xPMdJjA sym=_ZNK6icu_6810UnicodeSet12containsSomeERKS0_
+  icu_68::UnicodeSet::containsSome(icu_68::UnicodeString const&) const  [LegacyExports.cpp:8954] NID=y0dJq9TC59U sym=_ZNK6icu_6810UnicodeSet12containsSomeERKNS_13UnicodeStringE
+  icu_68::UnicodeSet::containsSome(int, int) const  [LegacyExports.cpp:2494] NID=EddN33R45vc sym=_ZNK6icu_6810UnicodeSet12containsSomeEii
+  icu_68::UnicodeSet::freeze()  [LegacyExports.cpp:3246]
+  icu_68::UnicodeSet::fromUSet(USet const*)  [LegacyExports.cpp:5458] NID=ZyxrWdZ3weY sym=_ZN6icu_6810UnicodeSet8fromUSetEPK4USet
+  icu_68::UnicodeSet::fromUSet(USet*)  [LegacyExports.cpp:9161] NID=yymH+TZdDxk sym=_ZN6icu_6810UnicodeSet8fromUSetEP4USet
+  icu_68::UnicodeSet::isBogus() const  [LegacyExports.cpp:2029] NID=BnZ46zXPc8g sym=_ZNK6icu_6810UnicodeSet7isBogusEv
+  icu_68::UnicodeSet::operator!=(icu_68::UnicodeSet const&) const  [LegacyExports.cpp:6574] NID=hOHMhd3XrQk sym=_ZNK6icu_6810UnicodeSetneERKS0_
+  icu_68::UnicodeSet::resemblesPropertyPattern(icu_68::RuleCharacterIterator&, int)  [LegacyExports.cpp:2744]
+  icu_68::UnicodeSet::setPattern(icu_68::UnicodeString const&)  [LegacyExports.cpp:2707] NID=Fyya2CVCjdQ sym=_ZN6icu_6810UnicodeSet10setPatternERKNS_13UnicodeStringE
+  icu_68::UnicodeSet::span(icu_68::UnicodeString const&, int, USetSpanCondition) const  [LegacyExports.cpp:1198] NID=6FQgKV7rOxQ sym=_ZNK6icu_6810UnicodeSet4spanERKNS_13UnicodeStringEi17USetSpanCondition
+  icu_68::UnicodeSet::spanBack(icu_68::UnicodeString const&, int, USetSpanCondition) const  [LegacyExports.cpp:6941] NID=jERsFgmcFp8 sym=_ZNK6icu_6810UnicodeSet8spanBackERKNS_13UnicodeStringEi17USetSpanCondition
+  icu_68::UnicodeSet::toUSet()  [LegacyExports.cpp:6303] NID=fpukSRJrA2g sym=_ZN6icu_6810UnicodeSet6toUSetEv
+  icu_68::UnicodeSet::toUSet() const  [LegacyExports.cpp:2058] NID=Bz2aeA6fU+c sym=_ZNK6icu_6810UnicodeSet6toUSetEv
+  icu_68::UnicodeSetIterator::getCodepoint() const  [LegacyExports.cpp:6005] NID=dd-z7KFYJKE sym=_ZNK6icu_6818UnicodeSetIterator12getCodepointEv
+  icu_68::UnicodeSetIterator::getCodepointEnd() const  [LegacyExports.cpp:7135] NID=l06yCeuTh9o sym=_ZNK6icu_6818UnicodeSetIterator15getCodepointEndEv
+  icu_68::UnicodeSetIterator::isString() const  [LegacyExports.cpp:6600] NID=hdPD79wSwMk sym=_ZNK6icu_6818UnicodeSetIterator8isStringEv
+## C1 Break iteration (BreakIterator, RBBI, filtered builders, dictionary matchers, ubrk) [C-data] (118)
+  icu_68::BreakIterator::BreakIterator()  [LegacyExports.cpp:6138]
+  icu_68::BreakIterator::BreakIterator(icu_68::BreakIterator const&)  [LegacyExports.cpp:4347]
+  icu_68::BreakIterator::BreakIterator(icu_68::Locale const&, icu_68::Locale const&)  [LegacyExports.cpp:72]
+  icu_68::BreakIterator::buildInstance(icu_68::Locale const&, char const*, UErrorCode&)  [LegacyExports.cpp:2436]
+  icu_68::BreakIterator::createCharacterInstance(icu_68::Locale const&, UErrorCode&)  [Export.cpp:13]
+  icu_68::BreakIterator::createInstance(icu_68::Locale const&, int, UErrorCode&)  [LegacyExports.cpp:7335]
+  icu_68::BreakIterator::createLineInstance(icu_68::Locale const&, UErrorCode&)  [Export.cpp:21]
+  icu_68::BreakIterator::createSentenceInstance(icu_68::Locale const&, UErrorCode&)  [Export.cpp:25]
+  icu_68::BreakIterator::createTitleInstance(icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:8460]
+  icu_68::BreakIterator::createWordInstance(icu_68::Locale const&, UErrorCode&)  [Export.cpp:17]
+  icu_68::BreakIterator::getAvailableLocales()  [LegacyExports.cpp:416]
+  icu_68::BreakIterator::getAvailableLocales(int&)  [LegacyExports.cpp:767]
+  icu_68::BreakIterator::getDisplayName(icu_68::Locale const&, icu_68::Locale const&, icu_68::UnicodeString&)  [LegacyExports.cpp:1536]
+  icu_68::BreakIterator::getDisplayName(icu_68::Locale const&, icu_68::UnicodeString&)  [LegacyExports.cpp:2160]
+  icu_68::BreakIterator::getLocale(ULocDataLocaleType, UErrorCode&) const  [LegacyExports.cpp:1363]
+  icu_68::BreakIterator::getLocaleID(ULocDataLocaleType, UErrorCode&) const  [LegacyExports.cpp:8507]
+  icu_68::BreakIterator::getRuleStatus() const  [LegacyExports.cpp:8644]
+  icu_68::BreakIterator::getRuleStatusVec(int*, int, UErrorCode&)  [LegacyExports.cpp:9170]
+  icu_68::BreakIterator::isBufferClone()  [LegacyExports.cpp:6968] NID=jVk++Hzhvi0 sym=_ZN6icu_6813BreakIterator13isBufferCloneEv
+  icu_68::BreakIterator::makeInstance(icu_68::Locale const&, int, UErrorCode&)  [LegacyExports.cpp:9166]
+  icu_68::BreakIterator::operator!=(icu_68::BreakIterator const&) const  [LegacyExports.cpp:8502] NID=uqaePRcFldE sym=_ZNK6icu_6813BreakIteratorneERKS0_
+  icu_68::BreakIterator::operator=(icu_68::BreakIterator const&)  [LegacyExports.cpp:721]
+  icu_68::BreakIterator::registerInstance(icu_68::BreakIterator*, icu_68::Locale const&, UBreakIteratorType, UErrorCode&)  [LegacyExports.cpp:2456]
+  icu_68::BreakIterator::unregister(void const*, UErrorCode&)  [LegacyExports.cpp:1355]
+  icu_68::BreakIterator::~BreakIterator()  [LegacyExports.cpp:223]
+  icu_68::BreakIterator::~BreakIterator()  [LegacyExports.cpp:1565]
+  icu_68::BreakIterator::~BreakIterator()  [LegacyExports.cpp:3568]
+  icu_68::BytesDictionaryMatcher::BytesDictionaryMatcher(char const*, int, UDataMemory*)  [LegacyExports.cpp:1782] NID=AH3nKkO3JTk sym=_ZN6icu_6822BytesDictionaryMatcherC1EPKciP11UDataMemory
+  icu_68::BytesDictionaryMatcher::BytesDictionaryMatcher(char const*, int, UDataMemory*)  [LegacyExports.cpp:2942] NID=HcuwTwRBS94 sym=_ZN6icu_6822BytesDictionaryMatcherC2EPKciP11UDataMemory
+  icu_68::BytesDictionaryMatcher::getType() const  [LegacyExports.cpp:2905]
+  icu_68::BytesDictionaryMatcher::matches(UText*, int, int, int*, int*, int*, int*) const  [LegacyExports.cpp:4819]
+  icu_68::BytesDictionaryMatcher::transform(int) const  [LegacyExports.cpp:5046]
+  icu_68::BytesDictionaryMatcher::~BytesDictionaryMatcher()  [LegacyExports.cpp:2690]
+  icu_68::BytesDictionaryMatcher::~BytesDictionaryMatcher()  [LegacyExports.cpp:6453]
+  icu_68::BytesDictionaryMatcher::~BytesDictionaryMatcher()  [LegacyExports.cpp:7526]
+  icu_68::DictionaryMatcher::DictionaryMatcher()  [LegacyExports.cpp:546] NID=1nek04WkGb0 sym=_ZN6icu_6817DictionaryMatcherC2Ev
+  icu_68::DictionaryMatcher::~DictionaryMatcher()  [LegacyExports.cpp:986]
+  icu_68::DictionaryMatcher::~DictionaryMatcher()  [LegacyExports.cpp:8440]
+  icu_68::DictionaryMatcher::~DictionaryMatcher()  [LegacyExports.cpp:1859]
+  icu_68::FilteredBreakIteratorBuilder::FilteredBreakIteratorBuilder()  [LegacyExports.cpp:2807]
+  icu_68::FilteredBreakIteratorBuilder::createEmptyInstance(UErrorCode&)  [LegacyExports.cpp:2448]
+  icu_68::FilteredBreakIteratorBuilder::createInstance(UErrorCode&)  [LegacyExports.cpp:6699]
+  icu_68::FilteredBreakIteratorBuilder::createInstance(icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:1540]
+  icu_68::FilteredBreakIteratorBuilder::wrapIteratorWithFilter(icu_68::BreakIterator*, UErrorCode&)  [LegacyExports.cpp:6431] NID=gTALRDDOz3k sym=_ZN6icu_6828FilteredBreakIteratorBuilder22wrapIteratorWithFilterEPNS_13BreakIteratorER10UErrorCode
+  icu_68::FilteredBreakIteratorBuilder::~FilteredBreakIteratorBuilder()  [LegacyExports.cpp:6317]
+  icu_68::FilteredBreakIteratorBuilder::~FilteredBreakIteratorBuilder()  [LegacyExports.cpp:5330]
+  icu_68::FilteredBreakIteratorBuilder::~FilteredBreakIteratorBuilder()  [LegacyExports.cpp:4619]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator()  [LegacyExports.cpp:1955]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator()  [LegacyExports.cpp:6605]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(UDataMemory*, UErrorCode&)  [LegacyExports.cpp:6199]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(UDataMemory*, UErrorCode&)  [LegacyExports.cpp:1968]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(icu_68::RBBIDataHeader*, UErrorCode&)  [LegacyExports.cpp:7164]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(icu_68::RBBIDataHeader*, UErrorCode&)  [LegacyExports.cpp:1391]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(icu_68::RuleBasedBreakIterator const&)  [LegacyExports.cpp:5966]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(icu_68::RuleBasedBreakIterator const&)  [LegacyExports.cpp:8801]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(icu_68::UnicodeString const&, UParseError&, UErrorCode&)  [LegacyExports.cpp:3356]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(icu_68::UnicodeString const&, UParseError&, UErrorCode&)  [LegacyExports.cpp:8207]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(unsigned char const*, unsigned int, UErrorCode&)  [LegacyExports.cpp:5254]
+  icu_68::RuleBasedBreakIterator::RuleBasedBreakIterator(unsigned char const*, unsigned int, UErrorCode&)  [LegacyExports.cpp:5322]
+  icu_68::RuleBasedBreakIterator::adoptText(icu_68::CharacterIterator*)  [LegacyExports.cpp:2293]
+  icu_68::RuleBasedBreakIterator::clone() const  [LegacyExports.cpp:2464]
+  icu_68::RuleBasedBreakIterator::createBufferClone(void*, int&, UErrorCode&)  [LegacyExports.cpp:2528]
+  icu_68::RuleBasedBreakIterator::current() const  [LegacyExports.cpp:5610]
+  icu_68::RuleBasedBreakIterator::dumpCache()  [LegacyExports.cpp:1511]
+  icu_68::RuleBasedBreakIterator::dumpTables()  [LegacyExports.cpp:6519]
+  icu_68::RuleBasedBreakIterator::first()  [LegacyExports.cpp:1141]
+  icu_68::RuleBasedBreakIterator::following(int)  [LegacyExports.cpp:4029]
+  icu_68::RuleBasedBreakIterator::getBinaryRules(unsigned int&)  [LegacyExports.cpp:4708]
+  icu_68::RuleBasedBreakIterator::getDynamicClassID() const  [LegacyExports.cpp:4487]
+  icu_68::RuleBasedBreakIterator::getLanguageBreakEngine(int)  [LegacyExports.cpp:3113]
+  icu_68::RuleBasedBreakIterator::getRuleStatus() const  [LegacyExports.cpp:1528]
+  icu_68::RuleBasedBreakIterator::getRuleStatusVec(int*, int, UErrorCode&)  [LegacyExports.cpp:5432]
+  icu_68::RuleBasedBreakIterator::getRules() const  [LegacyExports.cpp:298]
+  icu_68::RuleBasedBreakIterator::getText() const  [LegacyExports.cpp:8106]
+  icu_68::RuleBasedBreakIterator::getUText(UText*, UErrorCode&) const  [LegacyExports.cpp:4716]
+  icu_68::RuleBasedBreakIterator::handleNext()  [LegacyExports.cpp:8049]
+  icu_68::RuleBasedBreakIterator::handleSafePrevious(int)  [LegacyExports.cpp:1177]
+  icu_68::RuleBasedBreakIterator::hashCode() const  [LegacyExports.cpp:1277]
+  icu_68::RuleBasedBreakIterator::init(UErrorCode&)  [LegacyExports.cpp:7771]
+  icu_68::RuleBasedBreakIterator::isBoundary(int)  [LegacyExports.cpp:5488]
+  icu_68::RuleBasedBreakIterator::last()  [LegacyExports.cpp:9293]
+  icu_68::RuleBasedBreakIterator::next()  [LegacyExports.cpp:3054]
+  icu_68::RuleBasedBreakIterator::next(int)  [LegacyExports.cpp:6225]
+  icu_68::RuleBasedBreakIterator::operator!=(icu_68::BreakIterator const&) const  [LegacyExports.cpp:5305] NID=YMaT7OAHdMw sym=_ZNK6icu_6822RuleBasedBreakIteratorneERKNS_13BreakIteratorE
+  icu_68::RuleBasedBreakIterator::operator=(icu_68::RuleBasedBreakIterator const&)  [LegacyExports.cpp:4543]
+  icu_68::RuleBasedBreakIterator::operator==(icu_68::BreakIterator const&) const  [LegacyExports.cpp:7033]
+  icu_68::RuleBasedBreakIterator::preceding(int)  [LegacyExports.cpp:8007]
+  icu_68::RuleBasedBreakIterator::previous()  [LegacyExports.cpp:7201]
+  icu_68::RuleBasedBreakIterator::refreshInputText(UText*, UErrorCode&)  [LegacyExports.cpp:5138]
+  icu_68::RuleBasedBreakIterator::setText(UText*, UErrorCode&)  [LegacyExports.cpp:1621]
+  icu_68::RuleBasedBreakIterator::setText(icu_68::UnicodeString const&)  [LegacyExports.cpp:7193]
+  icu_68::RuleBasedBreakIterator::~RuleBasedBreakIterator()  [LegacyExports.cpp:344]
+  icu_68::RuleBasedBreakIterator::~RuleBasedBreakIterator()  [LegacyExports.cpp:4949]
+  icu_68::RuleBasedBreakIterator::~RuleBasedBreakIterator()  [LegacyExports.cpp:3527]
+  icu_68::SimpleFilteredBreakIteratorBuilder::SimpleFilteredBreakIteratorBuilder(UErrorCode&)  [LegacyExports.cpp:8306]
+  icu_68::SimpleFilteredBreakIteratorBuilder::SimpleFilteredBreakIteratorBuilder(UErrorCode&)  [LegacyExports.cpp:3387]
+  icu_68::SimpleFilteredBreakIteratorBuilder::SimpleFilteredBreakIteratorBuilder(icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:1064]
+  icu_68::SimpleFilteredBreakIteratorBuilder::SimpleFilteredBreakIteratorBuilder(icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:8033]
+  icu_68::SimpleFilteredBreakIteratorBuilder::build(icu_68::BreakIterator*, UErrorCode&)  [LegacyExports.cpp:7029]
+  icu_68::SimpleFilteredBreakIteratorBuilder::suppressBreakAfter(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:3680]
+  icu_68::SimpleFilteredBreakIteratorBuilder::unsuppressBreakAfter(icu_68::UnicodeString const&, UErrorCode&)  [LegacyExports.cpp:9041]
+  icu_68::SimpleFilteredBreakIteratorBuilder::~SimpleFilteredBreakIteratorBuilder()  [LegacyExports.cpp:7209]
+  icu_68::SimpleFilteredBreakIteratorBuilder::~SimpleFilteredBreakIteratorBuilder()  [LegacyExports.cpp:6036]
+  icu_68::SimpleFilteredBreakIteratorBuilder::~SimpleFilteredBreakIteratorBuilder()  [LegacyExports.cpp:8173]
+  icu_68::UCharsDictionaryMatcher::UCharsDictionaryMatcher(char16_t const*, UDataMemory*)  [LegacyExports.cpp:6680] NID=i7W518yhwSw sym=_ZN6icu_6823UCharsDictionaryMatcherC2EPKDsP11UDataMemory
+  icu_68::UCharsDictionaryMatcher::UCharsDictionaryMatcher(char16_t const*, UDataMemory*)  [LegacyExports.cpp:7454] NID=n9blDl1zmZs sym=_ZN6icu_6823UCharsDictionaryMatcherC1EPKDsP11UDataMemory
+  icu_68::UCharsDictionaryMatcher::matches(UText*, int, int, int*, int*, int*, int*) const  [LegacyExports.cpp:1502]
+  icu_68::UCharsDictionaryMatcher::~UCharsDictionaryMatcher()  [LegacyExports.cpp:8768]
+  icu_68::UCharsDictionaryMatcher::~UCharsDictionaryMatcher()  [LegacyExports.cpp:8652]
+  icu_68::UCharsDictionaryMatcher::~UCharsDictionaryMatcher()  [LegacyExports.cpp:3940]
+  u_strToTitle  [RecoveredInventory.cpp:6] touched-by=[18210]
+  ubrk_getBinaryRules  [LegacyExports.cpp:5962]
+  ubrk_getRuleStatusVec  [LegacyExports.cpp:429] touched-by=[26131]
+  ubrk_openBinaryRules  [LegacyExports.cpp:5098]
+  ubrk_openRules  [LegacyExports.cpp:6946] touched-by=[26131]
+  ubrk_refreshUText  [LegacyExports.cpp:2951]
+  ubrk_safeClone  [LegacyExports.cpp:551] touched-by=[26131]
+  ubrk_setUText  [Export.cpp:138]
+## C2 Resource bundles (ResourceBundle, ures, Resource*, StackUResourceBundle, udata) [C-data] (101)
+  icu_68::ResourceArray::ResourceArray()  [LegacyExports.cpp:2735] NID=G7pJXobYH40 sym=_ZN6icu_6813ResourceArrayC1Ev
+  icu_68::ResourceArray::ResourceArray()  [LegacyExports.cpp:7801] NID=pkq9zVgtprI sym=_ZN6icu_6813ResourceArrayC2Ev
+  icu_68::ResourceArray::ResourceArray(unsigned short const*, unsigned int const*, int, icu_68::ResourceTracer const&)  [LegacyExports.cpp:1787] NID=AH9JGN4NkW4 sym=_ZN6icu_6813ResourceArrayC1EPKtPKjiRKNS_14ResourceTracerE
+  icu_68::ResourceArray::ResourceArray(unsigned short const*, unsigned int const*, int, icu_68::ResourceTracer const&)  [LegacyExports.cpp:4518] NID=SPxBgfmpwGc sym=_ZN6icu_6813ResourceArrayC2EPKtPKjiRKNS_14ResourceTracerE
+  icu_68::ResourceArray::getSize() const  [LegacyExports.cpp:4691] NID=TbVO1SJy7vQ sym=_ZNK6icu_6813ResourceArray7getSizeEv
+  icu_68::ResourceArray::getValue(int, icu_68::ResourceValue&) const  [LegacyExports.cpp:8080]
+  icu_68::ResourceArray::internalGetResource(ResourceData const*, int) const  [LegacyExports.cpp:2164]
+  icu_68::ResourceBundle::ResourceBundle(UErrorCode&)  [LegacyExports.cpp:8750]
+  icu_68::ResourceBundle::ResourceBundle(UErrorCode&)  [LegacyExports.cpp:1379]
+  icu_68::ResourceBundle::ResourceBundle(UResourceBundle*, UErrorCode&)  [LegacyExports.cpp:8542]
+  icu_68::ResourceBundle::ResourceBundle(UResourceBundle*, UErrorCode&)  [LegacyExports.cpp:3919]
+  icu_68::ResourceBundle::ResourceBundle(char const*, icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:1247]
+  icu_68::ResourceBundle::ResourceBundle(char const*, icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:139]
+  icu_68::ResourceBundle::ResourceBundle(icu_68::ResourceBundle const&)  [LegacyExports.cpp:7991]
+  icu_68::ResourceBundle::ResourceBundle(icu_68::ResourceBundle const&)  [LegacyExports.cpp:5556]
+  icu_68::ResourceBundle::clone() const  [LegacyExports.cpp:891]
+  icu_68::ResourceBundle::get(char const*, UErrorCode&) const  [LegacyExports.cpp:3088]
+  icu_68::ResourceBundle::get(int, UErrorCode&) const  [LegacyExports.cpp:7583]
+  icu_68::ResourceBundle::getBinary(int&, UErrorCode&) const  [LegacyExports.cpp:3639]
+  icu_68::ResourceBundle::getDynamicClassID() const  [LegacyExports.cpp:5564]
+  icu_68::ResourceBundle::getInt(UErrorCode&) const  [LegacyExports.cpp:9277]
+  icu_68::ResourceBundle::getIntVector(int&, UErrorCode&) const  [LegacyExports.cpp:1924]
+  icu_68::ResourceBundle::getKey() const  [LegacyExports.cpp:6185]
+  icu_68::ResourceBundle::getLocale() const  [LegacyExports.cpp:8781]
+  icu_68::ResourceBundle::getLocale(ULocDataLocaleType, UErrorCode&) const  [LegacyExports.cpp:4666]
+  icu_68::ResourceBundle::getName() const  [LegacyExports.cpp:5860]
+  icu_68::ResourceBundle::getNext(UErrorCode&)  [LegacyExports.cpp:6753]
+  icu_68::ResourceBundle::getNextString(UErrorCode&)  [LegacyExports.cpp:5670]
+  icu_68::ResourceBundle::getNextString(char const**, UErrorCode&)  [LegacyExports.cpp:180]
+  icu_68::ResourceBundle::getSize() const  [LegacyExports.cpp:7037]
+  icu_68::ResourceBundle::getStaticClassID()  [LegacyExports.cpp:2617]
+  icu_68::ResourceBundle::getString(UErrorCode&) const  [LegacyExports.cpp:3958]
+  icu_68::ResourceBundle::getStringEx(char const*, UErrorCode&) const  [LegacyExports.cpp:7597]
+  icu_68::ResourceBundle::getStringEx(int, UErrorCode&) const  [LegacyExports.cpp:5476]
+  icu_68::ResourceBundle::getType() const  [LegacyExports.cpp:85]
+  icu_68::ResourceBundle::getUInt(UErrorCode&) const  [LegacyExports.cpp:6295]
+  icu_68::ResourceBundle::getVersion(unsigned char*) const  [LegacyExports.cpp:6745]
+  icu_68::ResourceBundle::getVersionNumber() const  [LegacyExports.cpp:5180]
+  icu_68::ResourceBundle::getWithFallback(char const*, UErrorCode&)  [LegacyExports.cpp:4590]
+  icu_68::ResourceBundle::hasNext() const  [LegacyExports.cpp:7522]
+  icu_68::ResourceBundle::operator=(icu_68::ResourceBundle const&)  [LegacyExports.cpp:9195]
+  icu_68::ResourceBundle::resetIterator()  [LegacyExports.cpp:310]
+  icu_68::ResourceBundle::~ResourceBundle()  [LegacyExports.cpp:2977]
+  icu_68::ResourceBundle::~ResourceBundle()  [LegacyExports.cpp:699]
+  icu_68::ResourceBundle::~ResourceBundle()  [LegacyExports.cpp:2828]
+  icu_68::ResourceSink::ResourceSink()  [LegacyExports.cpp:420] NID=0ZHUcvkrLyI sym=_ZN6icu_6812ResourceSinkC2Ev
+  icu_68::ResourceSink::~ResourceSink()  [LegacyExports.cpp:496]
+  icu_68::ResourceSink::~ResourceSink()  [LegacyExports.cpp:4078]
+  icu_68::ResourceSink::~ResourceSink()  [LegacyExports.cpp:3744]
+  icu_68::ResourceTable::ResourceTable()  [LegacyExports.cpp:3066] NID=IZMlz+AdIgg sym=_ZN6icu_6813ResourceTableC2Ev
+  icu_68::ResourceTable::ResourceTable()  [LegacyExports.cpp:7265] NID=m6fBwah4Ftc sym=_ZN6icu_6813ResourceTableC1Ev
+  icu_68::ResourceTable::ResourceTable(unsigned short const*, int const*, unsigned short const*, unsigned int const*, int, icu_68::ResourceTracer const&)  [LegacyExports.cpp:453] NID=0um-QZ-FStE sym=_ZN6icu_6813ResourceTableC2EPKtPKiS2_PKjiRKNS_14ResourceTracerE
+  icu_68::ResourceTable::ResourceTable(unsigned short const*, int const*, unsigned short const*, unsigned int const*, int, icu_68::ResourceTracer const&)  [LegacyExports.cpp:7500] NID=nTgoE-uVjrg sym=_ZN6icu_6813ResourceTableC1EPKtPKiS2_PKjiRKNS_14ResourceTracerE
+  icu_68::ResourceTable::findValue(char const*, icu_68::ResourceValue&) const  [LegacyExports.cpp:5930]
+  icu_68::ResourceTable::getKeyAndValue(int, char const*&, icu_68::ResourceValue&) const  [LegacyExports.cpp:9246]
+  icu_68::ResourceTable::getSize() const  [LegacyExports.cpp:3439] NID=L4CoSJBSxQc sym=_ZNK6icu_6813ResourceTable7getSizeEv
+  icu_68::ResourceValue::ResourceValue()  [LegacyExports.cpp:644] NID=2REynpmGn9U sym=_ZN6icu_6813ResourceValueC2Ev
+  icu_68::ResourceValue::getAliasUnicodeString(UErrorCode&) const  [LegacyExports.cpp:3662] NID=MgOULDsmF9I sym=_ZNK6icu_6813ResourceValue21getAliasUnicodeStringER10UErrorCode
+  icu_68::ResourceValue::getUnicodeString(UErrorCode&) const  [LegacyExports.cpp:7724] NID=p1py+0pWihc sym=_ZNK6icu_6813ResourceValue16getUnicodeStringER10UErrorCode
+  icu_68::ResourceValue::~ResourceValue()  [LegacyExports.cpp:1998]
+  icu_68::ResourceValue::~ResourceValue()  [LegacyExports.cpp:1208]
+  icu_68::ResourceValue::~ResourceValue()  [LegacyExports.cpp:8345]
+  icu_68::StackUResourceBundle::StackUResourceBundle()  [LegacyExports.cpp:1867]
+  icu_68::StackUResourceBundle::StackUResourceBundle()  [LegacyExports.cpp:5270]
+  icu_68::StackUResourceBundle::getAlias()  [LegacyExports.cpp:2121] NID=CKWBRdmB00E sym=_ZN6icu_6820StackUResourceBundle8getAliasEv
+  icu_68::StackUResourceBundle::ref()  [LegacyExports.cpp:7538] NID=nlKvBmVpu+4 sym=_ZN6icu_6820StackUResourceBundle3refEv
+  icu_68::StackUResourceBundle::ref() const  [LegacyExports.cpp:3180] NID=JIR7FPmNgAo sym=_ZNK6icu_6820StackUResourceBundle3refEv
+  icu_68::StackUResourceBundle::~StackUResourceBundle()  [LegacyExports.cpp:7374]
+  icu_68::StackUResourceBundle::~StackUResourceBundle()  [LegacyExports.cpp:4873]
+  udata_open  [DataOpen.cpp:70]
+  udata_openChoice  [DataOpen.cpp:75]
+  udata_setAppData  [LegacyExports.cpp:4410] touched-by=[25402]
+  ures_close  [ResourceBundle.cpp:46] touched-by=[19670]
+  ures_countArrayItems  [ResourceCount.cpp:334]
+  ures_getAllItemsWithFallback  [LegacyExports.cpp:7213]
+  ures_getByIndex  [LegacyExports.cpp:2117] touched-by=[19670, 24288]
+  ures_getByKeyWithFallback  [LegacyExports.cpp:3823]
+  ures_getInt  [LegacyExports.cpp:8003] touched-by=[19670, 24288]
+  ures_getKey  [LegacyExports.cpp:7274] touched-by=[19670, 24288]
+  ures_getLocale  [ResourceBundle.cpp:79]
+  ures_getLocaleByType  [LegacyExports.cpp:4445] touched-by=[24288]
+  ures_getLocaleInternal  [ResourceBundle.cpp:57] touched-by=[19670]
+  ures_getNextResource  [LegacyExports.cpp:2405]
+  ures_getNextString  [LegacyExports.cpp:2233]
+  ures_getSize  [LegacyExports.cpp:3207] touched-by=[19670, 24288]
+  ures_getString  [LegacyExports.cpp:2507] touched-by=[19670, 24288]
+  ures_getStringByIndex  [LegacyExports.cpp:6895] touched-by=[19670]
+  ures_getType  [LegacyExports.cpp:5176] touched-by=[19670, 24288]
+  ures_getUInt  [ResourceBundle.cpp:83] touched-by=[19670]
+  ures_getUTF8String  [ResourceUtf8.cpp:204] touched-by=[19670, 25502]
+  ures_getUTF8StringByIndex  [ResourceUtf8.cpp:227] touched-by=[19670, 25502]
+  ures_getUTF8StringByKey  [ResourceUtf8.cpp:265] touched-by=[19670, 25502]
+  ures_getValueWithFallback  [LegacyExports.cpp:3797]
+  ures_getVersion  [LegacyExports.cpp:1428]
+  ures_getVersionNumber  [LegacyExports.cpp:4844]
+  ures_getVersionNumberInternal  [LegacyExports.cpp:1110]
+  ures_hasNext  [LegacyExports.cpp:161] touched-by=[19670, 24288]
+  ures_open  [Export.cpp:202] touched-by=[19670]
+  ures_openDirect  [LegacyExports.cpp:7225] touched-by=[19670]
+  ures_resetIterator  [LegacyExports.cpp:2803]
+  ures_swap  [LegacyExports.cpp:1851]
+## C3 Locale services + display names + likely subtags (ICULocaleService, ICUService, LocaleKey*, ulocimp, uloc, Locale::getDisplay*) [C-data] (55)
+  icu_68::ICULocaleService::ICULocaleService()  [LegacyExports.cpp:118]
+  icu_68::ICULocaleService::ICULocaleService(icu_68::UnicodeString const&)  [LegacyExports.cpp:8120]
+  icu_68::ICULocaleService::createKey(icu_68::UnicodeString const*, UErrorCode&) const  [LegacyExports.cpp:2519]
+  icu_68::ICULocaleService::createKey(icu_68::UnicodeString const*, int, UErrorCode&) const  [LegacyExports.cpp:7012]
+  icu_68::ICULocaleService::get(icu_68::Locale const&, UErrorCode&) const  [LegacyExports.cpp:1436]
+  icu_68::ICULocaleService::get(icu_68::Locale const&, icu_68::Locale*, UErrorCode&) const  [LegacyExports.cpp:4182]
+  icu_68::ICULocaleService::get(icu_68::Locale const&, int, UErrorCode&) const  [LegacyExports.cpp:7185]
+  icu_68::ICULocaleService::get(icu_68::Locale const&, int, icu_68::Locale*, UErrorCode&) const  [LegacyExports.cpp:4020]
+  icu_68::ICULocaleService::getAvailableLocales() const  [LegacyExports.cpp:1301]
+  icu_68::ICULocaleService::registerInstance(icu_68::UObject*, icu_68::Locale const&, UErrorCode&)  [LegacyExports.cpp:7514]
+  icu_68::ICULocaleService::registerInstance(icu_68::UObject*, icu_68::Locale const&, int, UErrorCode&)  [LegacyExports.cpp:7070]
+  icu_68::ICULocaleService::registerInstance(icu_68::UObject*, icu_68::Locale const&, int, int, UErrorCode&)  [LegacyExports.cpp:8690]
+  icu_68::ICULocaleService::registerInstance(icu_68::UObject*, icu_68::UnicodeString const&, signed char, UErrorCode&)  [LegacyExports.cpp:4906]
+  icu_68::ICULocaleService::validateFallbackLocale() const  [LegacyExports.cpp:9134]
+  icu_68::ICULocaleService::~ICULocaleService()  [LegacyExports.cpp:5715]
+  icu_68::ICULocaleService::~ICULocaleService()  [LegacyExports.cpp:6614]
+  icu_68::ICULocaleService::~ICULocaleService()  [LegacyExports.cpp:1676]
+  icu_68::ICUResourceBundleFactory::getSupportedIDs(UErrorCode&) const  [LegacyExports.cpp:1982]
+  icu_68::ICUResourceBundleFactory::handleCreate(icu_68::Locale const&, int, icu_68::ICUService const*, UErrorCode&) const  [LegacyExports.cpp:8436]
+  icu_68::ICUService::getDisplayName(icu_68::UnicodeString const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:2673]
+  icu_68::ICUService::getDisplayNames(icu_68::UVector&, UErrorCode&) const  [LegacyExports.cpp:1740]
+  icu_68::Locale::getDisplayCountry(icu_68::Locale const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:2969]
+  icu_68::Locale::getDisplayCountry(icu_68::UnicodeString&) const  [LegacyExports.cpp:3928]
+  icu_68::Locale::getDisplayLanguage(icu_68::Locale const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:3728]
+  icu_68::Locale::getDisplayLanguage(icu_68::UnicodeString&) const  [LegacyExports.cpp:6151]
+  icu_68::Locale::getDisplayName(icu_68::Locale const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:8615]
+  icu_68::Locale::getDisplayName(icu_68::UnicodeString&) const  [LegacyExports.cpp:3676]
+  icu_68::Locale::getDisplayScript(icu_68::Locale const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:449]
+  icu_68::Locale::getDisplayScript(icu_68::UnicodeString&) const  [LegacyExports.cpp:6379]
+  icu_68::Locale::getDisplayVariant(icu_68::Locale const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:1251]
+  icu_68::Locale::getDisplayVariant(icu_68::UnicodeString&) const  [LegacyExports.cpp:7767]
+  icu_68::LocaleKey::canonicalLocale(icu_68::Locale&) const  [LegacyExports.cpp:5864]
+  icu_68::LocaleKey::currentLocale(icu_68::Locale&) const  [LegacyExports.cpp:3498]
+  icu_68::LocaleKeyFactory::create(icu_68::ICUServiceKey const&, icu_68::ICUService const*, UErrorCode&) const  [LegacyExports.cpp:5142]
+  icu_68::LocaleKeyFactory::getDisplayName(icu_68::UnicodeString const&, icu_68::Locale const&, icu_68::UnicodeString&) const  [LegacyExports.cpp:1419]
+  icu_68::LocaleUtility::getAvailableLocaleNames(icu_68::UnicodeString const&)  [LegacyExports.cpp:3400]
+  icu_68::LocaleUtility::initLocaleFromName(icu_68::UnicodeString const&, icu_68::Locale&)  [LegacyExports.cpp:2263]
+  uloc_getDefault  [DefaultLocale.cpp:122]
+  uloc_getDisplayKeyword  [LegacyExports.cpp:1629] touched-by=[24335]
+  uloc_getDisplayLanguage  [LegacyExports.cpp:4801] touched-by=[24335]
+  uloc_getDisplayName  [LegacyExports.cpp:4326] touched-by=[24335]
+  uloc_getLineOrientation  [LegacyExports.cpp:3490] touched-by=[24335]
+  uloc_getTableStringWithFallback  [LocaleTableFallback.cpp:41]
+  uloc_isRightToLeft  [RightToLeft.cpp:126]
+  uloc_setDefault  [DefaultLocale.cpp:176]
+  ulocimp_addLikelySubtags  [LegacyExports.cpp:3954]
+  ulocimp_canonicalize  [LegacyExports.cpp:8554]
+  ulocimp_forLanguageTag  [LegacyExports.cpp:5410]
+  ulocimp_getBaseName  [LegacyExports.cpp:2665]
+  ulocimp_getKeywordValue  [LegacyExports.cpp:4096]
+  ulocimp_getName  [LegacyExports.cpp:7671]
+  ulocimp_getRegionForSupplementalData  [SupplementalRegion.cpp:65]
+  ulocimp_isCanonicalizedLocaleForTest  [LegacyExports.cpp:7892]
+  ulocimp_minimizeSubtags  [LegacyExports.cpp:2246]
+  ulocimp_toLanguageTag  [LegacyExports.cpp:3752]
+## C4 Formatting/collation/search/IDNA/currency C APIs [C-data] (121)
+  icu_68::unisets::chooseFrom(icu_68::UnicodeString, icu_68::unisets::Key)  [LegacyExports.cpp:7942]
+  icu_68::unisets::chooseFrom(icu_68::UnicodeString, icu_68::unisets::Key, icu_68::unisets::Key)  [LegacyExports.cpp:1569]
+  icu_68::unisets::get(icu_68::unisets::Key)  [LegacyExports.cpp:6251]
+  ucal_clone  [Calendar.cpp:14] touched-by=[19645, 27653]
+  ucal_close  [Calendar.cpp:19] touched-by=[19645, 27653]
+  ucal_get  [Calendar.cpp:26] touched-by=[19645, 27653]
+  ucal_getAttribute  [Calendar.cpp:31] touched-by=[27653]
+  ucal_getCanonicalTimeZoneID  [Calendar.cpp:36] touched-by=[27653]
+  ucal_getDayOfWeekType  [Calendar.cpp:56] touched-by=[27653]
+  ucal_getDefaultTimeZone  [Calendar.cpp:61] touched-by=[27653]
+  ucal_getKeywordValuesForLocale  [Calendar.cpp:66] touched-by=[27653]
+  ucal_getTimeZoneDisplayName  [Calendar.cpp:71] touched-by=[27653]
+  ucal_open  [Calendar.cpp:77] touched-by=[19645, 27653]
+  ucal_openTimeZoneIDEnumeration  [Calendar.cpp:82] touched-by=[27653]
+  ucal_setGregorianChange  [Calendar.cpp:92] touched-by=[19645, 27653]
+  ucal_setMillis  [Calendar.cpp:101] touched-by=[19645, 27653]
+  ucol_close  [Collator.cpp:46] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_getAttribute  [Collator.cpp:51] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_getAvailable  [CollatorAvailability.cpp:68]
+  ucol_getContractionsAndExpansions  [Collator.cpp:58]
+  ucol_getKeywordValues  [Collator.cpp:67]
+  ucol_getKeywordValuesForLocale  [Collator.cpp:76]
+  ucol_getReorderCodes  [Collator.cpp:81]
+  ucol_getRules  [Collator.cpp:88]
+  ucol_getStrength  [RecoveredInventory.cpp:10] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_getTailoredSet  [Collator.cpp:92]
+  ucol_open  [Collator.cpp:99] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_setAttribute  [Collator.cpp:104] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_setStrength  [RecoveredInventory.cpp:14] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_strcoll  [RecoveredInventory.cpp:18] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucol_strcollIter  [Collator.cpp:111]
+  ucol_strcollUTF8  [RecoveredInventory.cpp:22] touched-by=[23196, 27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  ucurr_countCurrencies  [LegacyExports.cpp:8498] touched-by=[21222]
+  ucurr_forLocale  [LegacyExports.cpp:2076] touched-by=[21222]
+  ucurr_forLocaleAndDate  [LegacyExports.cpp:7759] touched-by=[21222]
+  ucurr_getDefaultFractionDigits  [LegacyExports.cpp:5398] touched-by=[21222]
+  ucurr_getDefaultFractionDigitsForUsage  [LegacyExports.cpp:3596] touched-by=[21222]
+  ucurr_getKeywordValuesForLocale  [LegacyExports.cpp:7788] touched-by=[21222]
+  ucurr_getNumericCode  [LegacyExports.cpp:5868] touched-by=[21222]
+  ucurr_getPluralName  [LegacyExports.cpp:571] touched-by=[21222]
+  ucurr_getRoundingIncrement  [LegacyExports.cpp:5876] touched-by=[21222]
+  ucurr_getRoundingIncrementForUsage  [LegacyExports.cpp:2332] touched-by=[21222]
+  ucurr_isAvailable  [LegacyExports.cpp:649] touched-by=[21222]
+  ucurr_register  [LegacyExports.cpp:4378] touched-by=[21222]
+  udat_close  [DateFormat.cpp:30] touched-by=[24402]
+  udat_countSymbols  [DateFormat.cpp:35] touched-by=[24402]
+  udat_format  [DateFormat.cpp:40] touched-by=[24402]
+  udat_formatForFields  [DateFormat.cpp:49] touched-by=[24402]
+  udat_getCalendar  [DateFormat.cpp:61] touched-by=[24402]
+  udat_getSymbols  [DateFormat.cpp:65] touched-by=[24402]
+  udat_open  [DateFormat.cpp:70] touched-by=[24402]
+  udat_toPattern  [DateFormat.cpp:77] touched-by=[24402]
+  udatpg_close  [DateTimePatternGenerator.cpp:8] touched-by=[19628, 19635, 19645, 19670, 19720, 26173]
+  udatpg_getBestPattern  [DateTimePatternGenerator.cpp:15] touched-by=[19628, 19635, 19645, 19670, 19720, 26173]
+  udatpg_getBestPatternWithOptions  [DateTimePatternGenerator.cpp:27] touched-by=[19628, 19635, 19645, 19670, 19720, 26173]
+  udatpg_getFieldDisplayName  [DateTimePatternGenerator.cpp:45] touched-by=[19628, 19635, 19645, 19670, 19720, 26173]
+  udatpg_getSkeleton  [DateTimePatternGenerator.cpp:59] touched-by=[19628, 19635, 19645, 19670, 19720, 26173]
+  udatpg_open  [DateTimePatternGenerator.cpp:69] touched-by=[19628, 19635, 19645, 19670, 19720, 26173]
+  udtitvfmt_close  [DateIntervalFormat.cpp:8] touched-by=[27659]
+  udtitvfmt_formatCalendarToResult  [DateIntervalFormat.cpp:18] touched-by=[27659]
+  udtitvfmt_formatToResult  [DateIntervalFormat.cpp:27] touched-by=[27659]
+  udtitvfmt_open  [DateIntervalFormat.cpp:36] touched-by=[27659]
+  udtitvfmt_resultAsValue  [DateIntervalFormat.cpp:50] touched-by=[27659]
+  ufmtval_getString  [FormattedValue.cpp:26] touched-by=[27659]
+  ufmtval_nextPosition  [FormattedValue.cpp:35] touched-by=[27659]
+  uidna_close  [Idna.cpp:16] touched-by=[19562, 27656]
+  uidna_nameToASCII  [Idna.cpp:21] touched-by=[19562, 27656]
+  uidna_nameToUnicode  [Idna.cpp:43] touched-by=[19562, 27656]
+  uidna_openUTS46  [Idna.cpp:65] touched-by=[19562, 27656]
+  uldn_close  [LocaleDisplayNames.cpp:35] touched-by=[27655]
+  uldn_keyValueDisplayName  [LocaleDisplayNames.cpp:40] touched-by=[27655]
+  uldn_localeDisplayName  [LocaleDisplayNames.cpp:44] touched-by=[27655]
+  uldn_openForContext  [LocaleDisplayNames.cpp:48] touched-by=[27655]
+  uldn_regionDisplayName  [LocaleDisplayNames.cpp:53] touched-by=[27655]
+  uldn_scriptDisplayName  [LocaleDisplayNames.cpp:57] touched-by=[27655]
+  ulistfmt_close  [ListFormatter.cpp:8] touched-by=[27654]
+  ulistfmt_format  [ListFormatter.cpp:18] touched-by=[27654]
+  ulistfmt_formatStringsToResult  [ListFormatter.cpp:33] touched-by=[27654]
+  ulistfmt_openForType  [ListFormatter.cpp:44] touched-by=[27654]
+  ulistfmt_resultAsValue  [ListFormatter.cpp:55] touched-by=[27654]
+  unum_clone  [NumberFormat.cpp:16] touched-by=[19720, 26173]
+  unum_close  [NumberFormat.cpp:21] touched-by=[19720, 26173]
+  unum_formatDecimal  [NumberFormat.cpp:28] touched-by=[19720, 26173]
+  unum_formatDouble  [NumberFormat.cpp:39] touched-by=[19720, 26173]
+  unum_formatDoubleForFields  [NumberFormat.cpp:44] touched-by=[19720, 26173]
+  unum_getSymbol  [NumberFormat.cpp:53] touched-by=[19720, 26173]
+  unum_getTextAttribute  [RecoveredInventory.cpp:26] touched-by=[19720, 26173]
+  unum_open  [NumberFormat.cpp:63] touched-by=[19720, 26173]
+  unum_setAttribute  [RecoveredInventory.cpp:30] touched-by=[19720, 26173]
+  unum_setTextAttribute  [RecoveredInventory.cpp:34] touched-by=[19720, 26173]
+  unumf_close  [NumberFormatter.cpp:8] touched-by=[27658]
+  unumf_formatDecimal  [NumberFormatter.cpp:18] touched-by=[27658]
+  unumf_formatDouble  [NumberFormatter.cpp:27] touched-by=[27658]
+  unumf_openForSkeletonAndLocale  [NumberFormatter.cpp:36] touched-by=[27658]
+  unumf_resultGetAllFieldPositions  [NumberFormatter.cpp:45] touched-by=[27658]
+  unumf_resultToString  [NumberFormatter.cpp:54] touched-by=[27658]
+  unumsys_close  [NumberingSystem.cpp:8] touched-by=[19635, 19645, 19670, 19720, 26173]
+  unumsys_getName  [NumberingSystem.cpp:13] touched-by=[19635, 19645, 19670, 19720, 26173]
+  unumsys_isAlgorithmic  [NumberingSystem.cpp:17] touched-by=[19635, 19645, 19670, 19720, 26173]
+  unumsys_open  [NumberingSystem.cpp:21] touched-by=[19635, 19645, 19670, 19720, 26173]
+  unumsys_openAvailableNames  [NumberingSystem.cpp:26] touched-by=[19635, 19645, 19670, 19720, 26173]
+  unumsys_openByName  [NumberingSystem.cpp:31] touched-by=[19635, 19645, 19670, 19720, 26173]
+  uplrules_close  [PluralRules.cpp:28] touched-by=[27657]
+  uplrules_getKeywords  [PluralRules.cpp:35] touched-by=[27657]
+  uplrules_openForType  [PluralRules.cpp:44] touched-by=[27657]
+  uplrules_selectWithFormat  [PluralRules.cpp:53] touched-by=[27657]
+  uprv_getStaticCurrencyName  [LegacyExports.cpp:1432]
+  uprv_parseCurrency  [LegacyExports.cpp:5699]
+  uprv_tzname  [LegacyExports.cpp:4203]
+  ureldatefmt_format  [RelativeDateTimeFormatter.cpp:37] touched-by=[24447]
+  ureldatefmt_formatNumeric  [RelativeDateTimeFormatter.cpp:46] touched-by=[24447]
+  ureldatefmt_open  [RelativeDateTimeFormatter.cpp:55] touched-by=[24447]
+  usearch_getCollator  [StringSearch.cpp:35] touched-by=[27186]
+  usearch_getMatchedLength  [StringSearch.cpp:40] touched-by=[27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  usearch_next  [StringSearch.cpp:45] touched-by=[27185, 27186]
+  usearch_open  [StringSearch.cpp:50] touched-by=[27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  usearch_reset  [StringSearch.cpp:60] touched-by=[27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  usearch_setAttribute  [StringSearch.cpp:65] touched-by=[27178, 27179, 27180, 27181, 27182, 27183, 27184, 27185, 27186]
+  usearch_setOffset  [StringSearch.cpp:73] touched-by=[27181, 27182, 27183, 27184, 27185, 27186]
+  usearch_setPattern  [StringSearch.cpp:78] touched-by=[27183, 27184, 27185, 27186]
+  usearch_setText  [StringSearch.cpp:91] touched-by=[27184, 27185, 27186]
+## C5 Converters (ucnv) [B/C] (24)
+  ucnv_cbToUWriteSub  [LegacyExports.cpp:5683] touched-by=[26156]
+  ucnv_cbToUWriteUChars  [LegacyExports.cpp:3514] touched-by=[26156]
+  ucnv_compareNames  [ConverterHelpers.cpp:205]
+  ucnv_convert  [LegacyExports.cpp:6536] touched-by=[18400]
+  ucnv_createConverter  [LegacyExports.cpp:2259]
+  ucnv_detectUnicodeSignature  [ConverterHelpers.cpp:226]
+  ucnv_enableCleanup  [LegacyExports.cpp:4678]
+  ucnv_fixFileSeparator  [ConverterFileSeparator.cpp:11]
+  ucnv_fromAlgorithmic  [LegacyExports.cpp:408] touched-by=[18400]
+  ucnv_getAliases  [ConverterAliases.cpp:35]
+  ucnv_getCanonicalName  [ConverterCanonicalName.cpp:37]
+  ucnv_io_countKnownConverters  [LegacyExports.cpp:4174] touched-by=[27410]
+  ucnv_io_getConverterName  [LegacyExports.cpp:2211] touched-by=[27410]
+  ucnv_io_stripASCIIForCompare  [ConverterHelpers.cpp:218]
+  ucnv_io_stripEBCDICForCompare  [ConverterHelpers.cpp:222]
+  ucnv_load  [LegacyExports.cpp:7066]
+  ucnv_openU  [LegacyExports.cpp:1488] touched-by=[18400]
+  ucnv_safeClone  [LegacyExports.cpp:1714]
+  ucnv_setDefaultName  [ConverterHelpers.cpp:197]
+  ucnv_setFromUCallBack  [ConverterCallbacks.cpp:265]
+  ucnv_setToUCallBack  [ConverterCallbacks.cpp:299]
+  ucnv_swap  [LegacyExports.cpp:5094]
+  ucnv_toAlgorithmic  [LegacyExports.cpp:788] touched-by=[18400]
+  ucnv_unload  [LegacyExports.cpp:7217]
+## C6 Mutex/UMutex + utext providers [C] (14)
+  icu_68::Mutex::Mutex(icu_68::UMutex*)  [LegacyExports.cpp:8871] NID=xV6YYVaiWCE sym=_ZN6icu_685MutexC2EPNS_6UMutexE
+  icu_68::Mutex::Mutex(icu_68::UMutex*)  [LegacyExports.cpp:9216] NID=zdFKxyUS+VQ sym=_ZN6icu_685MutexC1EPNS_6UMutexE
+  icu_68::Mutex::~Mutex()  [LegacyExports.cpp:6123] NID=eKZgI0VaPAs sym=_ZN6icu_685MutexD1Ev
+  icu_68::Mutex::~Mutex()  [LegacyExports.cpp:8665] NID=vrSTiBp7Bxc sym=_ZN6icu_685MutexD2Ev
+  icu_68::UMutex::UMutex()  [LegacyExports.cpp:6510] NID=h1PNh26pQx4 sym=_ZN6icu_686UMutexC1Ev
+  icu_68::UMutex::UMutex()  [LegacyExports.cpp:7382] NID=mgd0D3MCn2A sym=_ZN6icu_686UMutexC2Ev
+  icu_68::UMutex::cleanup()  [LegacyExports.cpp:3132]
+  icu_68::UMutex::getMutex()  [LegacyExports.cpp:2637]
+  icu_68::UMutex::lock()  [LegacyExports.cpp:175] NID=+ydVYIaYo6w sym=_ZN6icu_686UMutex4lockEv
+  icu_68::UMutex::unlock()  [LegacyExports.cpp:2655] NID=FdKvwn4suqo sym=_ZN6icu_686UMutex6unlockEv
+  utext_openCharacterIterator  [LegacyExports.cpp:3058]
+  utext_openReplaceable  [LegacyExports.cpp:2328]
+  utext_openUTF8  [LegacyExports.cpp:3012]
+  utext_openUnicodeString  [LegacyExports.cpp:8567]
