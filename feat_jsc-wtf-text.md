@@ -17,6 +17,7 @@ Still throwing, with reasons in the debt fragments:
 `tools/progress.py --module libSceJsc`: 129 done / 608 todo on `main`, 135 / 602 here.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64, Release.
 - `ctest --test-dir build -R '^jsc_'`: 35/35 passed. This includes the new `jsc_wtf_json_escape`, `jsc_wtf_atom_string`, `jsc_wtf_text_break`, `jsc_wtf_stack_trace` and `jsc_wtf_temporary_file`, each under 0.05 s.
 - `nkwebkit_jscapibridge`, `nkwebkit_jscpersistencebridge`, `nkwebkit_jsctextbridge` and `nkwebkit_jscurlbridge`: 4/4 passed. `nkwebkit_jscapibridge` gains an end-to-end `escapeString` case through libSceNKWebKit's real `StringBuilder`.

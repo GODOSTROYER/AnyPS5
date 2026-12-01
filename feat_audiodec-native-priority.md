@@ -4,6 +4,7 @@
 - The null-context path is unchanged from `main` (returns 0, as merged in 1ddb720381). Its debt entry now drops the sentence saying a non-null context throws.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64 (Ubuntu 24.04, GCC), Release: `guest_audiodec_native`, `guest_audiodec_ajm_context` and `guest_audiodec_ajm_context_pointer` pass. New checks:
 - Two MP3 decoders decode the same two frames through `sceAudiodecDecode` and `sceAudiodecDecodeWithPriority`, and the return value, consumed bytes, PCM size, PCM and stream info are identical. A mutation that sends the wrong handle fails this check.
 - Out-of-range priority is rejected before decoding, and an unknown handle returns `0x807F000F`.

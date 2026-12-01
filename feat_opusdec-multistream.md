@@ -6,6 +6,7 @@ Create and CreateEx still throw past their checks. `main` does not establish whi
 Open PR #25121 edits `sceOpusDecCreate` and the same debt entry; this PR doesn't touch that function, so whichever lands second needs a small rebase.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64 (Ubuntu 24.04, GCC), Release: `guest_opus_dec`, `guest_opus_dec_variants`, `guest_opus_dec_ctl`, `guest_opus_dec_argument_checks` and `public_headers` pass. Every argument-check assertion moved to the new names. New checks: multistream Initialize null context, two distinct contexts, and those contexts terminating. `progress.py --module libSceOpusDec`: 13/30 → 14/30.
 
 Overlap: `tools/pr_overlap.py --branch` against all 2,395 open upstream PRs, with upstream `main` at 4a7fd1c405, exit 0, no overlap with any open pull request.

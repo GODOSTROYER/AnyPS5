@@ -11,6 +11,7 @@ Still throwing (class C, already recorded in debt): Raster5 add/export/remove/su
 `tools/progress.py --compare` (main → this branch): 6 implemented, 2 declared (the export calls, which return static records whose method slots throw, like the existing export calls), 8 stubs removed.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux (x86-64, Release, Ninja). `ctest --test-dir build -R 'guest_freetype_ol|guest_freetype_outline_border'`: 11/11 pass. `guest_freetype_ol_modules` adds coverage for add/remove/support/export of both renderers, null and invalid libraries, the guest record round trip, `FT_Render_Glyph` through each renderer with `smooth` removed (LCD and LCD_V succeed with inked bitmaps of the right pixel mode, other modes fail, and the slot is left unchanged), and removal. `ctest --test-dir build -R freetype`: 114/114 pass. `python3 tools/check_conventions.py` and `python3 tools/debt_fold.py --check` pass. `tools/pr_overlap.py --branch feat/freetype-family-exports`: no shared exports with any open pull request; #18083 and #21990 delete neighbouring stubs in `libSceFreeTypeOl/Export.cpp` (lines 43-92 and 98-109 on `main`), so whichever lands second needs a trivial rebase.
 
 ### Checklist

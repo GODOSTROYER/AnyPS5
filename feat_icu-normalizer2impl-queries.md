@@ -7,9 +7,9 @@ This combines three earlier drafts (static predicates, code point and Hangul que
 - **Static norm16 predicates (5)**, from ICU 68.2 [normalizer2impl.h](https://github.com/unicode-org/icu/blob/84e1f26ea77152936e70d53178a816dbfbf69989/icu4c/source/common/normalizer2impl.h): `getCCFromNormalYesOrMaybe`, `getCCFromYesOrMaybe`, `isInert`, `isJamoL` and `isJamoVT`. They compute only from the `norm16` argument, using ICU 68.2's constants (`INERT`, `JAMO_L`, `JAMO_VT`, `MIN_NORMAL_MAYBE_YES`, `OFFSET_SHIFT`). They read no normalization data, so the bundled ICU 78.1 encoding does not affect them.
 - **Hangul helpers (8):** `decompose`, `getRawDecomposition`, `isHangul`, `isHangulLV`, `isJamo`, `isJamoL`, `isJamoT` and `isJamoV` copy ICU 68.2's arithmetic. The decompositions are written through `GuestCopyOut`.
 - **Normalizer2Impl code point queries (10):** `getCCFromYesOrMaybeCP`, `getFCD16`, `getFCD16FromNormData`, `hasFCDBoundaryAfter`, `hasFCDBoundaryBefore`, `isCompInert`, `isDecompInert`, `isFCDInert`, `singleLeadMightHaveNonZeroFCD16` and `isCanonSegmentStarter`. They call the bundled ICU 78.1 members on the host `Normalizer2Impl`, which is main's existing host-handle model.
-- **Normalizer2Impl range queries (12):** `composeQuickCheck`, the four comp and FCD boundary finders, `getPreviousTrailCC` (UTF-16 and UTF-8), `hasCompBoundaryAfter` and `hasCompBoundaryBefore` (UTF-16 and UTF-8), `nextFCD16` and `previousFCD16`.
+- **Normalizer2Impl range queries (13):** `composeQuickCheck`, the four comp and FCD boundary finders, `getPreviousTrailCC` (UTF-16 and UTF-8), `hasCompBoundaryAfter` and `hasCompBoundaryBefore` (UTF-16 and UTF-8), `nextFCD16` and `previousFCD16`.
   - Guest text is copied in through `GuestCopyIn`, and returned pointers are mapped back by offset.
-  - Each function reads only as much text as ICU does.
+  - The cursor and single-code-point queries read only what ICU does; the boundary finders and `composeQuickCheck` copy the whole guest range (or up to the end of the page for a NUL-terminated string) before scanning, where ICU stops at the first boundary.
   - The FCD16 cursors are read and written through checked copies.
 - **Factories (6):** `Normalizer2::getInstance`, `getNFKCInstance` and `getNFKDInstance`, and `Normalizer2Factory::getFCCInstance`, `getFCDInstance` and `getNFCImpl`.
   - `getInstance` follows ICU 68.2's argument handling.
@@ -24,7 +24,7 @@ This combines three earlier drafts (static predicates, code point and Hangul que
 
 The semantic queries are unaffected: the new maybeNo branches in 78.1 are reached only by 12 characters added in Unicode 16. The bundled data is Unicode 17, while ICU 68 used Unicode 13.
 
-**Private members.** Eight of the range queries are private in ICU 78.1. They are reached through the explicit-instantiation member-pointer idiom: standard C++, with no `#define private`. The project hasn't used this before, so reviewers may prefer re-implementing the 68.2 bodies instead.
+**Private members.** Ten of the range queries are private in ICU 78.1. They are reached through the explicit-instantiation member-pointer idiom: standard C++, with no `#define private`. The project hasn't used this before, so reviewers may prefer re-implementing the 68.2 bodies instead.
 
 **Debt.** The fragment `docs/dev/debt/changes/feat-icu-normalizer2impl-queries.md` records the gaps. The "[Older callable exports]" placeholder count in `libSceIcu.md` is left to the naming PR: the pending fragment `feat-icu-ulist.md` already changes that entry, and `debt_fold` refuses two changes to one entry.
 
@@ -33,6 +33,7 @@ The semantic queries are unaffected: the new maybeNo branches in 78.1 are reache
 - the three FilteredNormalizer2 queries, for a normalizer that isn't filtered.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64, Release.
 - `ctest --test-dir build -R 'icu|public_headers'`: 178/178 pass. The new tests are:
   - `guest_icu_normalizer2impl_static`: every norm16 value;

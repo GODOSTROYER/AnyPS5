@@ -27,6 +27,7 @@ Inferred, not measured on a console (all in the debt fragment):
 - Both destructors check the members they can check up front (vector and string shapes, list links and counts, slot objects' `signal_disconnect`, the callback manager, `disconnect_all`) before the first free or guest call. Two are read during teardown instead: each close-callback receiver's destroy word, after the packet callback is disposed, and the `has_slots` sender tree, after `disconnect_all` runs. A malformed value there throws after a partial teardown. A close-callback send in progress therefore throws before the packet callback is disposed, where upstream disposes it and then aborts in `RTC_CHECK`.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 
 Ubuntu 24.04, Linux 6.18, GCC 13.3, CMake 3.28, Release build with `-DBUILD_TESTING=ON`: `ctest --test-dir build -R guest_webrtc -j2`: 130/130 passed in 2.4 s (the slowest, `guest_webrtc_thread`, 1.5 s).
 

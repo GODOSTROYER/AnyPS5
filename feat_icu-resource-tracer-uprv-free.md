@@ -10,6 +10,7 @@ Implements 17 libSceIcu exports (chunk A5, plus the twelfth `ResourceTracer` con
 Related: the Char16Ptr/StringPiece, Hashtable and Normalizer2Impl queries PRs and the placeholder-names PR (`chore/icu-name-placeholders`). This branch merges cleanly with the Char16Ptr/StringPiece and placeholder-names PRs. Deleting stubs next to their edits gives 4 conflict hunks with the Hashtable PR and 4 with the Normalizer2Impl queries PR.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64 (Ubuntu 24.04, GCC), Release. `guest_icu_resource_tracer` (new), `guest_icu_data_swap` and `guest_icu_configuration` pass:
 - **`utrie_swap`:** output is byte for byte identical to host ICU and has the hand-computed byte order on 16- and 32-bit tries, with and without linear Latin-1, and round-trips. Preflight works, and the short, truncated, bad-signature, short-linear and null-swapper errors are covered.
 - **`uprv_free`:** the zero-length block, NULL and normal blocks behave correctly with custom free functions and with the default heap.

@@ -15,6 +15,7 @@ Count of placeholders left:
 The "Older callable exports" count is updated by editing the pending `feat-icu-ulist.md` fragment in place, since `debt_fold.py` refuses two fragments changing one entry. The naming method is a new entry in this PR's own fragment.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64 (Ubuntu 24.04, GCC), Release:
 - `libSceIcu` builds, and its exported NID set is identical before and after, compared as the set of NID-named symbols that `readelf` lists in the built `.prx`.
 - `public_headers` passes (65 tests).

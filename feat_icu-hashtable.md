@@ -15,6 +15,7 @@ Implements 26 libSceIcu exports: the ICU 68.2 inline members of `icu_68::Hashtab
 `tools/progress.py --module libSceIcu`: 409 done / 2357 todo on `main`, 435 / 2331 here.
 
 ### Tested
+<!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->
 Linux x86-64, Release.
 - `ctest --test-dir build -R icu`: 111/111 passed.
 - The new `guest_icu_hashtable_object` test covers:
