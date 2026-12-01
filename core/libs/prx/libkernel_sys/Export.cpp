@@ -1,6 +1,7 @@
 #include "prx/libkernel_sys/include/Api.hpp"
 #include "prx/libkernel/include/Api.hpp"
 #include "prx/libc/include/Api.hpp"
+#include "prx/libc/include/GuestLinkTarget.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -315,6 +316,7 @@ std::int64_t ReadNativeLink(const std::filesystem::path& requested, char* buffer
         std::string target;
         if (!File::WindowsSymbolicLink::Read(native, target, "readlink") && !File::WindowsSymbolicLink::ReadJunction(native, target, "readlink"))
             return Fail(GuestEinval);
+        if (const auto decoded = GuestLinkTarget::Decode(target)) return CopyLinkTarget(*decoded, buffer, size);
         return CopyLinkTarget(target, buffer, size);
     }
 #endif
@@ -327,6 +329,7 @@ std::int64_t ReadNativeLink(const std::filesystem::path& requested, char* buffer
     if (!std::filesystem::is_symlink(status)) return Fail(GuestEinval);
     const auto target = std::filesystem::read_symlink(native, error).generic_string();
     if (error) return Fail(GuestError(error));
+    if (const auto decoded = GuestLinkTarget::Decode(target)) return CopyLinkTarget(*decoded, buffer, size);
     return CopyLinkTarget(target, buffer, size);
 }
 

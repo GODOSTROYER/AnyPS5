@@ -1,4 +1,5 @@
 #include "prx/libc/include/general/VabiMacros.hpp"
+#include "prx/libc/include/GuestLinkTarget.hpp"
 #include "prx/libkernel/File/include/FileFlags.hpp"
 #include <nid/NidCompute.hpp>
 #include "SceTypes.hpp"
@@ -248,6 +249,36 @@ int main(int argc, char** argv) {
                 Require(call(variant, "p1/missing", output.data(), output.size()) == -1 && *error() == 62);
                 Require(call(variant, "p2/missing", output.data(), output.size()) == -1 && *error() == 2);
             }
+        }
+    } else if (test == "guest_link_decode") {
+        const auto read = LoadFunction<std::int64_t (APS5_VABI*)(const char*, char*, std::size_t)>(sys, "readlink", patched);
+        const auto readAt = LoadFunction<std::int64_t (APS5_VABI*)(int, const char*, char*, std::size_t)>(sys, "readlinkat", patched);
+        const auto lstat = LoadFunction<int (APS5_VABI*)(const char*, FileStat*)>(kernel, "lstat", patched);
+        const std::string guestTarget = "/data/saves/slot 1%";
+        const std::error_code setupError = MakeLink(GuestLinkTarget::Encode(guestTarget), root / "absolute", false);
+#ifdef _WIN32
+        if (setupError.value() == ERROR_PRIVILEGE_NOT_HELD || setupError == std::errc::permission_denied) {
+            std::fputs("SKIP: Windows symbolic-link privileges unavailable\n", stderr);
+            skipped = true;
+        } else
+#endif
+        {
+            Require(!setupError);
+            Require(!MakeLink(std::string(GuestLinkTarget::Prefix) + "%G0", root / "malformed", false));
+            std::array<char, 64> output{};
+            output.fill('z');
+            Require(read((root / "absolute").generic_string().c_str(), output.data(), output.size()) == static_cast<std::int64_t>(guestTarget.size()));
+            Require(std::string_view(output.data(), guestTarget.size()) == guestTarget && output[guestTarget.size()] == 'z');
+            output.fill('z');
+            Require(readAt(base, "absolute", output.data(), 5) == 5 && std::string_view(output.data(), 5) == "/data" && output[5] == 'z');
+            FileStat status{};
+            Require(lstat((root / "absolute").generic_string().c_str(), &status) == 0);
+            Require((status.st_mode & 0170000) == 0120000 && status.st_size == static_cast<std::int64_t>(guestTarget.size()));
+            const std::string raw = std::string(GuestLinkTarget::Prefix) + "%G0";
+            output.fill('z');
+            Require(read((root / "malformed").generic_string().c_str(), output.data(), output.size()) == static_cast<std::int64_t>(raw.size()));
+            Require(std::string_view(output.data(), raw.size()) == raw);
+            Require(lstat((root / "malformed").generic_string().c_str(), &status) == 0 && status.st_size == static_cast<std::int64_t>(raw.size()));
         }
     } else if (test == "symlinkat") {
         const auto link = LoadFunction<int (APS5_VABI*)(const char*, int, const char*)>(sys, "symlinkat", patched);

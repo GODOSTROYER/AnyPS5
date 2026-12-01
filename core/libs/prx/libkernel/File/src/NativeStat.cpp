@@ -2,6 +2,7 @@
 #include "prx/libkernel/File/include/ArchivedFile.hpp"
 #include "prx/libkernel/File/include/DirectoryDescriptor.hpp"
 #include "prx/libc/include/General.hpp"
+#include "prx/libc/include/GuestLinkTarget.hpp"
 
 #include <algorithm>
 #include <cerrno>
@@ -247,6 +248,20 @@ static void CopyNativeStat(const NativeStat& st, FileStat* sb) {
     if ((sb->st_mode & 0170000) == 0040000) sb->st_blksize = 0x10000;
 }
 
+static bool ReadStoredLinkTarget(const std::filesystem::path& nativePath, std::string& stored) {
+#ifdef _WIN32
+    std::filesystem::path prepared;
+    if (!NativeStatPath(nativePath, prepared)) return false;
+    return File::WindowsSymbolicLink::Read(prepared, stored, "lstat");
+#else
+    std::error_code error;
+    const auto target = std::filesystem::read_symlink(nativePath, error);
+    if (error) return false;
+    stored = target.generic_string();
+    return true;
+#endif
+}
+
 namespace File {
 
 void FillFileStat(const std::filesystem::path& nativePath, FileStat* sb) {
@@ -290,6 +305,12 @@ bool FillLinkStat(const std::filesystem::path& nativePath, FileStat* sb) {
     NativeStat st{};
     if (DoLstat(nativePath, &st) != 0) return false;
     CopyNativeStat(st, sb);
+    if ((sb->st_mode & 0170000) == 0120000) {
+        std::string stored;
+        if (ReadStoredLinkTarget(nativePath, stored)) {
+            if (const auto target = GuestLinkTarget::Decode(stored)) sb->st_size = static_cast<std::int64_t>(target->size());
+        }
+    }
     return true;
 }
 
