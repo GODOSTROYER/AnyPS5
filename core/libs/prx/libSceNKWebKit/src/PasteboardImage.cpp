@@ -101,6 +101,7 @@
 #include "prx/libSceNKWebKit/include/WtfExports.hpp"
 #include "prx/libc/include/General.hpp"
 
+#include <atomic>
 #include <stdexcept>
 #include <string>
 
@@ -132,11 +133,12 @@ unsigned Occurrences(const LegacyPasteboardImage& image, const LegacySharedBuffe
     return count;
 }
 
-void CheckSharedBuffer(const LegacyPasteboardImage& image, const LegacySharedBuffer* buffer) {
+void CheckSharedBuffer(const LegacyPasteboardImage& image, LegacySharedBuffer* buffer) {
     if (!buffer) return;
-    if (!buffer->refCount)
+    const unsigned refCount = std::atomic_ref<unsigned>(buffer->refCount).load();
+    if (!refCount)
         throw std::invalid_argument("WebCore::PasteboardImage::~PasteboardImage: SharedBuffer with a zero reference count");
-    if (buffer->refCount <= Occurrences(image, buffer)) NotImplemented_nid_no_patch("WebCore::SharedBuffer::~SharedBuffer");
+    if (refCount <= Occurrences(image, buffer)) NotImplemented_nid_no_patch("WebCore::SharedBuffer::~SharedBuffer");
 }
 
 ImageDeletingDestructor CheckImage(const LegacyImage* image) {
@@ -151,7 +153,12 @@ ImageDeletingDestructor CheckImage(const LegacyImage* image) {
 }
 
 void DerefSharedBuffer(LegacySharedBuffer* buffer) {
-    if (buffer) buffer->refCount -= 1;
+    if (!buffer) return;
+    std::atomic_ref<unsigned> refCount(buffer->refCount);
+    unsigned expected = refCount.load();
+    do {
+        if (expected <= 1) NotImplemented_nid_no_patch("WebCore::SharedBuffer::~SharedBuffer");
+    } while (!refCount.compare_exchange_weak(expected, expected - 1));
 }
 
 void Construct(LegacyPasteboardImage* self) {
