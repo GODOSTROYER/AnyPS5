@@ -1,5 +1,5 @@
-// Derived from neonmodder123/PS5-WebKit-11.x/Source/JavaScriptCore/runtime/CachePayload.cpp@80f77e94c63ee7202eec3d4b5b1a021dd89011ba
-// Derived from neonmodder123/PS5-WebKit-11.x/Source/JavaScriptCore/runtime/CachePayload.h@80f77e94c63ee7202eec3d4b5b1a021dd89011ba
+// Derived from https://github.com/neonmodder123/PS5-WebKit-11.x/blob/80f77e94c63ee7202eec3d4b5b1a021dd89011ba/Source/JavaScriptCore/runtime/CachePayload.cpp#L31-L57
+// Derived from https://github.com/neonmodder123/PS5-WebKit-11.x/blob/80f77e94c63ee7202eec3d4b5b1a021dd89011ba/Source/JavaScriptCore/runtime/CachePayload.h#L48-L50
 /*
  * Copyright (C) 2019 Apple Inc. All rights reserved.
  *
@@ -29,17 +29,19 @@
 #include "prx/libSceNKWebKit/include/WtfExports.hpp"
 
 #include <cstdint>
+#include <memory>
 #include <stdexcept>
+#include <utility>
 
 namespace {
 
 using NKWebKit::JscCachePayloadAbi::CachePayload;
+using NKWebKit::JscCachePayloadAbi::MallocPayload;
 using NKWebKit::JscCachePayloadAbi::MallocPtr;
 
 constexpr std::uint32_t MappedIndex = 0;
 constexpr std::uint32_t MallocIndex = 1;
-constexpr std::uint32_t ValuelessIndex = 0xFF;
-constexpr std::uint32_t ValuelessStoredIndex = 0xFFFFFFFF;
+constexpr std::uint32_t ValuelessIndex = 0xFFFFFFFF;
 
 CachePayload& Checked(CachePayload* payload) {
     if (!payload) throw std::invalid_argument("null JSC::CachePayload");
@@ -47,8 +49,8 @@ CachePayload& Checked(CachePayload* payload) {
 }
 
 std::uint32_t Alternative(const CachePayload& payload) {
-    std::uint32_t index = payload.index & 0xFF;
-    if (index > MallocIndex && index != ValuelessIndex) throw std::invalid_argument("invalid JSC::CachePayload variant index");
+    const std::uint32_t index = payload.index;
+    if (index != MappedIndex && index != MallocIndex && index != ValuelessIndex) throw std::invalid_argument("invalid JSC::CachePayload variant index");
     return index;
 }
 
@@ -56,13 +58,11 @@ void FreeMallocPtr(std::uint8_t* pointer) {
     _ZN3WTF8fastFreeEPv(pointer);
 }
 
-void MoveMappedFields(WTF::MappedFileData& target, WTF::MappedFileData& source) {
-    void* data = source.data;
-    source.data = nullptr;
-    target.data = data;
-    unsigned size = source.size;
-    source.size = 0;
-    target.size = size;
+void ConstructMapped(CachePayload& payload, WTF::MappedFileData& source) {
+    void* data = std::exchange(source.data, nullptr);
+    unsigned size = std::exchange(source.size, 0u);
+    std::construct_at(&payload.mapped, WTF::MappedFileData{data, size});
+    payload.index = MappedIndex;
 }
 
 void MoveAssignMallocPtr(MallocPtr& target, MallocPtr& source) {
@@ -82,18 +82,16 @@ void Destroy(CachePayload& payload) {
         FreeMallocPtr(payload.allocation.data.pointer);
         break;
     }
-    payload.index = ValuelessStoredIndex;
+    payload.index = ValuelessIndex;
 }
 
 void ConstructDefault(CachePayload& payload) {
-    payload.mapped.data = nullptr;
-    payload.mapped.size = 0;
+    std::construct_at(&payload.mapped, WTF::MappedFileData{nullptr, 0});
     payload.index = MappedIndex;
 }
 
 void ConstructMalloc(CachePayload& payload, std::uint8_t* pointer, std::size_t size) {
-    payload.allocation.data.pointer = pointer;
-    payload.allocation.size = size;
+    std::construct_at(&payload.allocation, MallocPayload{MallocPtr{pointer}, size});
     payload.index = MallocIndex;
 }
 
@@ -106,7 +104,7 @@ void MoveAssign(CachePayload& target, CachePayload& source) {
     }
     if (sourceIndex == targetIndex) {
         if (sourceIndex == MappedIndex) {
-            MoveMappedFields(target.mapped, source.mapped);
+            ConstructMapped(target, source.mapped);
         } else {
             MoveAssignMallocPtr(target.allocation.data, source.allocation.data);
             target.allocation.size = source.allocation.size;
@@ -115,8 +113,7 @@ void MoveAssign(CachePayload& target, CachePayload& source) {
     }
     Destroy(target);
     if (sourceIndex == MappedIndex) {
-        MoveMappedFields(target.mapped, source.mapped);
-        target.index = MappedIndex;
+        ConstructMapped(target, source.mapped);
     } else {
         std::uint8_t* pointer = source.allocation.data.pointer;
         source.allocation.data.pointer = nullptr;
@@ -142,8 +139,7 @@ extern "C" {
 CachePayload* APS5_VABI _ZN3JSC12CachePayload17makeMappedPayloadEON3WTF14FileSystemImpl14MappedFileDataE(CachePayload* result, WTF::MappedFileData* data) {
     CachePayload& payload = Checked(result);
     if (!data) throw std::invalid_argument("null WTF::FileSystemImpl::MappedFileData");
-    MoveMappedFields(payload.mapped, *data);
-    payload.index = MappedIndex;
+    ConstructMapped(payload, *data);
     return result;
 }
 

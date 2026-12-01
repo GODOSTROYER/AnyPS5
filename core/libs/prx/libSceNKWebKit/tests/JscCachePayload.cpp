@@ -127,12 +127,15 @@ static void TestValuelessAndInvalid() {
     Require(moved.index == 0xFFFFFFFF);
     _ZN3JSC12CachePayloadD1Ev(&valueless);
 
-    CachePayload invalid = Filled();
-    invalid.index = 2;
     CachePayload target = Filled();
-    Require(Throws([&] { _ZN3JSC12CachePayloadC1EOS0_(&target, &invalid); }));
-    Require(target.index == 0xA5A5A5A5 && invalid.index == 2);
-    Require(Throws([&] { _ZN3JSC12CachePayloadD1Ev(&invalid); }));
+    for (std::uint32_t index : {2u, 0xFFu, 0x100u, 0x101u, 0xFFFFFF00u, 0xFFFFFF01u, 0xFFFFFFFEu}) {
+        CachePayload invalid = Filled();
+        invalid.index = index;
+        Require(Throws([&] { _ZN3JSC12CachePayloadC1EOS0_(&target, &invalid); }));
+        Require(target.index == 0xA5A5A5A5 && invalid.index == index);
+        Require(Throws([&] { _ZN3JSC12CachePayloadD1Ev(&invalid); }));
+        Require(invalid.index == index);
+    }
     Require(Throws([&] { _ZN3JSC12CachePayloadD1Ev(nullptr); }));
     Require(Throws([&] { _ZN3JSC12CachePayloadC1EOS0_(&target, nullptr); }));
     Require(Throws([&] { _ZN3JSC12CachePayloadC1EOS0_(nullptr, &target); }));
