@@ -11,7 +11,7 @@ Implements named POSIX semaphores and `rtld_printf` in libkernel_sys from FreeBS
   - `ksem_destroy` on a named semaphore gives `EINVAL`.
 
   The name table is per host process, not system-wide like FreeBSD's `ksem_dictionary`. Names are taken as unjailed (full `MAXPATHLEN`), and MAC policy and supplementary groups are not modelled. The debt entry records these gaps.
-- **Access check.** `ksem_access` grants the guest's uid 0 under the repository's agreed jail model ([#11216](https://github.com/boykopovar/AnyPS5/pull/11216), already used for `chflags`, `mlock` and `settimeofday`): in a jail, `prison_priv_check` allows the `PRIV_VFS_READ` and `PRIV_VFS_WRITE` that `vaccess` checks. Any other uid gets the read and write bits of the owner, else of the group, else of the others, as `vaccess` picks them. The guest's `getuid` returns 0 today, so only the uid 0 path runs.
+- **Access check.** `ksem_access` grants the guest's uid 0 under the repository's agreed jail model ([#11216](https://github.com/boykopovar/AnyPS5/pull/11216), already used for `chflags`, `settimeofday` and `kenv`): in a jail, `prison_priv_check` allows the `PRIV_VFS_READ` and `PRIV_VFS_WRITE` that `vaccess` checks. Any other uid gets the read and write bits of the owner, else of the group, else of the others, as `vaccess` picks them. The guest's `getuid` returns 0 today, so only the uid 0 path runs.
 - **`rtld_printf`** (implemented; still listed as todo, see below). A port of FreeBSD 11.4 `libexec/rtld-elf/rtld_printf.c`: `rtld_printf` is `rtld_fdprintf(STDOUT_FILENO, ...)` there, so the export runs its `kvprintf` with the 512-byte buffered write to guest descriptor 1. The FreeBSD copyright is kept verbatim, with a link to the pinned commit.
   - Every conversion is ported.
   - It returns 0 and `%n` stores 0, because that `kvprintf` never counts. As in FreeBSD, the character that meets a full 512-byte buffer is dropped.
@@ -28,7 +28,7 @@ Implements named POSIX semaphores and `rtld_printf` in libkernel_sys from FreeBS
   - Absolute-target `symlink`: needs one guest-space link walker shared by every path call.
   - `revoke` of a character device: device open counts are not modelled.
 
-Overlap: `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Instead, every open upstream PR was listed through the search API, every `refs/pull/N/head` fetched, and the libkernel_sys diffs of the 26 PRs that touch it grepped against the todo names. None touches a function in this PR. This PR conflicts with the libkernel_sys dynlib-info work (`upstream/libkernel-sys-dynlib-info`, not filed yet) in adjacent `target_sources` lines of `core/libs/prx/libkernel_sys/CMakeLists.txt`. This PR should land first.
+Overlap: `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Instead, every open upstream PR was listed through the search API, every `refs/pull/N/head` fetched, and the libkernel_sys diffs of the 26 PRs that touch it grepped against the todo names. None touches a function in this PR. This PR conflicts with a pending libkernel_sys dynlib-info PR (not filed yet) in adjacent `target_sources` lines of `core/libs/prx/libkernel_sys/CMakeLists.txt`; this PR should land first.
 
 ### Tested
 <!-- OS, title or homebrew, what was checked. "Not tested" is a valid answer. A performance change: the summary lines of main and of this PR from the same machine and scene, with the traces attached, captured as the Performance report issue form describes. -->

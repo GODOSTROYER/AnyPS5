@@ -1,5 +1,5 @@
 ### What
-Implements 11 libSceLibcInternal locale, facet and filesystem exports in new files and deletes their stubs.
+Implements 11 libSceLibcInternal locale, facet and filesystem exports, mostly in new files, and deletes their stubs.
 
 - **`numpunct<char>` duplicates (5):** `_Init` and the `(const _Locinfo&, size_t, bool)`, `(size_t)` ×2 and `(const char*, size_t, bool)` constructors forward to libc's `numpunct<char>` implementation of the same names, so they share its gaps.
 - **`num_put<wchar_t>(size_t)` C1/C2 (2):** set the vtable and reference count as the existing `_Locinfo` constructor does. Dinkumware's `_Init` is empty for `num_put`.
@@ -18,7 +18,7 @@ Left throwing, with reasons:
 - **`_Locimp::_Makeloc`/`_Makewloc`/`_Makexloc`:** they must build every standard old-ABI facet, and several of those constructors are still stubs.
 - **`num_get` `_Getffldx`:** the two Dinkumware versions disagree (the older one reads every field as hex), and nothing settles which one the module has.
 
-The `_Printf`/`_Scanf`/`_Putfld` formatted-I/O engine is not in this PR. Neither accepted Dinkumware source contains `xstdio.h`, `xprintf.c` or `xscanf.c`: xtos `Crt/stl` is C++ support code only, and crt.vc12 has the math and conversion files only. Those 25 exports stay as they are, and the existing debt already records them as unverified and throwing.
+The `_Printf`/`_Scanf`/`_Putfld` formatted-I/O engine is not in this PR. Neither accepted Dinkumware source contains `xstdio.h`, `xprintf.c` or `xscanf.c`: xtos `Crt/stl` is C++ support code only, and crt.vc12 has the math and conversion files only. Those exports stay as they are, and the existing debt already records them as unverified and throwing.
 
 Debt: the new fragment `feat-libcinternal-locale-leftovers.md` removes the entries of the 11 stubs and adds the Functional entries above. It also edits the pending fragment `fix-libc-current-set.md` in place. Its `_Stat` … `_Current_set2` entry ended with "`_Equivalent` and the three-argument `_Xfilesystem_error` still throw". This PR implements `_Equivalent`. The `_Xfilesystem_error` clause was already stale on `main`: `Wut42WAe7Rw` forwards to libc's two-path filesystem error, which throws `filesystem_error` by design. The edit is in place because `tools/debt_fold.py` refuses two fragments that change the same entry. If `main` folds `fix-libc-current-set.md` before this lands, the rebase hits a modify/delete conflict; it is resolved by moving the shortened entry into this PR's fragment as a `## change`.
 
@@ -29,7 +29,7 @@ Debt: the new fragment `feat-libcinternal-locale-leftovers.md` removes the entri
 Results below were recorded during development; the full build was not rerun after the final rebase.
 
 Linux x86-64 (Ubuntu 24.04, GCC), Release:
-- All 96 libSceLibcInternal tests pass, including the new `guest_libc_internal_locale_leftovers` and `guest_libc_internal_num_facet_extensions`.
+- `ctest -R guest_libc_internal` passes, including the new `guest_libc_internal_locale_leftovers` and `guest_libc_internal_num_facet_extensions`.
 - libc's `guest_locale`, `guest_sce_v2_locale`, `guest_sce_v2_locale_basics`, `guest_c_locale_helpers` and `guest_multibyte_locale` pass, as does `public_headers`.
 - `numpunct` forwarders are compared field by field against libc.
 - `_Setgloballocale` stores a pointer, stores null and restores the original.
@@ -37,7 +37,7 @@ Linux x86-64 (Ubuntu 24.04, GCC), Release:
 - Four-size `_Fput` with zero counts is compared against libc's one-size formatting. With non-zero counts it is compared against hand-derived outputs: zeros before and after the point and trailing, zeros before the exponent, hexfloat, grouping across inserted zeros and of `inf`, and a wide locale.
 - `progress.py --module libSceLibcInternal`: 724/1127 → 735/1127.
 
-Overlap was checked by a merge test against the open upstream PRs that touch these files: no functional overlap (#28312, #27697 and #25573 implement other `numpunct`/`_Locimp` members). New adjacency conflicts are 1–2 hunks each with #24905, #24907, #24911 and #27697, plus a few more with #17746 and #25573, which already conflict with `main`.
+Overlap was checked by a merge test against the open upstream PRs that touch these files: no functional overlap (#28312, #27697 and #25573 implement other `numpunct`/`_Locimp` members). New adjacency conflicts are 1–2 hunks each with #24905, #24907, #24911 and #27697, plus a few more with #17746, #25573, #27697 and #24907, which already conflict with `main`.
 
 ### Checklist
 <!-- Rules behind each item: https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md -->

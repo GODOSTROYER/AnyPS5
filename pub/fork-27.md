@@ -31,7 +31,7 @@ Gives 16 libSceNpManager placeholder exports their real names. This is naming on
 - **Debt:**
   - The "Older callable NIDs" entry now lists only `70N4VzVCpQg` and `tmnDjDmI3AI` as unknown.
   - The 11 table rows get their names.
-  - The identity-evidence paragraph now reads 44 named / 104 NID-only.
+  - The identity-evidence paragraph, prose outside any entry and so edited directly in `libSceNpManager.md` rather than through the fragment, now reads 44 named / 104 NID-only.
   - A new entry records that these names are matched by NID hash only, not by an ABI source, and that their return types and behaviour are unknown.
 - **Context for reviewers:** every pending libSceNpManager family was checked for a larger, faithful implementation. NpHttpClient/NpHttpTrans, the `sceNpAsmClient*`/`sceNpAsm*` calls, `sceNpManagerInt*`, Push Start/Stop and `ipc::service_client` all need console-measured argument checks or firmware layouts that are not public. The 14 NP memory allocators belong to #28361. So this PR is limited to verified names.
 

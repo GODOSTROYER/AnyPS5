@@ -1,5 +1,5 @@
 ### What
-Docs only; no code changes. The new fragment `feat-npcppwebapi-native-vector.md` records where the `sce::Np::CppWebApi::Common::Vector` exports read a guest layout without checking it, and why they throw on title-owned bodies.
+Docs only; no code changes. The new fragment `feat-npcppwebapi-native-vector.md` records where the `sce::Np::CppWebApi::Common::Vector` exports read a guest layout without checking it, and why `pushBack`, `copyFrom` and `reserve` throw on bodies the module built.
 
 `Vector` members work on host bodies: the ones a title builds through this library's `Vector(LibContext*)` and `pushBack`. For bodies the module built, the measured layouts conflict, and nothing at run time identifies the producing build:
 - PPSA09809 reads the element pointers at this+0/+0x10;
@@ -20,7 +20,7 @@ The fragment:
 
 What would settle it: a measurement of PPSA09809's `IntrusivePtr<Vector<...>>::operator->` and reference-count offset, showing whether its `this` is object +0x18; and the module's `pushBack`/`reserve` allocation path.
 
-Note for reviewers: `tools/progress.py` follows helper calls only within one `.cpp`. It counts 110 of these `Vector` members as todo; moving their helpers to another file would count them as done while they still throw on module-built bodies.
+Note for reviewers: `tools/progress.py` follows helper calls only within one `.cpp`. It counts 110 of these `Vector` members as todo; moving their helpers to another file would count them as done while they still throw or read unchecked on module-built bodies.
 
 `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready.
 
