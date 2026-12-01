@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SceTypes.hpp"
+#include "prx/libSceNKWebKit/include/JscCachePayloadExports.hpp"
 #include "prx/libSceNKWebKit/src/JscApi.hpp"
 #include "prx/libSceNKWebKit/src/WtfStringAbi.hpp"
 #include <cstddef>
