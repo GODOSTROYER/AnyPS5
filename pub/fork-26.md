@@ -11,7 +11,7 @@ Per-revision matches (113 distinct names; no NID matched two different names):
 | WebKit `c55364d53f971f63a709976f168d932d558b8909` | 2020-09-10 | 97 | 0 |
 | WebKit `73a35b43be7ae44c084885bd3fa4b403e59723c8` | 2020-08-04 | 97 | 0 |
 | WebKit `41412390dcd775cf7b24a32d6b864c9e386e4859` | 2020-11 | 93 | 0 |
-| PS5-WebKit-11.x `80f77e94c63ee7202eec3d4b5b1a021dd89011ba` | 2026 pin | 80 | 16 |
+| PS5-WebKit-11.x `80f77e94c63ee7202eec3d4b5b1a021dd89011ba` | 11.x pin | 80 | 16 |
 
 - 64 names match at all four revisions.
 - 29 match at the three 2020 revisions only.
@@ -22,7 +22,7 @@ A quick pass over the ctor/dtor variants, thunks and class vtables/typeinfo of t
 
 Dropped: 35 more hash-verified names, all `libSceNKWebKitLegacyUnknown_*`, whose placeholders sit within the hunks (or within 2 lines of them) of open upstream PRs (#18395, #22450, #22480, #22481, #22482, #22556, #22557, #22937, #23755, #24019, #24154, #24965, #24980, #25565, #25785, #26401, #27957, #28452). Including them added conflict hunks to those 18 PRs. They can be renamed after those PRs land.
 
-Not reached: names declared only in generated headers. WebKit's generator scripts (bytecode, inspector protocol, builtins, IDL bindings, `Settings.h`) were not run, so those headers were stubbed. The remaining 362 placeholders are likely dominated by generated `JS*` bindings and inspector dispatchers.
+Not reached: names declared only in generated headers. WebKit's generator scripts (bytecode, inspector protocol, builtins, IDL bindings, `Settings.h`) were not run, so those headers were stubbed. The other 362 placeholders (397 left, minus the 35 dropped names above) are likely dominated by generated `JS*` bindings and inspector dispatchers.
 
 Overlap: `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Instead, the heads of the 236 open upstream PRs that touch `libSceNKWebKit` were fetched (`refs/pull/N/head`). For the 162 that touch `Export.cpp`, `InventoryExports.hpp` or `LegacyExports.hpp`, conflict markers from `git merge-tree` of each PR with this branch were compared against each PR with `main`: none gains a conflict hunk. In all 236, the diff against the merge base adds or removes none of the 78 names, placeholders or NIDs, and no pending debt fragment changes these rows.
 

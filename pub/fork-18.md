@@ -1,10 +1,10 @@
 ### What
 
-Implements the 6 `JSC::CachePayload` exports in libSceNKWebKit (`src/JscCachePayload.cpp`, `include/JscCachePayloadExports.hpp`): `makeEmptyPayload`, `makeMallocPayload(MallocPtr<uint8_t, FastMalloc>&&, size_t)`, `makeMappedPayload(FileSystemImpl::MappedFileData&&)`, the move constructor (C1 and C2) and the destructor (D1). They follow the pinned PS5 WebKit 11.x [CachePayload.cpp](https://github.com/neonmodder123/PS5-WebKit-11.x/blob/80f77e94c63ee7202eec3d4b5b1a021dd89011ba/Source/JavaScriptCore/runtime/CachePayload.cpp#L31-L57) and [CachePayload.h](https://github.com/neonmodder123/PS5-WebKit-11.x/blob/80f77e94c63ee7202eec3d4b5b1a021dd89011ba/Source/JavaScriptCore/runtime/CachePayload.h#L48-L50). The `Derived from` lines above the Apple notice name the `neonmodder123/PS5-WebKit-11.x` repository before the pinned path, as the other notices taken from the 11.x pin do.
+Implements the 6 `JSC::CachePayload` exports in libSceNKWebKit (`src/JscCachePayload.cpp`, `include/JscCachePayloadExports.hpp`): `makeEmptyPayload`, `makeMallocPayload(MallocPtr<uint8_t, FastMalloc>&&, size_t)`, `makeMappedPayload(FileSystemImpl::MappedFileData&&)`, the move constructor (C1 and C2) and the destructor (D1). They follow the pinned PS5 WebKit 11.x [CachePayload.cpp](https://github.com/neonmodder123/PS5-WebKit-11.x/blob/80f77e94c63ee7202eec3d4b5b1a021dd89011ba/Source/JavaScriptCore/runtime/CachePayload.cpp#L31-L57) and [CachePayload.h](https://github.com/neonmodder123/PS5-WebKit-11.x/blob/80f77e94c63ee7202eec3d4b5b1a021dd89011ba/Source/JavaScriptCore/runtime/CachePayload.h#L48-L50). The `Derived from` lines above the Apple notice name the `neonmodder123/PS5-WebKit-11.x` repository before the pinned path, as most other notices taken from the 11.x pin do.
 
 - **Layout:** `m_data` is `std::variant<MappedFileData, std::pair<MallocPtr<uint8_t, VMMalloc>, size_t>>`.
   - `VMMalloc` is `FastMalloc` here, as the exported mangled name confirms.
-  - The libc++ layout is pinned with `static_assert`: 16-byte union, index at offset 16, 24 bytes in total. Only the index's low byte is read, so libc++ ABI v1 and v2 index widths both work.
+  - The libc++ layout is pinned with `static_assert`: 16-byte union, index at offset 16, 24 bytes in total. The index is written as libc++ ABI v1's 4-byte field, and only its low byte is read.
 - **Move constructor:** it follows the source rather than `std::variant`'s own move. It default-constructs, move-assigns, then resets the source to `{nullptr, 0}`, so a moved-from payload is always an empty malloc payload.
 - **Releasing memory:**
   - Mapped payloads are released only through the existing `FileSystemImpl::MappedFileData` destructor.
@@ -13,8 +13,8 @@ Implements the 6 `JSC::CachePayload` exports in libSceNKWebKit (`src/JscCachePay
 - **Other files:** in `Export.cpp` and `include/InventoryExports.hpp` the stubs are only deleted. `include/JscExports.hpp` includes the new header, and the new test links libkernel for `mmap` and `mincore`.
 - **Debt:** `docs/dev/debt/changes/feat-nkwebkit-jsc-cachepayload.md` adds a Functional entry for the layout assumptions and removes the six NID rows.
 - **Left out of this PR, still throwing:**
-  - The 6 `WTF::Collator` exports: the bundled ICU builds no collation code or data, so there is no `ucol_*` or UCA/tailoring data to build on, and libSceIcu's guest `ucol_open`, `ucol_strcoll` and `ucol_close` are stubs. This needs ICU collation sources and data added to the build first.
-  - `createIterator`, `wordBreakIterator`, `sentenceBreakIterator`, `NonSharedCharacterBreakIterator` (C1/C2/D1/D2) and `isWordTextBreak`: they hand out or consume a `UBreakIterator*` / `UCharIterator` that the guest uses only through libSceIcu `ubrk_*` / `uiter_*`, which are still stubs (`ubrk_open`, `ubrk_setText`, `ubrk_setUText`, `ubrk_getRuleStatus`, `ubrk_close`, `uiter_setString`).
+  - The 6 `WTF::Collator` exports: the bundled ICU builds no collator sources (only `ucol_swp.cpp`) and no UCA/tailoring data, and libSceIcu's guest `ucol_open`, `ucol_strcoll` and `ucol_close` are stubs. This needs ICU collation sources and data added to the build first.
+  - `createIterator`, `wordBreakIterator`, `sentenceBreakIterator`, `NonSharedCharacterBreakIterator` (C1/C2/D1/D2) and `isWordTextBreak`: they hand out or consume a `UBreakIterator*` that the guest uses only through libSceIcu `ubrk_*`, which are still stubs (`ubrk_open`, `ubrk_setText`, `ubrk_setUText`, `ubrk_getRuleStatus`, `ubrk_close`).
   - `TextBreakIteratorCache::singleton`: its inline `Vector<TextBreakIterator, 2>` layout used by guest code is not pinned.
 
 `tools/progress.py --module libSceNKWebKit`: 4421 done / 6832 todo on `main` 4a7fd1c405, 4427 / 6826 here.
@@ -32,7 +32,6 @@ Linux x86-64, Release.
   - null-pointer throws.
 - `ctest --test-dir build -R '(nkwebkit|webcore|wtf)'`: 344/344 passed.
 - `tools/check_conventions.py` and `tools/debt_fold.py --check` pass.
-- The last change only renames the two `Derived from` lines in `JscCachePayload.cpp`.
 - Not compared with a console module.
 - `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Overlap was checked instead by scanning the stubs removed in every open pull request's `refs/pull/*/merge` diff; none removes these exports.
 

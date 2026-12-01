@@ -10,7 +10,7 @@ Implements 24 WebCore value-object exports in libSceNKWebKit and gives real prot
   - `GraphicsLayerTransform` ×2
   - `KeyframeValueList::insert`
   - `PasteboardImage` constructors ×2
-  - `MIMETypeRegistry::systemPreviewMIMETypes` and `supportedNonImageMIMETypes`, built on a new `WTF::HashSet<String, ASCIICaseInsensitiveHash>` model that is bit-identical to WebKit's `add()`
+  - `MIMETypeRegistry::systemPreviewMIMETypes` and `supportedNonImageMIMETypes`, built on a new `WTF::HashSet<String, ASCIICaseInsensitiveHash>` model matching the pinned HashTable `add()` (cross-checked against an independent Python model)
 - Real prototypes, but still throwing on paths the module cannot model (11):
   - The `PutImageData` `const ImageData&` constructors, and the D0/D1/D2 destructors when they drop the last ImageData. These need JSC `Uint8ClampedArray`.
   - The `Animation` constructors (`noneAtom` and the CubicBezierTimingFunction vtable); the destructors throw only on the last atom or external string.
@@ -31,7 +31,7 @@ Headers: the 9 new export headers are included from `libSceNKWebKit.hpp`, so the
 
 Every layout is source-derived and pinned with `static_assert`; none is console-measured. Debt entries are in `docs/dev/debt/changes/nkwebkit-k2-webcore-values.md`. It records that `supportedNonImageMIMETypes` is built with the pin's quadratic probing while 3.20 titles' inlined lookups step by `doubleHash`, so one table cannot serve both probe orders. It also removes 11 NID rows: those of the 9 implemented inventory symbols and of the `Animation` D1 and D2 that this PR now gives bodies.
 
-Overlap: `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Instead, the 2276 open upstream PRs were listed (search API) and every `refs/pull/N/head` was fetched. For each PR whose `core/libs/prx/libSceNKWebKit` tree differs from its merge base with `main` (273 PRs), its diff was searched for the 38 symbols and class names of this PR.
+Overlap: `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Instead, the 2276 open upstream PRs were listed (search API) and every `refs/pull/N/head` was fetched. For each PR whose `core/libs/prx/libSceNKWebKit` tree differs from its merge base with `main` (273 PRs at the time of this scan), its diff was searched for the 38 symbols and class names of this PR.
 - None claims or modifies one of these functions.
 - #23755 adds a `FillRectWithGradient` that only increments a Gradient refcount, at offset 0, consistent with this layout.
 - #1036 and #862 have no merge base; neither tree contains an implementation of these functions.

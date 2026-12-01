@@ -9,7 +9,7 @@ This closes behaviour gaps in partially implemented libSceNKWebKit exports. Each
 
 **Debt.** The entries describing these paths exist only in fragments that are already on `main` but not yet folded. `debt_fold.py` matches `change` and `remove` against the folded file, and it allows only one fragment per entry. So those fragments are edited in place instead of adding a new one: `feat-nkwebkit-color-text-stream.md`, `feat-libscenkwebkit-security-origin.md`, `feat-libscenkwebkit-origin-access-checks.md` and `feat-nkwebkit-color-css-serialization.md`. If those fragments are folded on `main` before this merges, this PR needs a rebase that moves its edits to the folded entries.
 
-**Not done.** Of the other partially implemented exports reviewed together with the first three, 37 still reach `NotImplemented`. Each was checked for whether its remaining path could be made faithful:
+**Not done.** Of the other partially implemented exports reviewed together with the four above, 37 still reach `NotImplemented`. Each was checked for whether its remaining path could be made faithful:
 - **Invalid-pointer guards, left as they are (10):** the `BasicColorMatrixFilterOperation` and `BasicComponentTransferFilterOperation` paths. Their only throws are guest-memory guards.
 - **Need an engine (16):**
   - the `blob:` origin cache (`canRequest`, `create`, `createFromString`);

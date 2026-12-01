@@ -11,7 +11,7 @@ How the names were found:
 - `dllexport` on a class emits its implicit and inline members, and that is what the earlier `g++ -fkeep-inline-functions` pass missed.
 
 What matched:
-- 397 of the 401 placeholders left after #28549 and the four other ICU PRs from the same author (Char16Ptr/StringPiece, Hashtable, ResourceTracer/`uprv_free` and the Normalizer2Impl queries) match. None of the 397 involves a `std` type.
+- 397 of the 401 placeholders left after #28549 and the four other ICU PRs from the same author (Char16Ptr/StringPiece, Hashtable, ResourceTracer/`uprv_free` as #28552, and the Normalizer2Impl queries) match. None of the 397 involves a `std` type.
 - The 59 renamed here are implicit copy constructors and assignments, base-object constructors and destructors, and inline members such as `UnicodeString::pinIndices`, `UStringSet::getStringAt` and `ParsePosition::getIndex`.
 
 Left alone:
@@ -33,7 +33,7 @@ Linux x86-64 (Ubuntu 24.04, GCC), Release:
 Merge tests (`git merge-tree --write-tree`, compared with #28549 merged with the same PR):
 - No added conflict hunks against the four other ICU PRs, or the 26 live open upstream PRs that touch `LegacyExports.cpp`/`.hpp`.
 - One exception found in a later check: #26156 deletes the `ucnv_cbToUWriteSub` declaration in `include/LegacyExports.hpp`, on the line below the placeholder renamed here to `DictionaryMatcher::operator=`. Whichever lands second rebases that line.
-- As with #28549, the three stale PRs #14144, #14340 and #14443 are the exception. They already fail to merge with `main`, sit 9,555 commits behind, and would gain 19–29 hunks. Honouring them too would leave 11 renames.
+- As with #28549, the three stale PRs #14144, #14340 and #14443 are the exception. They already fail to merge with `main`, sit about 9,550 commits behind, and would gain 19–29 hunks. Honouring them too would leave 11 renames.
 
 `tools/pr_overlap.py` could not reach the GitHub API here; it will be run before marking this ready. Instead, every open upstream PR head was diffed against its merge base.
 
