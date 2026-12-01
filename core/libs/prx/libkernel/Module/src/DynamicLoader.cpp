@@ -100,10 +100,10 @@ HMODULE LoadWithoutErrorDialog(const std::filesystem::path& path) {
     return loaded;
 }
 
-HMODULE LoadedModule(const std::filesystem::path& path) {
+HMODULE LoadedModule(const std::filesystem::path& path, DWORD flags = 0) {
     HMODULE loaded = nullptr;
     const auto name = path.has_parent_path() ? std::filesystem::absolute(path) : path;
-    return GetModuleHandleExW(0, name.c_str(), &loaded) ? loaded : nullptr;
+    return GetModuleHandleExW(flags, name.c_str(), &loaded) ? loaded : nullptr;
 }
 #endif
 struct Module {
@@ -654,6 +654,22 @@ std::int32_t ModuleIdForImage_nid_no_patch(const void* native) {
     if (inserted) ++nextHandle;
     return static_cast<std::int32_t>(found->second);
 }
+std::int32_t LoadedModuleId_nid_no_patch(const char* path) {
+    const void* native = nullptr;
+    try {
+        const auto resolved = ResolveModulePaths(path).resolved;
+#ifdef _WIN32
+        native = LoadedModule(resolved, GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT);
+#else
+        void* loaded = ::dlopen(resolved.c_str(), RTLD_LAZY | RTLD_NOLOAD);
+        if (loaded) ::dlclose(loaded);
+        native = loaded;
+#endif
+    } catch (const std::exception&) {
+        return -1;
+    }
+    return native ? ModuleIdForImage_nid_no_patch(native) : -1;
+}
 std::int32_t ModuleIdForHandle_nid_no_patch(const void* handle) {
     const void* native = nullptr;
     {
@@ -676,7 +692,9 @@ int ReleaseModuleReference_nid_no_patch(std::int32_t id) {
             return 3;
         }
         for (const auto& [handle, module] : modules) {
-            if (module->native == found->second->native) newest = handle;
+            if (module->native != found->second->native) continue;
+            if (newest == 0 && handle != found->first) return 3;
+            newest = handle;
         }
     }
     return dlclose_nid_postfix(reinterpret_cast<void*>(newest)) == 0 ? 0 : 3;

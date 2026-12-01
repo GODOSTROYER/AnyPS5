@@ -72,13 +72,27 @@ int main(int argc, char** argv) {
 
     int started = -1;
     const KernelModule handle = sceKernelLoadStartModule(path.c_str(), 0, nullptr, 0, nullptr, &started);
-    Require(handle > 0 && started == 7 && Starts() == 1, "load start runs the deferred start");
+    Require(handle > 0 && handle != id && started == 7 && Starts() == 1, "load start runs the deferred start");
+    *__error_nid_postfix() = 0;
+    Require(__sys_dynlib_unload_prx_nid_postfix(handle, 0, nullptr) == -1 && Error() == 3 && Resident(), "a later handle of a module is not its id");
     Require(sceKernelStopUnloadModule(handle, 0, nullptr, 0, nullptr, nullptr) == 0, "stop unload");
 
-    Require(__sys_dynlib_unload_prx_nid_postfix(id, 0, nullptr) == 0 && Resident(), "first unload keeps a reference");
-    Require(__sys_dynlib_unload_prx_nid_postfix(id, 0, nullptr) == 0 && !Resident(), "last unload unmaps");
+    Require(__sys_dynlib_unload_prx_nid_postfix(id, 0, nullptr) == 0 && !Resident(), "a reload adds no reference");
     *__error_nid_postfix() = 0;
     Require(__sys_dynlib_unload_prx_nid_postfix(id, 0, nullptr) == -1 && Error() == 3, "unloaded id is ESRCH");
+
+    started = -1;
+    const KernelModule first = sceKernelLoadStartModule(path.c_str(), 0, nullptr, 0, nullptr, &started);
+    Require(first > 0 && started == 7 && Starts() == 1, "load start of an unloaded module");
+    id = -1;
+    Require(__sys_dynlib_load_prx_nid_postfix(path.c_str(), 0, &id, nullptr) == 0 && id == first && Starts() == 1, "load of a started module returns its id");
+    Require(__sys_dynlib_unload_prx_nid_postfix(id, 0, nullptr) == 0 && !Resident(), "load of a started module adds no reference");
+
+    id = -1;
+    Require(__sys_dynlib_load_prx_nid_postfix(path.c_str(), 0, &id, nullptr) == 0 && id > 0, "load again");
+    *__error_nid_postfix() = 0;
+    Require(__sys_dynlib_load_prx_nid_postfix(path.c_str(), 0, nullptr, nullptr) == -1 && Error() == 14 && !Resident(),
+            "EFAULT on a loaded module drops a reference although the load added none");
     *__error_nid_postfix() = 0;
     Require(__sys_dynlib_unload_prx_nid_postfix(0x7fffffff, 0, nullptr) == -1 && Error() == 3, "unknown id is ESRCH");
     *__error_nid_postfix() = 0;

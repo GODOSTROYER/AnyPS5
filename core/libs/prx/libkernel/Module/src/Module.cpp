@@ -333,7 +333,9 @@ void __aps5_set_module_init_result_nid_no_patch(int result) {
 
 std::int32_t LoadModuleWithoutStart_nid_no_patch(const std::string& path) {
     const auto systemLibrary = SystemLibraryPath(path);
-    void* handle = OpenModuleWithoutStart_nid_no_patch(systemLibrary ? systemLibrary->c_str() : path.c_str(), kRtldNow);
+    const char* const module = systemLibrary ? systemLibrary->c_str() : path.c_str();
+    if (const std::int32_t loaded = LoadedModuleId_nid_no_patch(module); loaded >= 0) return loaded;
+    void* handle = OpenModuleWithoutStart_nid_no_patch(module, kRtldNow);
     return handle ? ModuleIdForHandle_nid_no_patch(handle) : -1;
 }
 
