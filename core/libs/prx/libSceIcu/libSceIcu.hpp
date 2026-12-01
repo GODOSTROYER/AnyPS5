@@ -40,6 +40,9 @@
 #include "ClassIds.hpp"
 #include "Normalizer2Accessors.hpp"
 #include "FilteredNormalizerQueries.hpp"
+#include "FilteredNormalizerChecks.hpp"
+#include "Normalizer2Factories.hpp"
+#include "Normalizer2ImplSpans.hpp"
 #include "CodePoints.hpp"
 #include "Identified.hpp"
 
