@@ -1,6 +1,6 @@
 ### What
 
-Stacked on #15 (`upstream/webrtc-packet-socket`), which names `libwebrtcUnknown20` and `libwebrtcUnknown48` and implements five exports; review and merge that first. This PR's own change is the last commit.
+Stacked on #15, which names `libwebrtcUnknown20` and `libwebrtcUnknown48` and implements five exports; review and merge that first. This PR's own change is the last commit.
 
 Names 49 of the 57 `libwebrtcUnknownNN` exports that are still bound only by NID (and `libwebrtcUnknown37`, already implemented as a `return 0`), plus the last 11 of the 31 undefined data exports, by matching `tools/nid_names.py` `compute_nid` against mangled names generated from source. A 64-bit NID match confirms each name; nothing is guessed from call sites.
 

@@ -1,6 +1,6 @@
 ### What
 
-Stacked on #17 (`upstream/webrtc-name-unknown-exports`), which is stacked on #<upstream of upstream/webrtc-packet-socket>; this PR's own change is the last commit. Implements eight `libwebrtc` exports whose mangled names (recovered in #17) show short M134 bodies that are identical at M125 and M137:
+Stacked on #17, which is stacked on #<upstream of upstream/webrtc-packet-socket>; this PR's own change is the last commit. Implements eight `libwebrtc` exports whose mangled names (recovered in #17) show short M134 bodies that are identical at M125 and M137:
 
 | Export | NID | Behaviour |
 |---|---|---|
