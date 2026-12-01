@@ -7,6 +7,7 @@ Rules for every PR you file:
 - Upstream allows me at most 20 open PRs. Before each `gh pr create`, count them with `gh pr list --repo boykopovar/AnyPS5 --author GODOSTROYER --state open --json number --jq length`. Stop filing when the count reaches 20, and tell me which PRs were left.
 - Skip any branch that already has an upstream PR (`gh pr list --repo boykopovar/AnyPS5 --author GODOSTROYER --state all --head <branch>`).
 - Check the fork head first with `git ls-remote https://github.com/GODOSTROYER/AnyPS5 refs/heads/<branch>`. If it doesn't start with the expected SHA prefix, skip that PR and tell me.
+- Before filing any PR, compare its body with `.github/pull_request_template.md` and restore any template line that's missing, word for word, including the HTML comment lines (for example the comment under `### Tested`). AGENTS.md requires every template line to be kept.
 - Write body files as UTF-8 without a BOM, using Python or `[IO.File]::WriteAllText`, never PowerShell `>`.
 
 ## Wave 1: bodies are final
