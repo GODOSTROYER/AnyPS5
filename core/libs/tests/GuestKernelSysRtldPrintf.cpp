@@ -74,6 +74,9 @@ void BitFields() {
     EXPECT("3<BITTWO,BITONE> 2<BITTWO> 0 4", "%b %b %b %b", 3, bits, 2, bits, 0, bits, 4, bits);
     EXPECT("800000ff<HIGH>", "%b", 0x800000ff, "\20\40HIGH");
     EXPECT("<threw>", "%b", 1, "\0");
+    EXPECT("<threw>", "%b", 1, "\10\41BAD");
+    EXPECT("<threw>", "%b", 2, "\10\1ONE\377BAD");
+    EXPECT("0", "%b", 0, "\10\41BAD");
 }
 
 void Dumps() {

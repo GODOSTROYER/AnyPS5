@@ -45,6 +45,7 @@ constexpr int GuestOCreat = 0x0200;
 constexpr int GuestOExcl = 0x0800;
 constexpr std::uint16_t OwnerReadWrite = 0600;
 constexpr std::uint16_t GroupReadWrite = 0060;
+constexpr std::uint16_t OtherReadWrite = 0006;
 
 struct Ksem {
     std::mutex lock;
@@ -122,9 +123,8 @@ int Access(Ksem& ksem, std::uint32_t user, std::uint32_t group) {
     constexpr int GuestEperm = 1;
     if (user == 0) return 0;
     std::lock_guard lock(ksem.lock);
-    if (ksem.user == user) return (ksem.mode & OwnerReadWrite) == OwnerReadWrite ? 0 : GuestEperm;
-    if (ksem.group == group) return (ksem.mode & GroupReadWrite) == GroupReadWrite ? 0 : GuestEperm;
-    return GuestEperm;
+    const std::uint16_t granted = ksem.user == user ? OwnerReadWrite : ksem.group == group ? GroupReadWrite : OtherReadWrite;
+    return (ksem.mode & granted) == granted ? 0 : GuestEperm;
 }
 
 void DescriptorClosed(int descriptor) {

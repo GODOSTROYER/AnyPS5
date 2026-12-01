@@ -210,7 +210,8 @@ template<typename TList> int Format(const char* format, Output& output, int radi
             if (number == 0) break;
             for (extra = 0; *text;) {
                 n = static_cast<signed char>(*text++);
-                if (number & static_cast<std::uintmax_t>(static_cast<std::intmax_t>(Wrap(1u << ((static_cast<std::uint32_t>(n) - 1u) & 31u))))) {
+                if (n < 1 || n > 32) NotImplemented_nid_no_patch("rtld_printf: a %b bit number outside 1 to 32, which shifts an int by a negative or too large count");
+                if (number & static_cast<std::uintmax_t>(static_cast<std::intmax_t>(Wrap(1u << (n - 1))))) {
                     Put(output, extra ? ',' : '<');
                     for (; (n = static_cast<signed char>(*text)) > ' '; ++text) Put(output, n);
                     extra = 1;
