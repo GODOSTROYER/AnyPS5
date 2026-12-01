@@ -24,7 +24,7 @@ Run `git fetch https://github.com/GODOSTROYER/AnyPS5 notes/upstream-bodies`. For
 | `feat/icu-resource-tracer-uprv-free` | `2723975c9e` | `feat_icu-resource-tracer-uprv-free.md` | `feat(libSceIcu): implement ResourceTracer, uprv_free and utrie_swap` |
 | `chore/icu-name-placeholders` | `30dbdd0e9b` | `chore_icu-name-placeholders.md` | `chore(libSceIcu): name 154 placeholder exports` |
 | `feat/jsc-wtf-text` | `4a9a00c1fc` | `feat_jsc-wtf-text.md` | `feat(jsc): implement WTF text, atom string, stack trace and temporary file exports` |
-| `feat/jsc-exports` | `301ef31d5c` | `feat_jsc-exports.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
+| `feat/jsc-exports` | `a747f2d37b` | `feat_jsc-exports.md` | `feat(libSceJsc): implement ScriptCallArgumentHandler operator new and new[]` |
 | `feat/opusdec-multistream` | `5cb1f05c5d` | `feat_opusdec-multistream.md` | `feat(libSceOpusDec): name multistream exports and initialize contexts` |
 | `feat/audiodec-native-priority` | `1d28d9f2e0` | `feat_audiodec-native-priority.md` | `feat(libSceAudiodec.native): decode with priority and terminate contexts` |
 | `feat/webrtc-packet-socket` | `3e8deec543` | `feat_webrtc-packet-socket.md` | `feat(libwebrtc): implement Network and AsyncPacketSocket teardown on a sigslot model` |
