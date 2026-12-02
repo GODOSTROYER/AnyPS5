@@ -12,6 +12,7 @@
 #include <bit>
 #include <cstdio>
 #include <cstdlib>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <SpirvBackend/SpirvEmitterInstructions.hpp>
@@ -75,6 +76,12 @@ std::uint32_t WaveLdsScope(const IrProgram& program, const ShaderWorkgroupInputI
     // distinguished from that case and get the same, still correct, scope.
     if (laneCount == 2u || (program.WaveSize() == workgroup->hostSubgroupSize && workgroup->hostSubgroupSize <= 32u)) return spv::ScopeSubgroup;
     return threads <= program.WaveSize() ? spv::ScopeWorkgroup : 0u;
+}
+
+bool WaveSplitsAcrossHostSubgroups(const SpirvEmitterState& state, const ShaderWorkgroupInputInfo* workgroup) {
+    if (state.program.Resources().stage != IrShaderStage::Compute || workgroup == nullptr || state.spannedWave || state.laneCount != 1u) return false;
+    const auto threads = std::max(workgroup->threadsNum[0], 1u) * std::max(workgroup->threadsNum[1], 1u) * std::max(workgroup->threadsNum[2], 1u);
+    return threads <= state.program.WaveSize() && state.hostSubgroupSize < state.program.WaveSize();
 }
 
 }
@@ -250,7 +257,9 @@ std::vector<std::uint32_t> SpirvEmitter::Emit(const IrProgram& program, const Co
     return Emit(program, ShaderStageInputInfo {}, bindings, target);
 }
 
-std::vector<std::uint32_t> SpirvEmitter::Emit(const IrProgram& program, const ShaderStageInputInfo& inputInfo, const CompiledBindingLayout& bindings, const SpirvTargetOptions& target, SpirvEmitInfo* info) const {
+namespace {
+
+std::vector<std::uint32_t> EmitSpirvWords(const IrProgram& program, const ShaderStageInputInfo& inputInfo, const CompiledBindingLayout& bindings, const SpirvTargetOptions& target, SpirvEmitInfo* info, bool workgroupWaveBranches, std::optional<std::string>& divergentBarrier) {
     if (program.Resources().stage != IrShaderStage::Compute && program.Resources().stage != IrShaderStage::Vertex && program.Resources().stage != IrShaderStage::Pixel && program.Resources().stage != IrShaderStage::Mesh && program.Resources().stage != IrShaderStage::Local && program.Resources().stage != IrShaderStage::TessellationControl && program.Resources().stage != IrShaderStage::TessellationEvaluation) {
         FailProgram(program, "binary SPIR-V emitter received an unsupported shader stage");
     }
@@ -337,9 +346,10 @@ std::vector<std::uint32_t> SpirvEmitter::Emit(const IrProgram& program, const Sh
         state.tableIndexNonUniform = threads > program.WaveSize() || !oneSubgroup;
     }
     state.waveLdsScope = WaveLdsScope(program, workgroup, state.laneCount);
+    state.workgroupWaveBranches = workgroupWaveBranches && WaveSplitsAcrossHostSubgroups(state, workgroup);
     if (const char* guard = std::getenv("APS5_LOOP_GUARD")) state.loopGuardLimit = static_cast<std::uint32_t>(std::strtoul(guard, nullptr, 0));
     // Stopped invocations would leave the wave LDS barriers incomplete.
-    state.bdaStopsInvocations = state.waveLdsScope == 0 && BdaInvocationsMayStop(program) && program.Resources().stage != IrShaderStage::Mesh;
+    state.bdaStopsInvocations = state.waveLdsScope == 0 && !state.workgroupWaveBranches && BdaInvocationsMayStop(program) && program.Resources().stage != IrShaderStage::Mesh;
     state.meshWindowBuffer = target.meshWindowBuffer && program.Resources().stage == IrShaderStage::Mesh && program.Metadata().vectorWindowSize != 0u && state.laneCount * MeshWindowInvocations(state) * program.Metadata().vectorWindowSize <= MeshWindowSlotDwords;
     if (target.meshInlineFunctions && program.Resources().stage == IrShaderStage::Mesh) state.module.InlineFunctions();
     state.splitState = program.Metadata().splitState && program.Resources().stage == IrShaderStage::Compute;
@@ -352,10 +362,11 @@ std::vector<std::uint32_t> SpirvEmitter::Emit(const IrProgram& program, const Sh
     state.module.EmitEntryPoint(ExecutionModelForStage(state.program.Resources().stage), state.mainFunc, "main", state.interfaceVariables);
     auto words = state.module.Finalize();
     if (info != nullptr) info->keptPastUnreachable.clear();
+    static const bool snapshotLoads = SpannedSnapshotLoadsEnabled(std::getenv("APS5_NO_SPANNED_SNAPSHOT_LOADS"));
+    const std::uint32_t snapshotVariables[] = {state.flattenedSrtVariable};
+    const auto snapshots = snapshotLoads && state.flattenedSrtVariable != 0u ? std::span<const std::uint32_t>(snapshotVariables) : std::span<const std::uint32_t>();
+    divergentBarrier = WaveSplitsAcrossHostSubgroups(state, workgroup) ? SpannedBarrierInDivergentFlow(words, snapshots) : std::nullopt;
     if (state.spannedWave) {
-        static const bool snapshotLoads = SpannedSnapshotLoadsEnabled(std::getenv("APS5_NO_SPANNED_SNAPSHOT_LOADS"));
-        const std::uint32_t snapshotVariables[] = {state.flattenedSrtVariable};
-        const auto snapshots = snapshotLoads && state.flattenedSrtVariable != 0u ? std::span<const std::uint32_t>(snapshotVariables) : std::span<const std::uint32_t>();
         if (auto reason = SpannedBarrierInDivergentFlow(words, snapshots, !target.spannedUnreachableStays)) throw SpannedWaveUnsupported(*reason);
         if (target.spannedUnreachableStays) {
             if (auto exits = SpannedBarrierInDivergentFlow(words, snapshots)) {
@@ -375,6 +386,16 @@ std::vector<std::uint32_t> SpirvEmitter::Emit(const IrProgram& program, const Sh
         info->anySubgroupSize = state.spannedAnySubgroup;
     }
     VerifyScratchPoolReturns(state, words);
+    return words;
+}
+
+}
+
+std::vector<std::uint32_t> SpirvEmitter::Emit(const IrProgram& program, const ShaderStageInputInfo& inputInfo, const CompiledBindingLayout& bindings, const SpirvTargetOptions& target, SpirvEmitInfo* info) const {
+    std::optional<std::string> divergentBarrier;
+    auto words = EmitSpirvWords(program, inputInfo, bindings, target, info, false, divergentBarrier);
+    if (divergentBarrier) words = EmitSpirvWords(program, inputInfo, bindings, target, info, true, divergentBarrier);
+    if (info != nullptr) info->divergentWaveBarrier = divergentBarrier.value_or(std::string());
     return words;
 }
 

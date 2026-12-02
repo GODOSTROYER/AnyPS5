@@ -164,6 +164,7 @@ bool IsContinueTarget(const IrProgram& program, std::uint32_t block) {
 }
 
 std::uint32_t EmitWaveAny(SpirvEmitterState& state, std::uint32_t predicate) {
+    if (state.workgroupWaveBranches) return EmitWorkgroupAny(state, predicate);
     const auto ballot = state.module.AllocateId();
     EmitSubgroupBallot(state, ballot, predicate);
     const auto wave = EmitWaveBallot(state, ballot);

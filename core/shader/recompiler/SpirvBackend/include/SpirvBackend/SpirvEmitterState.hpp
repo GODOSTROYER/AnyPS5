@@ -109,6 +109,8 @@ struct SpirvEmitterState {
     std::uint32_t spannedExchangeVariable = 0;
     std::uint32_t spannedBallotVariable = 0;
     std::uint32_t spannedBallotParityVariable = 0;
+    bool workgroupWaveBranches = false;
+    std::uint32_t workgroupAnyVariable = 0;
     bool narrowSubgroupClock = false;
     bool float64DenormPreserve = false;
     bool depthRangeRemap = false;

@@ -243,6 +243,24 @@ namespace ShaderRecompiler
         return result;
     }
 
+    std::uint32_t EmitWorkgroupAny(SpirvEmitterState& state, std::uint32_t predicate) {
+        if (state.workgroupAnyVariable == 0u) {
+            state.workgroupAnyVariable = state.module.DefineGlobalVariable(TypePointer(state, spv::StorageClassWorkgroup, TypeU32(state)), spv::StorageClassWorkgroup);
+            state.module.AddName(state.workgroupAnyVariable, "wave_any");
+        }
+        const auto scope = ConstantU32(state, spv::ScopeWorkgroup);
+        const auto relaxed = ConstantU32(state, spv::MemorySemanticsMaskNone);
+        SpannedBarrier(state);
+        state.module.AddFunction(spv::OpAtomicStore, state.workgroupAnyVariable, scope, relaxed, ConstantU32(state, 0u));
+        SpannedBarrier(state);
+        const auto previous = state.module.AllocateId();
+        state.module.AddFunction(spv::OpAtomicOr, TypeU32(state), previous, state.workgroupAnyVariable, scope, relaxed, Select(state, TypeU32(state), predicate, ConstantU32(state, 1u), ConstantU32(state, 0u)));
+        SpannedBarrier(state);
+        const auto any = state.module.AllocateId();
+        state.module.AddFunction(spv::OpLoad, TypeU32(state), any, state.workgroupAnyVariable);
+        return Binary(state, spv::OpINotEqual, TypeBool(state), any, ConstantU32(state, 0u));
+    }
+
     DppTargetLane EmitDppGroupPermTargetLane(SpirvEmitterState& state, std::uint32_t subid, std::uint32_t control, std::uint32_t laneBits) {
         const std::uint32_t laneMask = (1u << laneBits) - 1u;
         const auto groupBase = state.module.AllocateId();

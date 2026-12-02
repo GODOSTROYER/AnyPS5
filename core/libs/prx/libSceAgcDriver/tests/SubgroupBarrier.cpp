@@ -1,10 +1,12 @@
 #include "prx/libSceAgcDriver/Execution/include/SubgroupBarrier.hpp"
 #include "Recompiler.hpp"
+#include "SpirvBackend/SpirvSpannedUniformity.hpp"
 #include <spirv/unified1/spirv.hpp>
 #include <array>
 #include <cstdint>
 #include <cstdio>
 #include <exception>
+#include <optional>
 #include <span>
 #include <stdexcept>
 #include <string>
@@ -51,6 +53,8 @@ constexpr std::array<std::uint32_t, 19> BranchedLdsStep{
     0xbf8cc07fu, 0xbf8a0000u, 0xbf810000u,
 };
 
+constexpr std::array<std::uint32_t, 7> BranchedBufferStore{0x34040082u, 0x7d880088u, 0xbe863c6au, 0xbf880002u, 0xe0701000u, 0x80000002u, 0xbf810000u};
+
 constexpr std::array<std::uint32_t, 5> LdsHalfStore{0x34040082u, 0xd87c0400u, 0x00000102u, 0xbf8cc07fu, 0xbf810000u};
 constexpr std::array<std::uint32_t, 5> LdsAtomicAdd{0x34040082u, 0xd8000400u, 0x00000102u, 0xbf8cc07fu, 0xbf810000u};
 constexpr std::array<std::uint32_t, 5> LdsAtomicMax{0x34040082u, 0xd84c0400u, 0x00000102u, 0xbf8cc07fu, 0xbf810000u};
@@ -71,7 +75,7 @@ struct MemoryBarriers {
     std::uint32_t device = 0;
 };
 
-ShaderRecompiler::RecompileResult recompileProgram(std::span<const std::uint32_t> code, std::uint32_t threads, bool waveLdsMemoryBarriers, bool deviceScopeLdsMemoryBarriers, bool deviceAtomicWorkgroupMemoryBarriers = false, std::span<const std::uint32_t> userData = {}) {
+ShaderRecompiler::RecompileResult recompileProgram(std::span<const std::uint32_t> code, std::uint32_t threads, bool waveLdsMemoryBarriers, bool deviceScopeLdsMemoryBarriers, bool deviceAtomicWorkgroupMemoryBarriers = false, std::span<const std::uint32_t> userData = {}, std::uint32_t subgroupSize = 32u) {
     using namespace ShaderRecompiler;
     const std::array<std::uint32_t, 3> capabilities{spv::CapabilityShader, spv::CapabilityInt64, spv::CapabilityGroupNonUniform};
     const std::array<std::string_view, 1> extensions{"SPV_KHR_storage_buffer_storage_class"};
@@ -82,7 +86,7 @@ ShaderRecompiler::RecompileResult recompileProgram(std::span<const std::uint32_t
     request.context.compute = ShaderComputeStageInfo{{threads, 1u, 1u}, 512u, {false, false, false}, false, 1u};
     request.target.vulkanVersion = 0x00403000u;
     request.target.spirvVersion = 0x00010600u;
-    request.target.subgroupSize = 32;
+    request.target.subgroupSize = subgroupSize;
     request.target.bdaAbiVersion = 1;
     request.target.supportedCapabilities = capabilities;
     request.target.supportedExtensions = extensions;
@@ -163,6 +167,32 @@ void verifyEmittedBarriers() {
     require(single.subgroupControl == 0 && single.subgroupMemory == 0, "with wave LDS memory barriers, a single-wave workgroup did not keep workgroup-scope barriers");
 }
 
+std::uint32_t workgroupControlBarriers(std::span<const std::uint32_t> words) {
+    const auto constants = constantsOf(words);
+    std::uint32_t count = 0;
+    for (std::size_t at = 5; at < words.size() && (words[at] >> 16u) != 0; at += words[at] >> 16u) {
+        if (static_cast<spv::Op>(words[at] & 0xffffu) != spv::OpControlBarrier) continue;
+        const auto scope = constants.find(words[at + 1]);
+        require(scope != constants.end(), "a barrier scope is not a 32-bit constant");
+        if (scope->second == spv::ScopeWorkgroup) ++count;
+    }
+    return count;
+}
+
+void verifyNarrowHostWaveBranches() {
+    const auto wide = workgroupControlBarriers(recompileProgram(BranchedLdsStep, 32, false, false).spirv.Words());
+    for (const std::uint32_t subgroupSize : {4u, 8u, 16u}) {
+        const auto result = recompileProgram(BranchedLdsStep, 32, false, false, false, {}, subgroupSize);
+        const auto& words = result.spirv.Words();
+        const auto host = std::to_string(subgroupSize) + "-lane host subgroups";
+        if (const auto reason = ShaderRecompiler::SpannedBarrierInDivergentFlow(words)) throw std::runtime_error("a single-wave wave32 workgroup on " + host + " keeps a workgroup barrier in divergent control flow: " + *reason);
+        require(workgroupControlBarriers(words) > wide, "a single-wave wave32 workgroup on " + host + " did not evaluate its wave-mask branch over the workgroup");
+    }
+    const std::array<std::uint32_t, 4> descriptor{0x1000u, 0u, 256u, 0x31016facu};
+    const auto store = recompileProgram(BranchedBufferStore, 32, false, false, false, descriptor, 8u);
+    require(workgroupControlBarriers(store.spirv.Words()) == 0u, "a single-wave workgroup on 8-lane host subgroups gained a workgroup barrier for a wave-mask branch that holds none");
+}
+
 void verifyLdsLockFenceDrivers() {
     for (const auto& item : Cases) {
         require(AgcDriver::LdsLockFencesRequired(item.driver) == (item.driver == VK_DRIVER_ID_MOLTENVK), "driver " + std::to_string(static_cast<int>(item.driver)) + ": expected LDS lock fences only on MoltenVK");
@@ -205,6 +235,7 @@ int main() {
         verifyDriverQuirk();
         verifyLdsLockFenceDrivers();
         verifyEmittedBarriers();
+        verifyNarrowHostWaveBranches();
         verifyLdsMemoryBarrierScope();
         verifyDeviceAtomicMemoryBarrierSemantics();
         std::puts("subgroup barrier tests passed");

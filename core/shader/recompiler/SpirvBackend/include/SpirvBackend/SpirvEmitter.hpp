@@ -65,6 +65,7 @@ struct SpirvEmitInfo {
     std::uint32_t scratchPoolSlotDwords = 0;
     bool anySubgroupSize = false;
     std::string keptPastUnreachable;
+    std::string divergentWaveBarrier;
 };
 
 struct SpannedWaveUnsupported : std::runtime_error {
