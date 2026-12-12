@@ -83,7 +83,7 @@ std::uintptr_t At(const std::vector<std::uint8_t>& image, std::uint32_t rva) {
 
 void TestNames() {
     const auto image = Image({{"Alpha", 0x2000}, {"__cfi_check", 0x2100}, {"iSB5fJWVqIU#guest", 0x2200}, {"zeta", 0x2300}});
-    const CfiSlowPath::PeExports exports(image.data(), "test");
+    const CfiSlowPath::PeExports exports(image.data(), image.size(), "test");
     Require(exports.ImageSize() == ImageSize, "SizeOfImage is read from the optional header");
     Require(exports.Find("Alpha") == At(image, 0x2000) && exports.Find("zeta") == At(image, 0x2300), "named exports resolve to base plus RVA");
     Require(exports.Find("__cfi_check") == At(image, 0x2100), "__cfi_check resolves");
@@ -96,55 +96,76 @@ void TestNames() {
 void TestAliases() {
     for (const char* name : CfiSlowPath::CheckNames) {
         const auto image = Image({{"Other", 0x2000}, {name, 0x2400}});
-        const CfiSlowPath::PeExports exports(image.data(), "test");
+        const CfiSlowPath::PeExports exports(image.data(), image.size(), "test");
         Require(CfiSlowPath::PeCfiCheck(exports) == At(image, 0x2400), std::string("an image exporting only ") + name + " is checked through it");
     }
     const auto image = Image({{"iSB5fJWVqIU", 0x2500}, {"iSB5fJWVqIU#guest", 0x2600}});
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(image.data(), "test")) == At(image, 0x2500), "the NID is taken before its #guest form");
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(image.data(), image.size(), "test")) == At(image, 0x2500), "the NID is taken before its #guest form");
 }
 
 void TestUnchecked() {
     const auto none = Image({{"Alpha", 0x2000}, {"Beta", 0x2100}});
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(none.data(), "test")) == 0, "an image without __cfi_check is unchecked");
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(none.data(), none.size(), "test")) == 0, "an image without __cfi_check is unchecked");
     const auto empty = Image({});
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(empty.data(), "test")) == 0, "an empty export table is unchecked");
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(empty.data(), empty.size(), "test")) == 0, "an empty export table is unchecked");
     const auto bare = Image({}, false);
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(bare.data(), "test")) == 0, "an image without an export directory is unchecked");
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(bare.data(), bare.size(), "test")) == 0, "an image without an export directory is unchecked");
     const auto forwarded = Image({{"__cfi_check", ExportRva + 0x300}});
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(forwarded.data(), "test")) == 0, "a forwarded __cfi_check belongs to another image");
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(forwarded.data(), forwarded.size(), "test")) == 0, "a forwarded __cfi_check belongs to another image");
     const auto forwardedThenOwn = Image({{"__cfi_check", ExportRva + 0x300}, {"iSB5fJWVqIU", 0x2700}});
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(forwardedThenOwn.data(), "test")) == At(forwardedThenOwn, 0x2700),
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(forwardedThenOwn.data(), forwardedThenOwn.size(), "test")) == At(forwardedThenOwn, 0x2700),
         "a forwarded __cfi_check is skipped for the image's own alias");
     const auto zero = Image({{"__cfi_check", 0}});
-    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(zero.data(), "test")) == 0, "an export with RVA 0 is no address");
+    Require(CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(zero.data(), zero.size(), "test")) == 0, "an export with RVA 0 is no address");
 }
 
 void TestMalformed() {
     const auto good = Image({{"__cfi_check", 0x2100}});
     auto image = good;
     Write<std::uint16_t>(image, 0, 0);
-    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), "test"); }), "an image without MZ throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }), "an image without MZ throws");
     image = good;
     Write<std::uint32_t>(image, 0x3c, 0xff0);
-    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), "test"); }), "headers past the first page throw");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }), "a redirected header without a PE signature throws");
     image = good;
     Write<std::uint32_t>(image, NtOffset, 0);
-    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), "test"); }), "an image without the PE signature throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }), "an image without the PE signature throws");
     image = good;
     Write<std::uint16_t>(image, NtOffset + 24, 0x10b);
-    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), "test"); }), "a PE32 image throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }), "a PE32 image throws");
     image = good;
     Write<std::uint32_t>(image, NtOffset + 24 + 112, ImageSize - 8);
-    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), "test"); }), "an export directory past the image throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }), "an export directory past the image throws");
     image = good;
     Write<std::uint32_t>(image, ExportRva + 24, 0x10000);
-    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), "test"); }), "a name table past the image throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }), "a name table past the image throws");
     image = good;
     Write<std::uint16_t>(image, ExportRva + 40 + 4 + 4, 5);
-    Require(Throws([&] { CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(image.data(), "test")); }), "a name ordinal past the function table throws");
+    Require(Throws([&] { CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(image.data(), image.size(), "test")); }), "a name ordinal past the function table throws");
     image = good;
     Write<std::uint32_t>(image, ExportRva + 40, ImageSize);
-    Require(Throws([&] { CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(image.data(), "test")); }), "a function RVA past the image throws");
+    Require(Throws([&] { CfiSlowPath::PeCfiCheck(CfiSlowPath::PeExports(image.data(), image.size(), "test")); }), "a function RVA past the image throws");
+}
+
+void TestLargeHeaders() {
+    auto image = Image({{"__cfi_check", 0x2100}});
+    constexpr std::uint32_t movedNt = 0x1800;
+    constexpr std::uint32_t headerSize = 24 + 112 + 8;
+    std::memcpy(image.data() + movedNt, image.data() + NtOffset, headerSize);
+    Write<std::uint32_t>(image, 0x3c, movedNt);
+    const CfiSlowPath::PeExports exports(image.data(), image.size(), "test");
+    Require(CfiSlowPath::PeCfiCheck(exports) == At(image, 0x2100), "a valid PE header beyond the first page resolves its CFI export");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), movedNt + headerSize - 1, "test"); }),
+        "a truncated large header throws");
+    Write<std::uint32_t>(image, 0x3c, 0xfffffff0);
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }),
+        "a PE header outside the mapped image throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), 0, "test"); }), "an empty image span throws");
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), 1, "test"); }), "a truncated DOS header throws");
+    image = Image({{"__cfi_check", 0x2100}});
+    Write<std::uint32_t>(image, NtOffset + 24 + 56, ImageSize + 1);
+    Require(Throws([&] { CfiSlowPath::PeExports(image.data(), image.size(), "test"); }),
+        "a declared image size beyond the mapped span throws");
 }
 
 void TestClassify() {
@@ -295,6 +316,7 @@ int main(int argc, char** argv) {
     TestAliases();
     TestUnchecked();
     TestMalformed();
+    TestLargeHeaders();
     TestClassify();
     TestCache();
 #ifdef _WIN32

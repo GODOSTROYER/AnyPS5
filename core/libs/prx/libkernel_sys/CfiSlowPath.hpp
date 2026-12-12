@@ -15,6 +15,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <psapi.h>
 #endif
 
 namespace CfiSlowPath {
@@ -98,15 +99,19 @@ static_assert(IMAGE_DOS_SIGNATURE == DosMagic && IMAGE_NT_SIGNATURE == NtSignatu
 
 class PeExports {
 public:
-    PeExports(const void* image, const char* caller) : base(static_cast<const std::uint8_t*>(image)), caller(caller) {
+    PeExports(const void* image, std::uint64_t mappedSize, const char* caller)
+        : base(static_cast<const std::uint8_t*>(image)), caller(caller), size(mappedSize) {
+        if (image == nullptr) Fail("null PE image");
         if (Read<std::uint16_t>(0) != Pe::DosMagic) Fail("image without a DOS header");
         const std::uint64_t nt = Read<std::uint32_t>(Pe::DosNewHeader);
         const std::uint64_t optional = nt + Pe::OptionalHeader;
-        if (nt > Pe::HeaderPage || Pe::HeaderPage - nt < Pe::OptionalHeader + Pe::Directories + 8) Fail("PE headers beyond the first page");
+        Require(nt, Pe::OptionalHeader + Pe::Directories + 8);
         if (Read<std::uint32_t>(nt) != Pe::NtSignature) Fail("image without an NT header");
         if (Read<std::uint16_t>(optional) != Pe::OptionalMagic64) Fail("image without a PE32+ optional header");
-        size = Read<std::uint32_t>(optional + Pe::SizeOfImage);
-        if (size < Pe::HeaderPage) Fail("image smaller than its headers");
+        const auto declaredSize = Read<std::uint32_t>(optional + Pe::SizeOfImage);
+        if (declaredSize < Pe::HeaderPage || declaredSize > mappedSize) Fail("invalid PE image size");
+        size = declaredSize;
+        Require(nt, Pe::OptionalHeader + Pe::Directories + 8);
         if (Read<std::uint32_t>(optional + Pe::RvaCount) == 0) return;
         directory = Read<std::uint32_t>(optional + Pe::Directories);
         directorySize = Read<std::uint32_t>(optional + Pe::Directories + 4);
@@ -121,6 +126,10 @@ public:
         Require(names, nameCount * 4);
         Require(ordinals, nameCount * 2);
     }
+
+#ifdef _WIN32
+    PeExports(HMODULE image, const char* caller) : PeExports(image, MappedSize(image, caller), caller) {}
+#endif
 
     std::uintptr_t Find(const char* name) const {
         std::uint64_t low = 0;
@@ -140,6 +149,15 @@ public:
     }
 
 private:
+#ifdef _WIN32
+    static std::uint64_t MappedSize(HMODULE image, const char* caller) {
+        MODULEINFO information{};
+        if (!::K32GetModuleInformation(::GetCurrentProcess(), image, &information, sizeof(information)))
+            throw std::runtime_error(std::string(caller) + ": cannot read PE module size");
+        return information.SizeOfImage;
+    }
+#endif
+
     [[noreturn]] void Fail(const char* reason) const {
         throw std::runtime_error(std::string(caller) + ": " + reason);
     }
@@ -150,7 +168,7 @@ private:
 
     template<typename TValue>
     TValue Read(std::uint64_t rva) const {
-        if (size != 0) Require(rva, sizeof(TValue));
+        Require(rva, sizeof(TValue));
         TValue value;
         std::memcpy(&value, base + rva, sizeof(value));
         return value;
