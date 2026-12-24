@@ -1,4 +1,5 @@
 #include "prx/libSceAppContent/include/Api.hpp"
+#include "prx/libSceAppContent/include/DownloadDataUsage.hpp"
 #include <cstdint>
 #include <cstddef>
 #include "SceTypes.hpp"
@@ -19,6 +20,8 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <system_error>
+#include <utility>
 #include <vector>
 
 static constexpr int SCE_APP_CONTENT_ERROR_NOT_INITIALIZED = static_cast<int>(0x80D90001);
@@ -168,6 +171,44 @@ std::vector<AddonEntry>& AddonEntries() {
 static void ClearDirectory(const std::filesystem::path& directory) {
     for (const auto& entry : std::filesystem::directory_iterator(directory)) RemoveTree(entry.path());
     RecordWrittenPath_nid_no_patch(directory);
+}
+
+static DownloadDataUsageEntryHook downloadDataUsageEntryHook = nullptr;
+
+extern "C" void SetDownloadDataUsageEntryHookForTest_nid_no_patch(DownloadDataUsageEntryHook hook) {
+    downloadDataUsageEntryHook = hook;
+}
+
+static bool Vanished(const std::error_code& error, const std::filesystem::path& path) {
+    if (!error) return false;
+    if (error == std::errc::no_such_file_or_directory || error == std::errc::not_a_directory || error == std::errc::is_a_directory) return true;
+    throw std::filesystem::filesystem_error("AppContent: cannot measure download data", path, error);
+}
+
+static std::uint64_t DownloadDataUsageKb(const std::filesystem::path& root) {
+    std::uint64_t usedKb = 0;
+    std::vector<std::filesystem::path> pending{root};
+    while (!pending.empty()) {
+        const auto directory = std::move(pending.back());
+        pending.pop_back();
+        std::error_code listError;
+        for (std::filesystem::directory_iterator it(directory, listError), end; !listError && it != end; it.increment(listError)) {
+            const auto& entry = *it;
+            if (downloadDataUsageEntryHook) downloadDataUsageEntryHook(entry.path());
+            std::error_code error;
+            const bool file = entry.is_regular_file(error);
+            if (Vanished(error, entry.path())) continue;
+            if (file) {
+                const auto bytes = entry.file_size(error);
+                if (!Vanished(error, entry.path())) usedKb += (bytes + 1023u) / 1024u;
+                continue;
+            }
+            const bool folder = std::filesystem::is_directory(entry.symlink_status(error));
+            if (!Vanished(error, entry.path()) && folder) pending.push_back(entry.path());
+        }
+        Vanished(listError, directory);
+    }
+    return usedKb;
 }
 
 extern "C" {
@@ -360,10 +401,7 @@ int APS5_VABI sceAppContentDownloadDataGetAvailableSpaceKb(const AppContentMount
     }
     const auto directory = ResolvePath_nid_no_patch(mount->data);
     if (std::filesystem::create_directories(directory)) RecordWrittenPath_nid_no_patch(directory);
-    std::uint64_t usedKb = 0;
-    for (const auto& entry : std::filesystem::recursive_directory_iterator(directory)) {
-        if (entry.is_regular_file()) usedKb += (entry.file_size() + 1023u) / 1024u;
-    }
+    const auto usedKb = DownloadDataUsageKb(directory);
     const std::uint64_t hostKb = std::filesystem::space(directory).available / 1024u;
     const auto result = static_cast<size_t>(std::min(quotaKb - std::min(quotaKb, usedKb), hostKb));
     return writeOut(result) ? 0 : SCE_APP_CONTENT_ERROR_PARAMETER;
