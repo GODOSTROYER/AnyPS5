@@ -3392,6 +3392,28 @@ void InjectedConnectTimeout(int ssl, bool overall, bool pending) {
     AfterFailedSend(client, expected);
 }
 
+std::vector<int> connectNodelay;
+
+int NodelayConnect(int socket, const void*, std::uint32_t) {
+    int enabled = -1;
+    std::uint32_t size = sizeof(enabled);
+    Require(sceNetGetsockopt(socket, 6, 1, &enabled, &size) == 0 && size == sizeof(enabled), "read TCP_NODELAY of a connecting socket");
+    connectNodelay.push_back(enabled != 0);
+    return static_cast<int>(0x8041013d);
+}
+
+void ConnectionNodelay(int ssl) {
+    Http2SetConnectHook_nid_no_patch(NodelayConnect);
+    for (const auto* url : {"http://127.0.0.1:1/", "https://127.0.0.1:1/"}) {
+        Client client(ssl);
+        client.Create(url);
+        connectNodelay.clear();
+        Require(sceHttp2SendRequest(client.request, nullptr, 0) == static_cast<int>(0x8041013d), "hooked connect refusal");
+        Require(connectNodelay == std::vector<int>{1}, "a connection sends small writes without waiting for an ACK");
+    }
+    Http2SetConnectHook_nid_no_patch(nullptr);
+}
+
 void InjectedWriteReset(int ssl, std::size_t maximumWrite, int error) {
     Server server(Mode::Http11StallRequest, "/another", 302, {}, false, true);
     Client client(ssl, 1, 0, 2);
@@ -3830,6 +3852,8 @@ int main(int argc, char** argv) {
     } else if (argc == 2 && std::string_view(argv[1]) == "--dns-first") {
         FirstNetworkRequest(ssl);
 #endif
+    } else if (argc == 2 && std::string_view(argv[1]) == "--connection-nodelay") {
+        ConnectionNodelay(ssl);
     } else if (argc == 2 && std::string_view(argv[1]) == "--dns-override") {
         OverriddenHost(ssl);
     } else if (argc == 2 && std::string_view(argv[1]) == "--http1-gzip") {

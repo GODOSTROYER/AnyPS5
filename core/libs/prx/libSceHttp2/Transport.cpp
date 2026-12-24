@@ -676,6 +676,7 @@ struct Request::State {
             int enabled = 1;
             Require(sceNetSetsockopt(socket, 0xffff, 0x1200, &enabled, sizeof(enabled)) == 0,
                 "sceHttp2: cannot set nonblocking socket");
+            sceNetSetsockopt(socket, 6, 1, &enabled, sizeof(enabled));
             Require(KernelLookupSocketNative_nid_no_patch(socket, &socketOwner, &native), "sceHttp2: native socket lookup failed");
             const auto connect = ConnectHookSlot().load(std::memory_order_acquire);
             result = connect ? connect(socket, address.bytes.data(), address.size) : sceNetConnect(socket, address.bytes.data(), address.size);

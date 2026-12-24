@@ -162,8 +162,10 @@ if(BUILD_TESTING)
     set_tests_properties(guest_http2_auth_status PROPERTIES TIMEOUT 30)
     add_test(NAME guest_http2_cookie_callbacks COMMAND guest_http2_transport_tests --cookie-callbacks)
     set_tests_properties(guest_http2_cookie_callbacks PROPERTIES TIMEOUT 30)
+    add_test(NAME guest_http2_connection_nodelay COMMAND guest_http2_transport_tests --connection-nodelay)
+    set_tests_properties(guest_http2_connection_nodelay PROPERTIES TIMEOUT 30)
     if(WIN32)
-        set_tests_properties(guest_http2_auth_status guest_http2_cookie_callbacks PROPERTIES ENVIRONMENT_MODIFICATION
+        set_tests_properties(guest_http2_auth_status guest_http2_cookie_callbacks guest_http2_connection_nodelay PROPERTIES ENVIRONMENT_MODIFICATION
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:libSceHttp2>")
     endif()
     add_test_executable(guest_http2_bounds_tests ${LIBS_INCLUDE_DIR}/tests/GuestHttp2Bounds.cpp)
