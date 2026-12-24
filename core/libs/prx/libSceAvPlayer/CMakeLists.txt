@@ -30,6 +30,10 @@ if(BUILD_TESTING)
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/guest_avplayer_buffer_wait_accuracy TIMEOUT 15 RUN_SERIAL TRUE)
     add_test(NAME guest_avplayer_callback_close COMMAND guest_avplayer_tests --callback-close)
     add_test(NAME guest_avplayer_paused_first_video COMMAND guest_avplayer_tests --paused-first-video)
+    file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/guest_avplayer_leading_audio)
+    add_test(NAME guest_avplayer_leading_audio COMMAND guest_avplayer_tests --leading-audio)
+    set_tests_properties(guest_avplayer_leading_audio PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/guest_avplayer_leading_audio TIMEOUT 30)
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/guest_avplayer_ps4)
     add_test(NAME guest_avplayer_ps4_process COMMAND guest_avplayer_tests --ps4-process
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/guest_avplayer_ps4)
@@ -109,7 +113,7 @@ if(BUILD_TESTING)
             set_tests_properties(guest_avplayer_http avplayer_http_transport PROPERTIES ENVIRONMENT_MODIFICATION
                 "PATH=path_list_prepend:$<TARGET_FILE_DIR:libSceAvPlayer>")
         endif()
-        set_tests_properties(guest_avplayer_buffer_wait_accuracy guest_avplayer PROPERTIES ENVIRONMENT_MODIFICATION
+        set_tests_properties(guest_avplayer_buffer_wait_accuracy guest_avplayer_leading_audio guest_avplayer PROPERTIES ENVIRONMENT_MODIFICATION
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:libSceAvPlayer>")
         set_tests_properties(guest_avplayer_paused_first_video PROPERTIES ENVIRONMENT_MODIFICATION
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:libSceAvPlayer>")

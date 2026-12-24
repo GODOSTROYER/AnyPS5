@@ -165,6 +165,7 @@ struct PacketItem {
     std::uint64_t epoch = 0;
     std::uint64_t skipBefore = 0;
     int stream = -1;
+    bool restart = false;
 };
 
 struct Frame {
@@ -833,13 +834,47 @@ private:
         resamplerRate = 0;
     }
 
-    void seek(std::uint64_t milliseconds) {
+    void reopenContext(Decoder& decoder, int index) {
+        avcodec_free_context(&decoder.context);
+        if (openContext(decoder, index) == SCE_OK) return;
+        avcodec_free_context(&decoder.context);
+        events.OnError();
+    }
+
+    void restartContext(Decoder& decoder, bool reopen) {
+        if (reopen) reopenContext(decoder, decoder.activeStream);
+        else avcodec_flush_buffers(decoder.context);
+    }
+
+    const AVStream* requestedAudio() {
+        std::lock_guard lock(mutex);
+        const int index = audio.switchTo >= 0 ? audio.switchTo : audio.stream.load();
+        return index >= 0 ? format->streams[index] : nullptr;
+    }
+
+    bool rewindAudio(const AVStream& sound, std::int64_t target) {
+        const int reference = av_find_default_stream_index(format);
+        if (reference < 0 || sound.start_time == AV_NOPTS_VALUE) return false;
+        const auto& leading = *format->streams[reference];
+        if (leading.start_time == AV_NOPTS_VALUE) return false;
+        if (av_compare_ts(target, AVRational{1, AV_TIME_BASE}, leading.start_time, leading.time_base) > 0) return false;
+        if (av_compare_ts(sound.start_time, sound.time_base, leading.start_time, leading.time_base) > 0) return false;
+        const auto* first = avformat_index_get_entry(format->streams[sound.index], 0);
+        if (!first) return false;
+        const auto timestamp = first->timestamp;
+        return avformat_seek_file(format, sound.index, std::numeric_limits<std::int64_t>::min(), timestamp, timestamp, 0) >= 0;
+    }
+
+    bool seek(std::uint64_t milliseconds) {
         const auto position = static_cast<std::int64_t>(std::min<std::uint64_t>(milliseconds, static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max() / 1000)) * 1000);
         const auto origin = SourceStart(*format);
         const auto target = av_sat_add64(origin, position);
+        const auto* sound = requestedAudio();
+        if (sound && rewindAudio(*sound, target)) return true;
         if (avformat_seek_file(format, -1, std::numeric_limits<std::int64_t>::min(), target, target, 0) < 0) {
             avformat_seek_file(format, -1, std::numeric_limits<std::int64_t>::min(), origin, origin, 0);
         }
+        return sound && sound->start_time != AV_NOPTS_VALUE && av_compare_ts(target, AVRational{1, AV_TIME_BASE}, sound->start_time, sound->time_base) <= 0;
     }
 
     std::uint64_t frameDuration(int streamIndex) const {
@@ -897,10 +932,10 @@ private:
         return videoFull && audioFull;
     }
 
-    void pushAll(PacketKind kind, std::uint64_t epoch, std::uint64_t skipBefore) {
+    void pushAll(PacketKind kind, std::uint64_t epoch, std::uint64_t skipBefore, bool restartAudio) {
         for (auto* decoder : {&video, &audio}) {
             if (decoder->stream < 0) continue;
-            decoder->packets.push_back({kind, nullptr, epoch, skipBefore});
+            decoder->packets.push_back({kind, nullptr, epoch, skipBefore, -1, restartAudio && !decoder->video});
         }
     }
 
@@ -916,7 +951,7 @@ private:
                 requested = reposition;
             }
             if (requested) {
-                seek(requested->target);
+                const bool restartAudio = seek(requested->target);
                 {
                     std::lock_guard lock(mutex);
                     if (reposition != requested) continue;
@@ -939,7 +974,7 @@ private:
                         decoder->packets.push_back({PacketKind::Reopen, nullptr, demuxEpoch, 0, decoder->switchTo});
                         decoder->switchTo = -1;
                     }
-                    pushAll(PacketKind::Flush, demuxEpoch, requested->target);
+                    pushAll(PacketKind::Flush, demuxEpoch, requested->target, restartAudio);
                     demuxEnded = false;
                     audioDriving = false;
                     reconciledAudioClock = false;
@@ -961,14 +996,14 @@ private:
                         std::lock_guard lock(mutex);
                         ++demuxEpoch;
                         loopEpochs.push_back(demuxEpoch);
-                        pushAll(PacketKind::Drain, demuxEpoch, 0);
+                        pushAll(PacketKind::Drain, demuxEpoch, 0, true);
                     }
                     condition.NotifyAll();
                     continue;
                 }
                 {
                     std::lock_guard lock(mutex);
-                    pushAll(PacketKind::End, demuxEpoch, 0);
+                    pushAll(PacketKind::End, demuxEpoch, 0, false);
                     demuxEnded = true;
                 }
                 condition.NotifyAll();
@@ -1016,14 +1051,10 @@ private:
                 }
                 break;
             case PacketKind::Reopen:
-                avcodec_free_context(&decoder.context);
-                if (openContext(decoder, item.stream) != SCE_OK) {
-                    avcodec_free_context(&decoder.context);
-                    events.OnError();
-                }
+                reopenContext(decoder, item.stream);
                 break;
             case PacketKind::Flush: {
-                if (decoder.context) avcodec_flush_buffers(decoder.context);
+                if (decoder.context) restartContext(decoder, item.restart);
                 std::lock_guard lock(mutex);
                 decoder.epoch = item.epoch;
                 decoder.skipBefore = item.skipBefore;
@@ -1036,7 +1067,7 @@ private:
                 if (decoder.context) {
                     avcodec_send_packet(decoder.context, nullptr);
                     receiveFrames(decoder, frame);
-                    avcodec_flush_buffers(decoder.context);
+                    restartContext(decoder, item.restart);
                 }
                 if (item.kind == PacketKind::End && !decoder.video) waitBeforeAudioEof();
                 std::lock_guard lock(mutex);

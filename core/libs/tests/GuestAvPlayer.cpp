@@ -1706,6 +1706,158 @@ void TestCoarseVideoTimeBaseOrigin() {
     Check(sceAvPlayerClose(player) == 0, "coarse media close failed");
 }
 
+void WriteFixture(const std::string& path, std::span<const std::uint8_t> movie) {
+    std::ofstream file(path, std::ios::binary | std::ios::trunc);
+    file.write(reinterpret_cast<const char*>(movie.data()), static_cast<std::streamsize>(movie.size()));
+    Check(static_cast<bool>(file), "cannot write " + path);
+}
+
+struct PlayedPass {
+    std::vector<std::uint64_t> audioTimes;
+    std::vector<std::uint64_t> videoTimes;
+    std::vector<std::int16_t> samples;
+};
+
+std::vector<PlayedPass> PlayPasses(const std::string& path, std::size_t passes, std::uint64_t start, std::optional<std::uint64_t> jump, bool withVideo) {
+    Events events;
+    AvPlayerInitData init = InitData(&events);
+    auto* player = sceAvPlayerInit(&init);
+    Check(player != nullptr, path + " init failed");
+    Check(sceAvPlayerAddSource(player, path.c_str()) == 0, path + " add source failed");
+    Check(!withVideo || sceAvPlayerEnableStream(player, VideoStream) == 0, path + " video enable failed");
+    Check(sceAvPlayerEnableStream(player, EnglishAudioStream) == 0, path + " audio enable failed");
+    Check(sceAvPlayerSetAvSyncMode(player, 1) == 0 && sceAvPlayerSetLooping(player, 1) == 0, path + " playback mode rejected");
+    if (start != 0) Check(sceAvPlayerJumpToTime(player, start) == 0, path + " start position rejected");
+    Check(sceAvPlayerStart(player) == 0, path + " start failed");
+    AvPlayerFrameInfo sound{};
+    AvPlayerFrameInfoEx frame{};
+    if (jump) {
+        Check(WaitFor([&] { return sceAvPlayerGetAudioData(player, &sound) != 0; }), path + " played no audio before the jump");
+        Check(sceAvPlayerJumpToTime(player, *jump) == 0, path + " jump failed");
+        Check(WaitFor([&] { return events.Seen(EventWarning, JumpComplete); }), path + " jump did not complete");
+    }
+    std::vector<PlayedPass> played(1);
+    std::size_t audioPass = 0;
+    std::size_t videoPass = 0;
+    const auto passFor = [&](std::size_t& pass, std::vector<std::uint64_t> PlayedPass::* times, std::uint64_t timestamp) -> PlayedPass& {
+        const auto& current = played[pass].*times;
+        if (!current.empty() && timestamp < current.back()) ++pass;
+        if (pass == played.size()) played.emplace_back();
+        (played[pass].*times).push_back(timestamp);
+        return played[pass];
+    };
+    Check(WaitFor([&] {
+        if (sceAvPlayerGetAudioData(player, &sound)) {
+            auto& pass = passFor(audioPass, &PlayedPass::audioTimes, sound.timestamp);
+            const auto* samples = reinterpret_cast<const std::int16_t*>(sound.p_data);
+            pass.samples.insert(pass.samples.end(), samples, samples + sound.details.audio.size / sizeof(std::int16_t));
+        }
+        if (withVideo && sceAvPlayerGetVideoDataEx(player, &frame)) passFor(videoPass, &PlayedPass::videoTimes, frame.timestamp);
+        return audioPass >= passes && (!withVideo || videoPass >= passes);
+    }), path + " did not finish its passes");
+    Check(sceAvPlayerClose(player) == 0, path + " close failed");
+    std::lock_guard lock(allocations.mutex);
+    Check(allocations.blocks.empty(), path + " allocations leaked");
+    played.resize(passes);
+    return played;
+}
+
+void CheckPass(const PlayedPass& pass, std::uint64_t firstAudio, std::span<const std::int16_t> samples, std::uint64_t firstVideo, std::size_t videoFrames, const std::string& name) {
+    Check(!pass.audioTimes.empty() && pass.audioTimes.front() == firstAudio, name + " audio starts at " + (pass.audioTimes.empty() ? "nothing" : std::to_string(pass.audioTimes.front())) + " instead of " + std::to_string(firstAudio));
+    Check(pass.samples.size() == samples.size(), name + " delivered " + std::to_string(pass.samples.size()) + " samples instead of " + std::to_string(samples.size()));
+    Check(std::ranges::equal(pass.samples, samples), name + " delivered different samples");
+    Check(pass.videoTimes.size() == videoFrames, name + " delivered " + std::to_string(pass.videoTimes.size()) + " video frames instead of " + std::to_string(videoFrames));
+    Check(videoFrames == 0 || pass.videoTimes.front() == firstVideo, name + " video starts at " + (videoFrames == 0 ? "nothing" : std::to_string(pass.videoTimes.front())) + " instead of " + std::to_string(firstVideo));
+}
+
+void TestLeadingAudioBeforeLateVideo() {
+    auto movie = Movie;
+    const auto trak = FindBoxes(movie, "trak");
+    const auto edts = FindBoxes(movie, "edts");
+    const auto elst = FindBoxes(movie, "elst");
+    const auto udta = FindBoxes(movie, "udta");
+    constexpr std::array<std::uint8_t, 12> halfSecond{0, 0, 0x5d, 0xc0, 0xff, 0xff, 0xff, 0xff, 0, 1, 0, 0};
+    Check(trak.size() == 3 && edts.size() == 3 && elst.size() == 3 && udta.size() == 1 && movie[udta[0] + 3] >= 8 + halfSecond.size(), "unexpected MP4 fixture boxes");
+    const auto entries = movie.begin() + static_cast<std::ptrdiff_t>(elst[VideoStream] + 16);
+    const auto spare = movie.begin() + static_cast<std::ptrdiff_t>(udta[0]);
+    std::memcpy(movie.data() + udta[0] + 4, "free", 4);
+    movie[udta[0] + 3] = static_cast<std::uint8_t>(movie[udta[0] + 3] - halfSecond.size());
+    std::copy_backward(entries, spare + 8, spare + 8 + halfSecond.size());
+    std::ranges::copy(halfSecond, entries);
+    movie[elst[VideoStream] + 15] = 2;
+    for (const auto box : {trak[VideoStream], edts[VideoStream], elst[VideoStream]}) {
+        const auto size = std::size_t{movie[box + 2]} << 8 | movie[box + 3];
+        movie[box + 2] = static_cast<std::uint8_t>((size + halfSecond.size()) >> 8);
+        movie[box + 3] = static_cast<std::uint8_t>(size + halfSecond.size());
+    }
+    WriteFixture("app0/avplayer-late-video.mp4", movie);
+    const auto original = PlayPasses("/app0/avplayer.mp4", 1, 0, std::nullopt, true);
+    const std::span<const std::int16_t> samples(original[0].samples);
+    CheckPass(original[0], 0, samples, 0, FrameCount, "original MP4");
+    Check(samples.size() == 2 * 48128, "original MP4 delivered " + std::to_string(samples.size()) + " samples");
+    const auto late = PlayPasses("/app0/avplayer-late-video.mp4", 3, 0, std::nullopt, true);
+    for (std::size_t pass = 0; pass < late.size(); ++pass) CheckPass(late[pass], 0, samples, 500, FrameCount, "late video pass " + std::to_string(pass));
+    constexpr std::uint64_t target = 300;
+    const auto tail = samples.subspan(2 * 14384);
+    const auto started = PlayPasses("/app0/avplayer-late-video.mp4", 1, target, std::nullopt, true);
+    CheckPass(started[0], target, tail, 500, FrameCount, "late video started at 300 ms");
+    const auto jumped = PlayPasses("/app0/avplayer-late-video.mp4", 1, 0, target, true);
+    CheckPass(jumped[0], target, tail, 500, FrameCount, "late video jumped to 300 ms");
+}
+
+std::array<std::uint8_t, WebmMovie.size()> NoisyWebmMovie(std::uint8_t videoDelay, std::uint8_t audioDelay) {
+    auto movie = WebmMovie;
+    constexpr std::array<std::uint8_t, 4> cluster{0x1f, 0x43, 0xb6, 0x75};
+    std::size_t at = static_cast<std::size_t>(std::ranges::search(movie, cluster).begin() - movie.begin()) + 6;
+    std::uint8_t audioBlocks = 0;
+    std::uint8_t videoBlocks = 0;
+    while (videoBlocks < WebmVideoFrames || audioBlocks < 11) {
+        const auto id = movie.at(at);
+        if (id == 0xa0) {
+            at += 2;
+            continue;
+        }
+        const bool wide = (movie.at(at + 1) & 0x80) == 0;
+        const std::size_t size = wide ? (movie[at + 1] & 0x3fu) << 8 | movie.at(at + 2) : movie[at + 1] & 0x7fu;
+        const std::size_t block = at + (wide ? 3 : 2);
+        at = block + size;
+        if (id != 0xa3 && id != 0xa1) continue;
+        const bool sound = movie.at(block) == 0x82;
+        const auto delay = sound ? audioDelay : videoDelay;
+        Check(movie.at(block + 1) == 0 && movie.at(block + 2) <= 0xff - delay, "unexpected WebM fixture timing");
+        movie[block + 2] = static_cast<std::uint8_t>(movie[block + 2] + delay);
+        if (sound) {
+            Check(size == 7, "unexpected WebM fixture audio packet");
+            movie[block + 5] = static_cast<std::uint8_t>(0x35 + 7 * audioBlocks);
+            ++audioBlocks;
+        } else ++videoBlocks;
+    }
+    return movie;
+}
+
+void TestLeadingOpusAudio() {
+    const auto play = [](const std::string& name, std::uint8_t videoDelay, std::uint8_t audioDelay, std::size_t passes, std::uint64_t start, std::optional<std::uint64_t> jump, bool withVideo) {
+        WriteFixture("app0/avplayer-" + name + ".webm", NoisyWebmMovie(videoDelay, audioDelay));
+        return PlayPasses("/app0/avplayer-" + name + ".webm", passes, start, jump, withVideo);
+    };
+    const auto alone = play("noisy", 0, 0, 2, 0, std::nullopt, false);
+    const std::span<const std::int16_t> samples(alone[0].samples);
+    Check(samples.size() == 2 * 9600, "WebM audio delivered " + std::to_string(samples.size()) + " samples");
+    Check(std::ranges::any_of(samples.last(2 * 960), [](std::int16_t sample) { return sample != 0; }), "the WebM fixture is silent");
+    for (std::size_t pass = 0; pass < alone.size(); ++pass) CheckPass(alone[pass], 7, samples, 0, 0, "WebM audio pass " + std::to_string(pass));
+    const auto together = play("noisy", 0, 0, 3, 0, std::nullopt, true);
+    for (std::size_t pass = 0; pass < together.size(); ++pass) CheckPass(together[pass], 7, samples, 7, WebmVideoFrames, "WebM pass " + std::to_string(pass));
+    CheckPass(play("noisy", 0, 0, 1, 0, 0, true)[0], 7, samples, 7, WebmVideoFrames, "WebM jumped to the start");
+    const auto lateVideo = play("late-video", 80, 0, 3, 0, std::nullopt, true);
+    for (std::size_t pass = 0; pass < lateVideo.size(); ++pass) CheckPass(lateVideo[pass], 7, samples, 87, WebmVideoFrames, "late WebM video pass " + std::to_string(pass));
+    const auto tail = samples.subspan(2 * 2520);
+    CheckPass(play("late-video", 80, 0, 1, 60, std::nullopt, true)[0], 60, tail, 87, WebmVideoFrames, "late WebM video started at 60 ms");
+    CheckPass(play("late-video", 80, 0, 1, 0, 60, true)[0], 60, tail, 87, WebmVideoFrames, "late WebM video jumped to 60 ms");
+    const auto lateAudio = play("late-audio", 0, 50, 2, 0, std::nullopt, false);
+    for (std::size_t pass = 0; pass < lateAudio.size(); ++pass) CheckPass(lateAudio[pass], 50, samples, 0, 0, "late WebM audio pass " + std::to_string(pass));
+    CheckPass(play("late-audio", 0, 50, 1, 0, 0, false)[0], 50, samples, 0, 0, "late WebM audio jumped to the start");
+}
+
 void TestRestartAfterPausedJumpKeepsClockRunning() {
     Events events;
     AvPlayerInitData init = InitData(&events);
@@ -3088,6 +3240,13 @@ int main(int argc, char** argv) {
             TestPausedPreparationAfterAudioStarts(0);
             TestPausedPreparationAfterAudioStarts(1);
             std::puts("AvPlayer paused first video tests passed");
+            return 0;
+        }
+        if (argc == 2 && std::strcmp(argv[1], "--leading-audio") == 0) {
+            WriteMovie();
+            TestLeadingAudioBeforeLateVideo();
+            TestLeadingOpusAudio();
+            std::puts("AvPlayer leading audio tests passed");
             return 0;
         }
         if (argc == 2 && std::strcmp(argv[1], "--buffer-wait-accuracy") == 0) {
