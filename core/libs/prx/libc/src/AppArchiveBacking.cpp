@@ -1,7 +1,6 @@
 #include "prx/libc/include/AppArchive.hpp"
 
 #include <algorithm>
-#include <array>
 #include <atomic>
 #include <cerrno>
 #include <limits>
@@ -165,7 +164,7 @@ extern "C" int AppArchiveMaterialize_nid_no_patch(const AppArchiveNode& node, st
     if (node.Directory || node.Size > limit || offset > limit || length > limit - offset)
         throw std::invalid_argument("materialize app0.zar: not a representable regular file");
     TemporaryBacking backing;
-    std::array<unsigned char, 65536> buffer{};
+    std::vector<unsigned char> buffer(65536);
     const auto available = offset < node.Size ? std::min(length, node.Size - offset) : 0;
     for (std::uint64_t done = 0; done < available;) {
         const auto amount = std::min<std::uint64_t>(buffer.size(), available - done);
