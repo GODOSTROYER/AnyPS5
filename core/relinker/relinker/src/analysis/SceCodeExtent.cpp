@@ -1,5 +1,6 @@
 #include <relinker/analysis/SceCodeExtent.hpp>
 #include <relinker/analysis/RelativeJumpTables.hpp>
+#include <relinker/analysis/ReferencedDataTables.hpp>
 #include <relinker/analysis/UnusedNidFilter/IEntryPointCollector.hpp>
 #include <codegen/CodegenException.hpp>
 #include <codegen/x86/X64InstructionDecoder.hpp>
@@ -188,6 +189,10 @@ std::vector<CodeRange> DataTableRanges(std::span<const std::uint8_t> image, cons
             const auto end = std::min<VirtualAddress>(table.End, header.MappedAddress + code.size());
             if (table.Begin >= header.MappedAddress && table.Begin < end) ranges.push_back({table.Begin, end});
         }
+    }
+    if (!sceImage) {
+        const auto referenced = FindReferencedDataTables(image, headers, unwindRanges, ranges);
+        ranges.insert(ranges.end(), referenced.begin(), referenced.end());
     }
     return ranges;
 }

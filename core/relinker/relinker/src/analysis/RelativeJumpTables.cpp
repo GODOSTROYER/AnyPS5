@@ -30,6 +30,8 @@ bool IsNop(std::span<const std::uint8_t> code, std::size_t at, std::size_t lengt
     return code[position] == 0x0f && position + 1 < end && code[position + 1] == 0x1f;
 }
 
+}
+
 bool OnlyPadding(std::span<const std::uint8_t> code, std::size_t from, std::size_t to, const Codegen::X64InstructionDecoder& decoder) {
     for (auto position = from; position < to;) {
         if (code[position] == 0x00 || code[position] == 0xcc || code[position] == 0x90) {
@@ -46,6 +48,8 @@ bool OnlyPadding(std::span<const std::uint8_t> code, std::size_t from, std::size
     }
     return true;
 }
+
+namespace {
 
 std::size_t TableEntries(std::span<const std::uint8_t> code, std::size_t table, std::size_t end, std::size_t firstTable, const std::vector<std::uint8_t>& instructionStarts) {
     std::size_t entries = 0;
@@ -73,6 +77,8 @@ std::size_t TablesEnd(std::span<const std::uint8_t> code, std::size_t firstTable
         if (std::none_of(loads.begin(), loads.end(), [&](const auto& load) { return load.Target == table; })) return table;
     }
     return table;
+}
+
 }
 
 bool IsInvalid64BitSingleByteOpcode(std::uint8_t opcode) {
@@ -117,6 +123,8 @@ std::optional<VirtualAddress> RelativeTarget(const VirtualAddress next, const st
     if (wrapped) return std::nullopt;
     return target;
 }
+
+namespace {
 
 bool IsValid64BitInstruction(std::span<const std::uint8_t> code, std::size_t pos, const Codegen::DecodedInstructionInfo& info, VirtualAddress baseVAddr, VirtualAddress segmentVAddr, VirtualAddress segmentEnd) {
     if (info.Length == 0 || info.Length > code.size() - pos) return false;
@@ -272,6 +280,8 @@ struct BranchEdge {
 
 using CalleeReturnCache = std::unordered_map<VirtualAddress, bool>;
 
+}
+
 std::optional<VirtualAddress> DirectBranchTarget(VirtualAddress address, const Codegen::DecodedInstructionInfo& info, VirtualAddress rangeBegin, std::size_t rangeSize) {
     if (!info.HasBranchTarget || info.HasRipRelativeDisp || info.TruncatesBranchTarget || address < rangeBegin) return std::nullopt;
     const auto next = static_cast<std::uint64_t>(address - rangeBegin) + info.Length;
@@ -285,6 +295,8 @@ std::optional<VirtualAddress> DirectBranchTarget(VirtualAddress address, const C
     if (forward >= rangeSize - next) return std::nullopt;
     return rangeBegin + next + forward;
 }
+
+namespace {
 
 bool CalleeMayReturn(std::span<const std::uint8_t> segment, VirtualAddress segmentVAddr, VirtualAddress callee, const Codegen::X64InstructionDecoder& decoder, CalleeReturnCache& cache, std::unordered_set<VirtualAddress>& active, std::size_t depth) {
     if (callee < segmentVAddr || callee - segmentVAddr >= segment.size()) return false;

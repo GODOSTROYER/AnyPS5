@@ -3,6 +3,7 @@
 #include <relinker/analysis/UnusedNidFilter/EhFrameReader.hpp>
 #include <relinker/analysis/SceCodeExtent.hpp>
 #include <relinker/analysis/RelativeJumpTables.hpp>
+#include <relinker/analysis/ReferencedDataTables.hpp>
 #include <relinker/parsing/ElfReader.hpp>
 #include <relinker/parsing/RelrRelocations.hpp>
 #include <codegen/IInstructionScanner.hpp>
@@ -642,6 +643,11 @@ std::vector<Domain::VirtualAddress> CodeInstructionCollector::Collect(const std:
                 auto& end = functions.at(table.Function);
                 end = std::min(end, table.Begin);
             }
+        }
+        if (sceSegment == nullptr) {
+            std::vector<Domain::CodeRange> knownTables;
+            for (const auto& [begin, end] : tables) knownTables.push_back({begin, end});
+            for (const auto& table : FindReferencedDataTables(bytes, headers, ranges, knownTables)) tables.emplace(table.Begin, table.End);
         }
         for (const auto address : functionEntries)
             if (inTable(address)) throw Domain::RelinkerException("Code analysis: function entry lies in a jump table", address);

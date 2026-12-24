@@ -603,4 +603,13 @@ std::unique_ptr<ISyscallScanner> MakeNullSyscallScanner() {
     return std::make_unique<NullSyscallScanner>();
 }
 
+bool ContainsSyscallStub(const std::span<const std::uint8_t> code) {
+    const std::vector<std::uint8_t> bytes(code.begin(), code.end());
+    for (std::size_t offset = 0; offset < bytes.size(); ++offset)
+        if (ClassifyForbiddenInstruction(bytes, offset, bytes.size()) == ForbiddenInstruction::Invocation
+            && (ConstantSyscallNumberInBytes(bytes, offset) || IsSdkSyscallStub(bytes, offset, bytes.size())))
+            return true;
+    return false;
+}
+
 }

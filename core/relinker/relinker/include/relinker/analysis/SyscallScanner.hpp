@@ -2,13 +2,16 @@
 #define RELINKER_ANALYSIS_SYSCALLSCANNER_HPP
 
 #include <relinker/domain/ISyscallScanner.hpp>
+#include <cstdint>
 #include <memory>
+#include <span>
 #include <domain/IProgress.hpp>
 
 namespace Relinker {
 
 std::unique_ptr<ISyscallScanner> MakeSyscallScanner(Domain::IProgress& progress, bool trapSdkStubs = false);
 std::unique_ptr<ISyscallScanner> MakeNullSyscallScanner();
+bool ContainsSyscallStub(std::span<const std::uint8_t> code);
 
 }
 
