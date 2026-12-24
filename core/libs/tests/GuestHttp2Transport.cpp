@@ -3162,6 +3162,135 @@ void ResolveTimeouts(int ssl) {
     Http2SetLookupHook_nid_no_patch(nullptr);
 }
 
+constexpr int LookupWorkers = 64;
+
+struct LookupGate {
+    std::mutex mutex;
+    std::condition_variable changed;
+    std::vector<std::string> hosts;
+    int running = 0;
+    int peak = 0;
+    bool open = false;
+
+    void WaitStarted(std::size_t count) {
+        std::unique_lock lock(mutex);
+        Require(changed.wait_for(lock, std::chrono::seconds(10), [&] { return hosts.size() >= count; }), "lookups start while earlier ones are blocked");
+    }
+    void Open() {
+        {
+            std::lock_guard lock(mutex);
+            open = true;
+        }
+        changed.notify_all();
+    }
+} lookupGate;
+
+int GatedLookup(const char* host) {
+    if (!std::string_view(host).ends_with(".invalid")) return 0;
+    std::unique_lock lock(lookupGate.mutex);
+    lookupGate.hosts.emplace_back(host);
+    lookupGate.peak = std::max(lookupGate.peak, ++lookupGate.running);
+    lookupGate.changed.notify_all();
+    lookupGate.changed.wait(lock, [] { return lookupGate.open; });
+    --lookupGate.running;
+    return EAI_AGAIN;
+}
+
+int SendGated(const Client& client, const std::string& host) {
+    const int request = sceHttp2CreateRequestWithURL(client.tmpl, "GET", ("http://" + host + ".invalid/").c_str(), 0);
+    Require(request > 0, "gated request handle");
+    Require(sceHttp2SendRequestAsync(request, nullptr, 0, nullptr, nullptr) == 0, "gated send submission");
+    return request;
+}
+
+std::vector<int> SendGated(const Client& client, int count) {
+    std::vector<int> requests;
+    for (int index = 0; index < count; ++index) requests.push_back(SendGated(client, "blocked-" + std::to_string(index)));
+    return requests;
+}
+
+void WaitSend(int request, int expected, const char* message) {
+    Http2AsyncResult result{};
+    std::uint32_t timeout = 10000000;
+    Require(sceHttp2WaitAsync(request, &result, &timeout, nullptr) == 0 && result.result == expected, message);
+}
+
+void OpenLookups(const std::vector<int>& requests) {
+    lookupGate.Open();
+    for (const int request : requests) WaitSend(request, static_cast<int>(0x804101e2), "a released lookup returns the resolver timeout");
+}
+
+void FetchWhileBlocked(int ssl, const char* host) {
+    Server server(Mode::Http1Plain);
+    Client client(ssl, 1, 0, 2);
+    client.Create(server.Url(host));
+    Require(sceHttp2SendRequestAsync(client.request, nullptr, 0, nullptr, nullptr) == 0, "send while lookups are blocked");
+    WaitSend(client.request, 0, "a request completes while other lookups are blocked");
+    std::array<char, 64> buffer;
+    while (sceHttp2ReadData(client.request, buffer.data(), buffer.size()) > 0) {}
+    server.Join();
+}
+
+thread_local bool observeChecks = false;
+
+void ObserveCheck(std::atomic<bool>&, std::atomic<bool>&) {
+    if (!observeChecks) return;
+    std::lock_guard lock(lookupGate.mutex);
+    lookupGate.hosts.emplace_back("waiting");
+    observeChecks = false;
+    lookupGate.changed.notify_all();
+}
+
+void Lookups(int ssl, std::string_view scenario) {
+    Http2SetLookupHook_nid_no_patch(GatedLookup);
+    Client client(ssl, LookupWorkers * 2, 0, 2);
+    Require(sceHttp2SetResolveRetry(client.tmpl, 0) == 0, "no gated lookup retry");
+    if (scenario == "burst") {
+        const auto requests = SendGated(client, LookupWorkers + 16);
+        lookupGate.WaitStarted(LookupWorkers);
+        OpenLookups(requests);
+        Require(lookupGate.hosts.size() == requests.size() && lookupGate.peak == LookupWorkers, "every lookup runs within the worker limit");
+    } else if (scenario == "abort") {
+        for (std::size_t attempt = 1; attempt <= 20; ++attempt) {
+            const int request = SendGated(client, "retried");
+            lookupGate.WaitStarted(attempt);
+            Require(sceHttp2AbortRequest(request) == 0, "abort a blocked lookup");
+            WaitSend(request, static_cast<int>(0x817b1080), "an aborted lookup completes the send");
+            Require(sceHttp2DeleteRequest(request) == 0, "delete the aborted request");
+        }
+        lookupGate.Open();
+    } else if (scenario == "abandoned") {
+        auto requests = SendGated(client, LookupWorkers);
+        lookupGate.WaitStarted(LookupWorkers);
+        Http2SetCheckHook_nid_no_patch(ObserveCheck);
+        client.Create("http://abandoned.invalid/");
+        auto abandoned = std::async(std::launch::async, [&] {
+            observeChecks = true;
+            return sceHttp2SendRequest(client.request, nullptr, 0);
+        });
+        lookupGate.WaitStarted(LookupWorkers + 1);
+        Http2SetCheckHook_nid_no_patch(nullptr);
+        Require(sceHttp2AbortRequest(client.request) == 0, "abort a queued lookup");
+        Require(abandoned.get() == static_cast<int>(0x817b1080), "an aborted queued lookup returns the abort code");
+        requests.push_back(SendGated(client, "later"));
+        OpenLookups(requests);
+        const auto& hosts = lookupGate.hosts;
+        Require(std::find(hosts.begin(), hosts.end(), "later.invalid") != hosts.end(), "a lookup queued after an abandoned one runs");
+        Require(std::find(hosts.begin(), hosts.end(), "abandoned.invalid") == hosts.end(), "an abandoned queued lookup never runs");
+    } else if (scenario == "stalled-hosts") {
+        const auto requests = SendGated(client, 2);
+        lookupGate.WaitStarted(requests.size());
+        FetchWhileBlocked(ssl, "localhost");
+        OpenLookups(requests);
+    } else {
+        Require(scenario == "literal", "lookup scenario");
+        const auto requests = SendGated(client, LookupWorkers);
+        lookupGate.WaitStarted(LookupWorkers);
+        FetchWhileBlocked(ssl, "127.0.0.1");
+        OpenLookups(requests);
+    }
+}
+
 void Capacity(int ssl) {
     Server server(Mode::StallBody);
     Client client(ssl, 1);
@@ -3861,6 +3990,8 @@ int main(int argc, char** argv) {
         CookieCallbacks(ssl);
     } else if (argc == 2 && std::string_view(argv[1]) == "--ssl-callbacks") {
         SslCallbacks(ssl);
+    } else if (argc == 3 && std::string_view(argv[1]) == "--lookups") {
+        Lookups(ssl, argv[2]);
     } else if (argc == 2 && std::string_view(argv[1]) == "--redirects") {
         GzipRedirect(ssl);
         RedirectPolicies(ssl);

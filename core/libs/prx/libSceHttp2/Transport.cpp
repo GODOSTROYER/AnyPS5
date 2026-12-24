@@ -253,27 +253,50 @@ struct Lookup {
     std::exception_ptr failure;
 };
 
+constexpr std::size_t MaxLookupWorkers = 64;
+
 class Resolver {
 public:
-    Resolver() {
-        try {
-            for (auto& thread : workers) thread = std::thread([this] { Work(); });
-        } catch (...) { Stop(); throw; }
-    }
     ~Resolver() { Stop(); }
     std::shared_ptr<Lookup> Submit(const Url& url) {
         auto job = std::make_shared<Lookup>();
         job->host = url.host;
         job->port = url.port;
+        if (IsLiteral(DnsOverride::LookupNode(job->host))) {
+            Resolve(*job);
+            job->complete = true;
+            return job;
+        }
         {
             std::lock_guard lock(mutex);
-            Require(queue.size() < 8, "sceHttp2: host DNS worker queue exhausted");
             queue.push_back(job);
+            if (workers.size() < std::min(MaxLookupWorkers, running + queue.size())) {
+                try {
+                    workers.emplace_back([this] { Work(); });
+                } catch (...) {
+                    if (workers.empty()) {
+                        queue.pop_back();
+                        throw;
+                    }
+                }
+            }
         }
         changed.notify_one();
         return job;
     }
+    void Abandon(const std::shared_ptr<Lookup>& job) {
+        std::lock_guard lock(mutex);
+        std::erase(queue, job);
+    }
 private:
+    static bool IsLiteral(const std::string& node) {
+        addrinfo hints{};
+        hints.ai_flags = AI_NUMERICHOST;
+        addrinfo* raw = nullptr;
+        const int result = getaddrinfo(node.c_str(), nullptr, &hints, &raw);
+        const std::unique_ptr<addrinfo, decltype(&freeaddrinfo)> addresses(raw, freeaddrinfo);
+        return result == 0;
+    }
     void Stop() {
         {
             std::lock_guard lock(mutex);
@@ -282,63 +305,68 @@ private:
         changed.notify_all();
         for (auto& thread : workers) if (thread.joinable()) thread.join();
     }
+    static void Resolve(Lookup& job) {
+        try {
+            addrinfo hints{};
+            hints.ai_socktype = SOCK_STREAM;
+            hints.ai_family = AF_UNSPEC;
+            addrinfo* raw = nullptr;
+            const auto service = std::to_string(job.port);
+            const auto hook = LookupHookSlot().load(std::memory_order_acquire);
+            const int hooked = hook != nullptr ? hook(job.host.c_str()) : 0;
+            const int result = hooked != 0 ? hooked : getaddrinfo(DnsOverride::LookupNode(job.host).c_str(), service.c_str(), &hints, &raw);
+            std::unique_ptr<addrinfo, decltype(&freeaddrinfo)> addresses(raw, freeaddrinfo);
+            if (result != 0) job.error = result == EAI_AGAIN ? static_cast<int>(0x804101e2) : static_cast<int>(0x804101e6);
+            for (auto* entry = raw; entry; entry = entry->ai_next) {
+                Address address;
+                if (entry->ai_family == AF_INET) {
+                    address.size = 16;
+                    address.bytes[1] = 2;
+                    const auto* ipv4 = reinterpret_cast<const sockaddr_in*>(entry->ai_addr);
+                    std::memcpy(address.bytes.data() + 2, &ipv4->sin_port, 2);
+                    std::memcpy(address.bytes.data() + 4, &ipv4->sin_addr, 4);
+                } else if (entry->ai_family == AF_INET6) {
+                    address.size = 28;
+                    address.bytes[1] = 28;
+                    const auto* ipv6 = reinterpret_cast<const sockaddr_in6*>(entry->ai_addr);
+                    std::memcpy(address.bytes.data() + 2, &ipv6->sin6_port, 2);
+                    std::memcpy(address.bytes.data() + 4, &ipv6->sin6_flowinfo, 4);
+                    std::memcpy(address.bytes.data() + 8, &ipv6->sin6_addr, 16);
+                    std::memcpy(address.bytes.data() + 24, &ipv6->sin6_scope_id, 4);
+                } else continue;
+                address.bytes[0] = static_cast<std::uint8_t>(address.size);
+                job.addresses.push_back(address);
+            }
+            if (!job.error) Require(!job.addresses.empty(), "sceHttp2: DNS returned no supported address");
+        } catch (...) {
+            job.failure = std::current_exception();
+        }
+    }
     void Work() {
+        std::unique_lock lock(mutex);
         for (;;) {
-            std::shared_ptr<Lookup> job;
+            changed.wait(lock, [&] { return stopping || !queue.empty(); });
+            if (stopping) return;
+            const auto job = std::move(queue.front());
+            queue.pop_front();
+            ++running;
+            lock.unlock();
+            Resolve(*job);
             {
-                std::unique_lock lock(mutex);
-                changed.wait(lock, [&] { return stopping || !queue.empty(); });
-                if (stopping) return;
-                job = std::move(queue.front());
-                queue.pop_front();
-            }
-            try {
-                addrinfo hints{};
-                hints.ai_socktype = SOCK_STREAM;
-                hints.ai_family = AF_UNSPEC;
-                addrinfo* raw = nullptr;
-                const auto service = std::to_string(job->port);
-                const auto hook = LookupHookSlot().load(std::memory_order_acquire);
-                const int hooked = hook != nullptr ? hook(job->host.c_str()) : 0;
-                const int result = hooked != 0 ? hooked : getaddrinfo(DnsOverride::LookupNode(job->host).c_str(), service.c_str(), &hints, &raw);
-                std::unique_ptr<addrinfo, decltype(&freeaddrinfo)> addresses(raw, freeaddrinfo);
-                if (result != 0) job->error = result == EAI_AGAIN ? static_cast<int>(0x804101e2) : static_cast<int>(0x804101e6);
-                for (auto* entry = raw; entry; entry = entry->ai_next) {
-                    Address address;
-                    if (entry->ai_family == AF_INET) {
-                        address.size = 16;
-                        address.bytes[1] = 2;
-                        const auto* ipv4 = reinterpret_cast<const sockaddr_in*>(entry->ai_addr);
-                        std::memcpy(address.bytes.data() + 2, &ipv4->sin_port, 2);
-                        std::memcpy(address.bytes.data() + 4, &ipv4->sin_addr, 4);
-                    } else if (entry->ai_family == AF_INET6) {
-                        address.size = 28;
-                        address.bytes[1] = 28;
-                        const auto* ipv6 = reinterpret_cast<const sockaddr_in6*>(entry->ai_addr);
-                        std::memcpy(address.bytes.data() + 2, &ipv6->sin6_port, 2);
-                        std::memcpy(address.bytes.data() + 4, &ipv6->sin6_flowinfo, 4);
-                        std::memcpy(address.bytes.data() + 8, &ipv6->sin6_addr, 16);
-                        std::memcpy(address.bytes.data() + 24, &ipv6->sin6_scope_id, 4);
-                    } else continue;
-                    address.bytes[0] = static_cast<std::uint8_t>(address.size);
-                    job->addresses.push_back(address);
-                }
-                if (!job->error) Require(!job->addresses.empty(), "sceHttp2: DNS returned no supported address");
-            } catch (...) {
-                job->failure = std::current_exception();
-            }
-            {
-                std::lock_guard lock(job->mutex);
+                std::lock_guard completion(job->mutex);
                 job->complete = true;
             }
             job->changed.notify_all();
+            lock.lock();
+            --running;
         }
     }
     std::mutex mutex;
     std::condition_variable changed;
     std::deque<std::shared_ptr<Lookup>> queue;
+    std::size_t running = 0;
     bool stopping = false;
-    std::array<std::thread, 2> workers;
+    std::vector<std::thread> workers;
 };
 
 Resolver& Dns() {
@@ -655,6 +683,10 @@ struct Request::State {
         for (std::int32_t attempt = 0;; ++attempt) {
             const auto deadline = Total();
             job = Dns().Submit(url);
+            struct AbandonGuard {
+                const std::shared_ptr<Lookup>& job;
+                ~AbandonGuard() { Dns().Abandon(job); }
+            } abandonGuard{job};
             std::unique_lock lock(job->mutex);
             while (!job->complete) {
                 Check(deadline);
