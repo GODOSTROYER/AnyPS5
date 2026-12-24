@@ -10,6 +10,7 @@
 namespace ShaderRecompiler {
 
 std::uint32_t BdaConstant(SpirvEmitterState& state, std::uint64_t value);
+std::uint32_t BdaReadAddress(SpirvEmitterState& state, std::uint32_t address, std::uint32_t readable);
 std::uint32_t BdaWord(SpirvEmitterState& state, std::uint32_t variable, std::uint32_t index);
 std::uint32_t BdaLoadWord(SpirvEmitterState& state, std::uint32_t index);
 std::uint32_t BdaLoadAddress(SpirvEmitterState& state, std::uint32_t index);
@@ -41,6 +42,7 @@ std::array<std::uint32_t, 4> EmitBdaDwordReads(SpirvValueEmitContext& ctx, const
 bool BdaByteReadsForced();
 std::uint32_t AddBdaAddress(SpirvValueEmitContext& ctx, const IrValue& inst, std::uint32_t address, std::uint32_t offset, bool subtract);
 bool RoutesApertures(const SpirvEmitterState& state, const MemoryInfo& mem);
+SharedAccess WaveLdsAccessOf(const SpirvEmitterState& state, const IrValue& inst);
 std::uint32_t UsedBdaDwords(const IrValue& inst, std::uint32_t dwords);
 std::vector<const IrValue*> BdaReadSites(const SpirvEmitterState& state);
 void CollectBdaAnchors(SpirvEmitterState& state);
