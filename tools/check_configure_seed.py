@@ -1,4 +1,5 @@
 import argparse
+import stat
 import sys
 from pathlib import Path
 
@@ -18,11 +19,13 @@ def main(argv=None):
     except UnicodeError as error:
         parser.error(f"{args.cache}: {error}")
     except OSError as error:
-        parser.error(str(error))
+        parser.error(f"{args.cache}: {error}")
     try:
         expected = "".join(f"set({quote(name)} {quote(value)} CACHE INTERNAL {quote(doc)})\n"
                            for name, (value, doc) in sorted(found.items())).encode("utf-8")
         try:
+            if not stat.S_ISREG(args.seed.stat().st_mode):
+                raise ValueError(f"{args.seed}: configure seed must be a regular file")
             actual = args.seed.read_bytes()
         except FileNotFoundError:
             print(f"missing seed: {args.seed}")
